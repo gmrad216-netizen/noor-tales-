@@ -196,6 +196,59 @@
       transition: transform 0.12s, background-color 0.18s;
     }
     .ttt-cell:active { transform: scale(0.94); }
+    /* True Cinema Fullscreen mode (fills entire screen in BOTH landscape & portrait inside Android WebView!) */
+    #modal-player.player-css-fs {
+      padding: 0 !important;
+      background: #000000 !important;
+      z-index: 999 !important;
+    }
+    #modal-player.player-css-fs > div {
+      max-width: 100vw !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      background: #000000 !important;
+      position: relative !important;
+      overflow: hidden !important;
+    }
+    #modal-player.player-css-fs > div > div:first-child,
+    #modal-player.player-css-fs #pl-desc {
+      display: none !important;
+    }
+    #modal-player.player-css-fs #pl-video-box {
+      position: fixed !important;
+      top: 50% !important;
+      left: 50% !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      transform: translate(-50%, -50%) !important;
+      z-index: 1000 !important;
+      background: #000000 !important;
+    }
+    @media (orientation: portrait) {
+      #modal-player.player-css-fs #pl-video-box {
+        width: 100dvh !important;
+        height: 100vw !important;
+        transform: translate(-50%, -50%) rotate(90deg) !important;
+      }
+    }
+    #modal-player.player-css-fs #pl-fullscreen-btn {
+      position: fixed !important;
+      top: 12px !important;
+      right: 12px !important;
+      z-index: 1010 !important;
+      width: auto !important;
+      flex: none !important;
+      padding: 0.45rem 0.9rem !important;
+      border-radius: 9999px !important;
+      background: rgba(251, 191, 36, 0.95) !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45) !important;
+    }
 
     /* Beautiful Kids Oasis Illustrated Background (Light + Dark) */
     #view-oasis {
@@ -1298,16 +1351,34 @@
     };
 
     // Strict client-side filter patterns (blocks adult/suggestive/NSFW/inappropriate content in AR & EN)
+    const BLOCKED_EMOJIS = ['🔞','🍆','🍑','💦','👅','💋','🫦','🥵','👙','🩲','🚬','🍺','🍻','🍷','🥂','🍾','🍸','🎰','🔪','🩸','☠️'];
     const BLOCKED_PATTERNS = [
-      /\b(sex|sexual|sexy|porn|porno|xxx|nsfw|nude|nudity|naked|hentai|erotic|escort|fetish|boobs|bikini|lingerie|onlyfans|18\+|adult only|strip|kissing|hot girl|hot girls|seduce|lust|milf|playboy|ecchi|uncensored|explicit)\b/i,
-      /\b(horror|gore|bloody|suicide|self harm|gambling|casino|weed|cocaine|drugs)\b/i,
-      /(اباحي|إباحي|اباحية|إباحية|سكس|جنس|جنسي|جنسية|عاري|عارية|عري|تعري|اغراء|إغراء|مثير|مثيرة|ساخن|ساخنة|قبلات|بوس|للكبار فقط|مشاهد ساخنة|مخلة|فاحش|دعارة|شذوذ|زنا|خليع|ماجن|فضيحة|انتحار|مخدرات|قمار|رعب دموي)/i
+      /(^|[^a-z0-9])(x{2,}|x[.\s_\-*]+x+|r18|18\s*\+|\+\s*18|21\s*\+|\+\s*21|16\s*\+|\+\s*16|nsfw|xxx|xnxx|xvideos|xhamster|pornhub|brazzers)([^a-z0-9]|$)/i,
+      /\b(sex|sexual|sexy|sexing|porn|porno|pornography|nude|nudity|naked|hentai|erotic|erotica|escort|fetish|kink|kinky|boob|boobs|tits|twerk|booty|butt|bikini|swimsuit|lingerie|panties|onlyfans|adult only|adults only|strip|striptease|lapdance|kiss|kissing|makeout|hookup|hot girl|hot girls|seduce|seductive|flirt|lust|horny|milf|playboy|ecchi|uncensored|explicit|condom|viagra|orgasm|masturb|bed scene|intimate|naughty|dirty video|dirty talk|crush kiss|love scene)\b/i,
+      /\b(horror|gore|bloody|behead|torture|suicide|self harm|kill yourself|gamble|gambling|casino|betting|weed|marijuana|cocaine|heroin|meth|drugs|alcohol|beer|wine|vodka|hookah|vape|cigarette|smoking)\b/i,
+      /(سكس|سكسي|سيكس|سكسى|اباح|إباح|عاري|عاريه|عري|تعري|اغراء|إغراء|مثير|مثيره|ساخن|ساخنه|قبلات|بوس|بوسه|تقبيل|احضان|حضن|دلع|رقص ساخن|رقص مثير|رقص شرقي|ملابس داخليه|لانجري|بكيني|بكينى|فاحش|فحش|دعاره|شذوذ|شاذ|مثليين|زنا|خليع|ماجن|فضيح|فضايح|للكبار فقط|للبالغين فقط|مشاهد ساخنه|مشاهد محذوفه|غير خاضع للرقابه|مخله|مخل بالاداب|انحراف|شهوه|جنس|جنسي|جنسيه|ليله الدخله|الدخله|انتحار|مخدرات|حشيش|خمور|خمر|بيره|شيشه|فيب|تدخين|قمار|رهان|دموي|تعذيب|رعب دموي|رعب شديد)/i
     ];
+
+    function normalizeForSafety(text) {
+      return String(text || '')
+        .replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\uFEFF]/g, '')
+        .replace(/[إأآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي');
+    }
 
     function isTextSafe(text) {
       if (!text) return true;
-      const t = String(text);
-      return !BLOCKED_PATTERNS.some(re => re.test(t));
+      const raw = String(text);
+      if (BLOCKED_EMOJIS.some(em => raw.includes(em))) return false;
+      const t = normalizeForSafety(raw);
+      // Catch obfuscated Arabic letters separated by spaces/dots/dashes (e.g. س ك س)
+      const squeezed = t.replace(/[\s._\-*]+/g, '');
+      if (BLOCKED_PATTERNS.some(re => re.test(t) || re.test(raw))) return false;
+      if (/(سكس|سيكس|اباحي|اباحيه|دعاره|شذوذ|قمار|مخدرات|حشيش|انتحار|بكيني)/.test(squeezed)) return false;
+      return true;
     }
 
     function isVideoSafe(v) {
@@ -3328,24 +3399,49 @@
       document.getElementById('modal-draw').classList.remove('hidden');
   
   
-    // Dedicated Fullscreen / Landscape toggle for Kids Video Player
+    // Dedicated Fullscreen / Landscape toggle (CSS fullscreen fallback works 100% in Android WebView/APK!)
     const _plFsBtn = document.getElementById('pl-fullscreen-btn');
-    if (_plFsBtn) {
-      _plFsBtn.addEventListener('click', async () => {
-        const box = document.getElementById('pl-video-box');
-        if (!box) return;
+    const _plModalEl = document.getElementById('modal-player');
+    function setPlayerFsUI(active) {
+      if (!_plModalEl) return;
+      _plModalEl.classList.toggle('player-css-fs', active);
+      const lbl = document.getElementById('pl-fs-lbl');
+      if (lbl) {
+        const isAr = settings.uiLang === 'ar';
+        lbl.textContent = active ? (isAr ? 'تصغير الشاشة' : 'Exit Fullscreen') : (isAr ? 'عرض بملء الشاشة' : 'Fullscreen');
+      }
+      if (_plFsBtn) {
+        _plFsBtn.className = active
+          ? 'flex-1 py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm card-press flex items-center justify-center gap-2'
+          : 'flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm card-press flex items-center justify-center gap-2';
+      }
+    }
+    if (_plFsBtn && _plModalEl) {
+      _plFsBtn.addEventListener('click', () => {
+        playSfx('tap');
+        const nextActive = !_plModalEl.classList.contains('player-css-fs');
+        setPlayerFsUI(nextActive);
         try {
-          if (document.fullscreenElement) {
-            await document.exitFullscreen();
-            if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+          if (nextActive) {
+            if (_plModalEl.requestFullscreen) _plModalEl.requestFullscreen().catch(() => {});
+            else if (_plModalEl.webkitRequestFullscreen) _plModalEl.webkitRequestFullscreen();
+            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
           } else {
-            if (box.requestFullscreen) await box.requestFullscreen();
-            else if (box.webkitRequestFullscreen) await box.webkitRequestFullscreen();
-            if (screen.orientation && screen.orientation.lock) { try { await screen.orientation.lock('landscape'); } catch (e) {} }
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+            if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
           }
-        } catch (e) {
-          showToast(settings.uiLang === 'ar' ? 'أدِر الهاتف بالعرض أو اضغط سهم التكبير داخل الفيديو' : 'Rotate your phone sideways or tap expand inside the video');
-        }
+        } catch (e) {}
+      });
+    }
+    // Always exit CSS fullscreen when closing player
+    const _plCloseBtn2 = document.getElementById('pl-close');
+    if (_plCloseBtn2) {
+      _plCloseBtn2.addEventListener('click', () => {
+        setPlayerFsUI(false);
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+        } catch (e) {}
       });
     }
     initDrawBoardOnce();
