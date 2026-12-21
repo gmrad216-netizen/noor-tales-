@@ -1,0 +1,9 @@
+{
+  "appId": "com.aseel.noortales",
+  "appName": "حكايات النور",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
