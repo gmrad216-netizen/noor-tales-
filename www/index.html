@@ -3401,181 +3401,7 @@
 
     function openFullscreenDraw() {
       document.getElementById('modal-draw').classList.remove('hidden');
-  
-  
-    // Dedicated Fullscreen / Landscape toggle (CSS fullscreen fallback works 100% in Android WebView/APK!)
-    const _plFsBtn = document.getElementById('pl-fullscreen-btn');
-    const _plModalEl = document.getElementById('modal-player');
-    function setPlayerFsUI(active) {
-      if (!_plModalEl) return;
-      _plModalEl.classList.toggle('player-css-fs', active);
-      _plModalEl.classList.toggle('backdrop-blur-sm', !active);
-      document.body.classList.toggle('player-fs-lock', active);
-      if (active) { try { window.scrollTo(0, 0); } catch (e) {} }
-      const lbl = document.getElementById('pl-fs-lbl');
-      if (lbl) {
-        const isAr = settings.uiLang === 'ar';
-        lbl.textContent = active ? (isAr ? 'تصغير الشاشة' : 'Exit Fullscreen') : (isAr ? 'عرض بملء الشاشة' : 'Fullscreen');
-      }
-      if (_plFsBtn) {
-        _plFsBtn.className = active
-          ? 'flex-1 py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm card-press flex items-center justify-center gap-2'
-          : 'flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm card-press flex items-center justify-center gap-2';
-      }
-    }
-    if (_plFsBtn && _plModalEl) {
-      _plFsBtn.addEventListener('click', () => {
-        playSfx('tap');
-        const nextActive = !_plModalEl.classList.contains('player-css-fs');
-        setPlayerFsUI(nextActive);
-        try {
-          if (nextActive) {
-            if (_plModalEl.requestFullscreen) _plModalEl.requestFullscreen().catch(() => {});
-            else if (_plModalEl.webkitRequestFullscreen) _plModalEl.webkitRequestFullscreen();
-            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
-          } else {
-            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-            if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
-          }
-        } catch (e) {}
-      });
-    }
-    // Always exit CSS fullscreen when closing player
-    const _plCloseBtn2 = document.getElementById('pl-close');
-    if (_plCloseBtn2) {
-      _plCloseBtn2.addEventListener('click', () => {
-        setPlayerFsUI(false);
-        try {
-          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-          if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
-        } catch (e) {}
-      });
-    }
-
-    // === REAL, BEAUTIFUL, SLOW QURAN RECITATION PLAYER (MP3Quran / EveryAyah) ===
-    let _quranAudio = null;
-    let _quranAudioUrl = '';
-    function playQuranAudio(url, fallbackUrl, title, fallbackSpeak) {
-      const isAr = settings.uiLang === 'ar';
-      try {
-        if (_quranAudio && _quranAudioUrl === url && !_quranAudio.paused) {
-          _quranAudio.pause();
-          _quranAudio.currentTime = 0;
-          showToast(isAr ? '⏹ تم إيقاف التلاوة' : '⏹ Recitation paused');
-          return;
-        }
-        if (_quranAudio) { _quranAudio.pause(); }
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        _quranAudioUrl = url;
-        _quranAudio = new Audio(url);
-        _quranAudio.playbackRate = 0.92;
-        showToast(isAr ? `🎧 جارٍ تشغيل تلاوة ${title} بصوت هادئ...` : `🎧 Playing ${title}...`);
-        _quranAudio.play().catch(() => {
-          if (fallbackUrl) {
-            _quranAudio = new Audio(fallbackUrl);
-            _quranAudio.playbackRate = 0.92;
-            _quranAudio.play().catch(() => {
-              showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
-              speakText(fallbackSpeak, 'ar-SA');
-            });
-          } else {
-            showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
-            speakText(fallbackSpeak, 'ar-SA');
-          }
-        });
-      } catch (e) {
-        speakText(fallbackSpeak, 'ar-SA');
-      }
-    }
-
-    // === FIREBASE CLOUD LIFETIME LICENSE (separate collection: noor_tales_licenses) ===
-    const FB_PROJECT = 'smart-ledger-app-cadb0';
-    const FB_COLL = 'noor_tales_licenses';
-    const PRO_PHONE_KEY = 'noor_pro_phone_v1';
-
-    function cleanPhoneKey(p) {
-      return String(p || '').replace(/\D+/g, '').replace(/^00/, '').replace(/^0+/, '');
-    }
-
-    async function saveLicenseToCloud(phone, code) {
-      const pk = cleanPhoneKey(phone);
-      if (!pk || pk.length < 7) return false;
-      try {
-        saveJson(PRO_PHONE_KEY, pk);
-        const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/${FB_COLL}/${pk}`;
-        const body = {
-          fields: {
-            active: { booleanValue: true },
-            code: { stringValue: String(code || '') },
-            deviceId: { stringValue: String(getDeviceId() || '') },
-            app: { stringValue: 'noor_tales' },
-            updatedAt: { integerValue: String(Date.now()) }
-          }
-        };
-        const res = await fetch(url, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body)
-        });
-        return res.ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function restoreLicenseFromCloud(phone) {
-      const pk = cleanPhoneKey(phone);
-      if (!pk || pk.length < 7) return { ok: false, reason: 'bad_phone' };
-      try {
-        const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/${FB_COLL}/${pk}`;
-        const res = await fetch(url);
-        if (res.status === 404) return { ok: false, reason: 'not_found' };
-        if (!res.ok) return { ok: false, reason: 'error' };
-        const data = await res.json();
-        const f = data && data.fields;
-        if (f && f.active && f.active.booleanValue === true) {
-          saveJson(PRO_PHONE_KEY, pk);
-          saveJson(PRO_KEY, { code: computeActivationCode(getDeviceId()), ts: Date.now(), restored: true, phone: pk });
-          return { ok: true };
-        }
-        return { ok: false, reason: 'not_active' };
-      } catch (e) {
-        return { ok: false, reason: 'network' };
-      }
-    }
-
-    const _restoreBtn = document.getElementById('btn-pro-restore');
-    if (_restoreBtn) {
-      _restoreBtn.addEventListener('click', async () => {
-        const isAr = settings.uiLang === 'ar';
-        const msgEl = document.getElementById('pro-code-msg');
-        const phone = (document.getElementById('pro-phone-input')?.value || '').trim();
-        if (!phone || cleanPhoneKey(phone).length < 7) {
-          playSfx('wrong');
-          msgEl.className = 'text-[11px] font-black text-rose-400 text-center';
-          msgEl.textContent = isAr ? 'أدخل رقم الجوال أولاً لاسترجاع تفعيلك.' : 'Enter your phone number first.';
-          return;
-        }
-        msgEl.className = 'text-[11px] font-bold text-sky-300 text-center';
-        msgEl.textContent = isAr ? 'جارٍ البحث عن تفعيلك في السحابة...' : 'Checking cloud license...';
-        const r = await restoreLicenseFromCloud(phone);
-        if (r.ok) {
-          playSfx('win');
-          updateProUI();
-          if (typeof renderOasis === 'function') renderOasis();
-          msgEl.className = 'text-[11px] font-black text-emerald-400 text-center';
-          msgEl.textContent = isAr ? 'تم استرجاع تفعيلك بنجاح مدى الحياة! ✓' : 'Lifetime license restored! ✓';
-          setTimeout(() => document.getElementById('modal-pro').classList.add('hidden'), 1100);
-        } else {
-          playSfx('wrong');
-          msgEl.className = 'text-[11px] font-black text-amber-300 text-center';
-          msgEl.textContent = r.reason === 'network'
-            ? (isAr ? 'تأكد من الاتصال بالإنترنت وجرّب مرة أخرى.' : 'Check your internet connection and try again.')
-            : (isAr ? 'لم يتم العثور على تفعيل مرتبط بهذا الرقم.' : 'No active license found for this phone number.');
-        }
-      });
-    }
-    initDrawBoardOnce();
+      initDrawBoardOnce();
       renderDrawTemplateButtons();
       setTimeout(() => resizeDrawCanvas(false), 40);
     }
@@ -4818,6 +4644,179 @@
         showToast(settings.uiLang === 'ar' ? 'أحسنت يا بطل، أنت تعرف الصلاة ✓' : 'Awesome, you already mastered it ✓');
       }
     });
+
+    // Dedicated Fullscreen / Landscape toggle (CSS fullscreen fallback works 100% in Android WebView/APK!)
+    const _plFsBtn = document.getElementById('pl-fullscreen-btn');
+    const _plModalEl = document.getElementById('modal-player');
+    function setPlayerFsUI(active) {
+      if (!_plModalEl) return;
+      _plModalEl.classList.toggle('player-css-fs', active);
+      _plModalEl.classList.toggle('backdrop-blur-sm', !active);
+      document.body.classList.toggle('player-fs-lock', active);
+      if (active) { try { window.scrollTo(0, 0); } catch (e) {} }
+      const lbl = document.getElementById('pl-fs-lbl');
+      if (lbl) {
+        const isAr = settings.uiLang === 'ar';
+        lbl.textContent = active ? (isAr ? 'تصغير الشاشة' : 'Exit Fullscreen') : (isAr ? 'عرض بملء الشاشة' : 'Fullscreen');
+      }
+      if (_plFsBtn) {
+        _plFsBtn.className = active
+          ? 'flex-1 py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm card-press flex items-center justify-center gap-2'
+          : 'flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm card-press flex items-center justify-center gap-2';
+      }
+    }
+    if (_plFsBtn && _plModalEl) {
+      _plFsBtn.addEventListener('click', () => {
+        playSfx('tap');
+        const nextActive = !_plModalEl.classList.contains('player-css-fs');
+        setPlayerFsUI(nextActive);
+        try {
+          if (nextActive) {
+            if (_plModalEl.requestFullscreen) _plModalEl.requestFullscreen().catch(() => {});
+            else if (_plModalEl.webkitRequestFullscreen) _plModalEl.webkitRequestFullscreen();
+            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+          } else {
+            if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+            if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+          }
+        } catch (e) {}
+      });
+    }
+    // Always exit CSS fullscreen when closing player
+    const _plCloseBtn2 = document.getElementById('pl-close');
+    if (_plCloseBtn2) {
+      _plCloseBtn2.addEventListener('click', () => {
+        setPlayerFsUI(false);
+        try {
+          if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+        } catch (e) {}
+      });
+    }
+
+    // === REAL, BEAUTIFUL, SLOW QURAN RECITATION PLAYER (MP3Quran / EveryAyah) ===
+    let _quranAudio = null;
+    let _quranAudioUrl = '';
+    function playQuranAudio(url, fallbackUrl, title, fallbackSpeak) {
+      const isAr = settings.uiLang === 'ar';
+      try {
+        if (_quranAudio && _quranAudioUrl === url && !_quranAudio.paused) {
+          _quranAudio.pause();
+          _quranAudio.currentTime = 0;
+          showToast(isAr ? '⏹ تم إيقاف التلاوة' : '⏹ Recitation paused');
+          return;
+        }
+        if (_quranAudio) { _quranAudio.pause(); }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        _quranAudioUrl = url;
+        _quranAudio = new Audio(url);
+        _quranAudio.playbackRate = 0.92;
+        showToast(isAr ? `🎧 جارٍ تشغيل تلاوة ${title} بصوت هادئ...` : `🎧 Playing ${title}...`);
+        _quranAudio.play().catch(() => {
+          if (fallbackUrl) {
+            _quranAudio = new Audio(fallbackUrl);
+            _quranAudio.playbackRate = 0.92;
+            _quranAudio.play().catch(() => {
+              showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
+              speakText(fallbackSpeak, 'ar-SA');
+            });
+          } else {
+            showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
+            speakText(fallbackSpeak, 'ar-SA');
+          }
+        });
+      } catch (e) {
+        speakText(fallbackSpeak, 'ar-SA');
+      }
+    }
+
+    // === FIREBASE CLOUD LIFETIME LICENSE (separate collection: noor_tales_licenses) ===
+    const FB_PROJECT = 'smart-ledger-app-cadb0';
+    const FB_COLL = 'noor_tales_licenses';
+    const PRO_PHONE_KEY = 'noor_pro_phone_v1';
+
+    function cleanPhoneKey(p) {
+      return String(p || '').replace(/\D+/g, '').replace(/^00/, '').replace(/^0+/, '');
+    }
+
+    async function saveLicenseToCloud(phone, code) {
+      const pk = cleanPhoneKey(phone);
+      if (!pk || pk.length < 7) return false;
+      try {
+        saveJson(PRO_PHONE_KEY, pk);
+        const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/${FB_COLL}/${pk}`;
+        const body = {
+          fields: {
+            active: { booleanValue: true },
+            code: { stringValue: String(code || '') },
+            deviceId: { stringValue: String(getDeviceId() || '') },
+            app: { stringValue: 'noor_tales' },
+            updatedAt: { integerValue: String(Date.now()) }
+          }
+        };
+        const res = await fetch(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function restoreLicenseFromCloud(phone) {
+      const pk = cleanPhoneKey(phone);
+      if (!pk || pk.length < 7) return { ok: false, reason: 'bad_phone' };
+      try {
+        const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/${FB_COLL}/${pk}`;
+        const res = await fetch(url);
+        if (res.status === 404) return { ok: false, reason: 'not_found' };
+        if (!res.ok) return { ok: false, reason: 'error' };
+        const data = await res.json();
+        const f = data && data.fields;
+        if (f && f.active && f.active.booleanValue === true) {
+          saveJson(PRO_PHONE_KEY, pk);
+          saveJson(PRO_KEY, { code: computeActivationCode(getDeviceId()), ts: Date.now(), restored: true, phone: pk });
+          return { ok: true };
+        }
+        return { ok: false, reason: 'not_active' };
+      } catch (e) {
+        return { ok: false, reason: 'network' };
+      }
+    }
+
+    const _restoreBtn = document.getElementById('btn-pro-restore');
+    if (_restoreBtn) {
+      _restoreBtn.addEventListener('click', async () => {
+        const isAr = settings.uiLang === 'ar';
+        const msgEl = document.getElementById('pro-code-msg');
+        const phone = (document.getElementById('pro-phone-input')?.value || '').trim();
+        if (!phone || cleanPhoneKey(phone).length < 7) {
+          playSfx('wrong');
+          msgEl.className = 'text-[11px] font-black text-rose-400 text-center';
+          msgEl.textContent = isAr ? 'أدخل رقم الجوال أولاً لاسترجاع تفعيلك.' : 'Enter your phone number first.';
+          return;
+        }
+        msgEl.className = 'text-[11px] font-bold text-sky-300 text-center';
+        msgEl.textContent = isAr ? 'جارٍ البحث عن تفعيلك في السحابة...' : 'Checking cloud license...';
+        const r = await restoreLicenseFromCloud(phone);
+        if (r.ok) {
+          playSfx('win');
+          updateProUI();
+          if (typeof renderOasis === 'function') renderOasis();
+          msgEl.className = 'text-[11px] font-black text-emerald-400 text-center';
+          msgEl.textContent = isAr ? 'تم استرجاع تفعيلك بنجاح مدى الحياة! ✓' : 'Lifetime license restored! ✓';
+          setTimeout(() => document.getElementById('modal-pro').classList.add('hidden'), 1100);
+        } else {
+          playSfx('wrong');
+          msgEl.className = 'text-[11px] font-black text-amber-300 text-center';
+          msgEl.textContent = r.reason === 'network'
+            ? (isAr ? 'تأكد من الاتصال بالإنترنت وجرّب مرة أخرى.' : 'Check your internet connection and try again.')
+            : (isAr ? 'لم يتم العثور على تفعيل مرتبط بهذا الرقم.' : 'No active license found for this phone number.');
+        }
+      });
+    }
 
     initDrawBoardOnce();
     applyLanguage();
