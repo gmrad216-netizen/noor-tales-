@@ -1313,11 +1313,14 @@
       <a id="btn-pro-wa" href="#" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs card-press transition">💬 إرسال رمز الجهاز عبر واتساب</a>
 
       <div class="space-y-2 pt-1 border-t border-slate-800">
+        <label id="pro-phone-lbl" class="block text-xs font-bold text-emerald-300">رقم الجوال (لحفظ واسترجاع التفعيل سحابياً مدى الحياة)</label>
+        <input id="pro-phone-input" type="tel" placeholder="77XXXXXXX" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-center font-mono text-sm text-white" dir="ltr" />
         <label id="pro-code-lbl" class="block text-xs font-bold text-slate-300">أدخل كود التفعيل</label>
         <div class="flex items-center gap-2">
           <input id="pro-code-input" type="text" placeholder="NT-XXXX-XXXX" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-center font-mono text-sm text-white uppercase" dir="ltr" />
           <button id="btn-pro-activate" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs card-press">تفعيل</button>
         </div>
+        <button id="btn-pro-restore" type="button" class="w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-300 font-black text-xs card-press transition">☁️ استرجاع تفعيل سابق برقم الجوال (بعد الحذف)</button>
         <p id="pro-code-msg" class="text-[11px] font-bold text-center min-h-[1rem]"></p>
       </div>
     </div>
@@ -1728,7 +1731,7 @@
 
     const CURRICULUM_UNITS = [
       {
-        id: 'c_ikhlas', emoji: '💚',
+        id: 'c_ikhlas', emoji: '💚', audioUrl: 'https://server10.mp3quran.net/minsh/112.mp3',
         tAr: 'سورة الإخلاص', tEn: 'Surah Al-Ikhlas',
         itemsAr: [
           'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -1742,7 +1745,7 @@
         qAr: 'سورة الاخلاص للاطفال مكررة للحفظ', qEn: 'Surah Al Ikhlas for kids repeat memorization'
       },
       {
-        id: 'c_falaq', emoji: '🌅',
+        id: 'c_falaq', emoji: '🌅', audioUrl: 'https://server10.mp3quran.net/minsh/113.mp3',
         tAr: 'سورة الفلق', tEn: 'Surah Al-Falaq',
         itemsAr: [
           'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -1756,7 +1759,7 @@
         qAr: 'سورة الفلق للاطفال مكررة للحفظ', qEn: 'Surah Al Falaq for kids repeat memorization'
       },
       {
-        id: 'c_nas', emoji: '🛡️',
+        id: 'c_nas', emoji: '🛡️', audioUrl: 'https://server10.mp3quran.net/minsh/114.mp3',
         tAr: 'سورة الناس', tEn: 'Surah An-Nas',
         itemsAr: [
           'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -1770,7 +1773,7 @@
         qAr: 'سورة الناس للاطفال مكررة للحفظ', qEn: 'Surah An Nas for kids repeat memorization'
       },
       {
-        id: 'c_kursi', emoji: '✨',
+        id: 'c_kursi', emoji: '✨', audioUrl: 'https://everyayah.com/data/Husary_128kbps/002255.mp3', audioFallback: 'https://everyayah.com/data/Alafasy_128kbps/002255.mp3',
         tAr: 'آية الكرسي كاملة', tEn: 'Ayat al-Kursi (Full)',
         itemsAr: [
           'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
@@ -2606,7 +2609,7 @@
             Promise.resolve(capTTS.speak({
               text: String(text || ''),
               lang: targetLang,
-              rate: 0.9,
+              rate: 0.80,
               pitch: 1.0,
               volume: 1.0,
               category: 'ambient'
@@ -2623,7 +2626,7 @@
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = targetLang;
-        u.rate = 0.88;
+        u.rate = 0.80;
         u.onerror = () => {
           showToast(isAr ? 'تأكد من تفعيل صوت اللغة في إعدادات هاتفك' : 'Check that the language voice is installed in device settings');
         };
@@ -2672,42 +2675,10 @@
     }
 
     function playAnimalSound(a) {
-      const ctx = getAudioCtx();
-      if (ctx && settings.sfxEnabled !== false) {
-        try {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = a.type || 'triangle';
-          osc.frequency.setValueAtTime(a.f1, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(Math.max(40, a.f2), ctx.currentTime + a.dur);
-          gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + a.dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + a.dur + 0.04);
-          if (a.id === 'dog' || a.id === 'duck' || a.id === 'bird' || a.id === 'frog') {
-            const osc2 = ctx.createOscillator();
-            const g2 = ctx.createGain();
-            osc2.type = a.type || 'triangle';
-            osc2.frequency.setValueAtTime(a.f1 * 1.08, ctx.currentTime + a.dur + 0.08);
-            osc2.frequency.exponentialRampToValueAtTime(Math.max(40, a.f2 * 1.05), ctx.currentTime + a.dur * 2 + 0.08);
-            g2.gain.setValueAtTime(0.0001, ctx.currentTime + a.dur + 0.08);
-            g2.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + a.dur + 0.11);
-            g2.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + a.dur * 2 + 0.08);
-            osc2.connect(g2);
-            g2.connect(ctx.destination);
-            osc2.start(ctx.currentTime + a.dur + 0.08);
-            osc2.stop(ctx.currentTime + a.dur * 2 + 0.12);
-          }
-        } catch (e) {}
-      }
+      playSfx('tap');
       const isAr = settings.uiLang === 'ar';
-      showToast(`${a.e} ${isAr ? a.ar + ': ' + a.sndAr : a.en + ': ' + a.sndEn}`);
-      setTimeout(() => {
-        speakText(isAr ? `${a.ar} ... ${a.sndAr}` : `${a.en} ... ${a.sndEn}`, isAr ? 'ar-SA' : 'en-US');
-      }, 280);
+      showToast(`${a.e} ${isAr ? a.ar : a.en}`);
+      speakText(isAr ? a.ar : a.en, isAr ? 'ar-SA' : 'en-US');
     }
 
     function renderEdu() {
@@ -2793,8 +2764,8 @@
               <div class="text-[11px] font-bold text-amber-300">${escapeHtml(isAr ? a.sndAr : a.sndEn)}</div>
             </div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" data-asnd="${idx}" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black card-press">🔊 ${isAr ? 'صوت' : 'Sound'}</button>
-              <button type="button" data-avid="${escapeHtml(isAr ? a.qAr : a.qEn)}" class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black card-press">▶ ${isAr ? 'فيديو' : 'Video'}</button>
+              <button type="button" data-asnd="${idx}" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-black card-press">🗣️ ${isAr ? 'الاسم' : 'Name'}</button>
+              <button type="button" data-avid="${escapeHtml(isAr ? a.qAr : a.qEn)}" class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black card-press">▶ ${isAr ? 'صوت حقيقي' : 'Real Sound'}</button>
             </div>
           </div>
         `).join('');
@@ -3136,7 +3107,7 @@
             </div>
             <div class="space-y-2 pt-2">
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-curr-speak="${escapeHtml(u.speakAr || (u.itemsAr || []).join('. '))}" class="py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-md card-press flex items-center justify-center gap-1.5">🔊 <span>${isAr ? 'استماع' : 'Listen'}</span></button>
+                <button type="button" data-curr-audio="${escapeHtml(u.audioUrl || '')}" data-curr-fb="${escapeHtml(u.audioFallback || '')}" data-curr-title="${escapeHtml(isAr ? u.tAr : u.tEn)}" data-curr-speak="${escapeHtml(u.speakAr || (u.itemsAr || []).join('. '))}" class="py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-md card-press flex items-center justify-center gap-1.5">🔊 <span>${isAr ? (u.audioUrl ? 'تلاوة بصوت جميل' : 'استماع') : (u.audioUrl ? 'Play Recitation' : 'Listen')}</span></button>
                 <button type="button" data-curr-vid="${escapeHtml(isAr ? u.qAr : u.qEn)}" class="py-3 px-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-black shadow-md card-press flex items-center justify-center gap-1.5">▶ <span>${isAr ? 'مشاهدة' : 'Watch'}</span></button>
               </div>
               <button type="button" data-curr-done="${u.id}" class="w-full py-2.5 rounded-xl text-xs font-black card-press transition ${done ? 'bg-teal-500/20 text-teal-300 border border-teal-400/40' : 'bg-slate-800 hover:bg-teal-500 hover:text-slate-950 text-white border border-slate-700'}">
@@ -3149,7 +3120,12 @@
 
       cGrid.querySelectorAll('[data-curr-speak]').forEach(btn => btn.addEventListener('click', () => {
         playSfx('tap');
-        speakText(btn.dataset.currSpeak, 'ar-SA');
+        const url = btn.dataset.currAudio;
+        if (url) {
+          playQuranAudio(url, btn.dataset.currFb, btn.dataset.currTitle, btn.dataset.currSpeak);
+        } else {
+          speakText(btn.dataset.currSpeak, 'ar-SA');
+        }
       }));
       cGrid.querySelectorAll('[data-curr-vid]').forEach(btn => btn.addEventListener('click', () => {
         currentCat = 'edu';
@@ -3473,6 +3449,130 @@
           if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
           if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
         } catch (e) {}
+      });
+    }
+
+    // === REAL, BEAUTIFUL, SLOW QURAN RECITATION PLAYER (MP3Quran / EveryAyah) ===
+    let _quranAudio = null;
+    let _quranAudioUrl = '';
+    function playQuranAudio(url, fallbackUrl, title, fallbackSpeak) {
+      const isAr = settings.uiLang === 'ar';
+      try {
+        if (_quranAudio && _quranAudioUrl === url && !_quranAudio.paused) {
+          _quranAudio.pause();
+          _quranAudio.currentTime = 0;
+          showToast(isAr ? '⏹ تم إيقاف التلاوة' : '⏹ Recitation paused');
+          return;
+        }
+        if (_quranAudio) { _quranAudio.pause(); }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        _quranAudioUrl = url;
+        _quranAudio = new Audio(url);
+        _quranAudio.playbackRate = 0.92;
+        showToast(isAr ? `🎧 جارٍ تشغيل تلاوة ${title} بصوت هادئ...` : `🎧 Playing ${title}...`);
+        _quranAudio.play().catch(() => {
+          if (fallbackUrl) {
+            _quranAudio = new Audio(fallbackUrl);
+            _quranAudio.playbackRate = 0.92;
+            _quranAudio.play().catch(() => {
+              showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
+              speakText(fallbackSpeak, 'ar-SA');
+            });
+          } else {
+            showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
+            speakText(fallbackSpeak, 'ar-SA');
+          }
+        });
+      } catch (e) {
+        speakText(fallbackSpeak, 'ar-SA');
+      }
+    }
+
+    // === FIREBASE CLOUD LIFETIME LICENSE (separate collection: noor_tales_licenses) ===
+    const FB_PROJECT = 'smart-ledger-app-cadb0';
+    const FB_COLL = 'noor_tales_licenses';
+    const PRO_PHONE_KEY = 'noor_pro_phone_v1';
+
+    function cleanPhoneKey(p) {
+      return String(p || '').replace(/\D+/g, '').replace(/^00/, '').replace(/^0+/, '');
+    }
+
+    async function saveLicenseToCloud(phone, code) {
+      const pk = cleanPhoneKey(phone);
+      if (!pk || pk.length < 7) return false;
+      try {
+        saveJson(PRO_PHONE_KEY, pk);
+        const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/${FB_COLL}/${pk}`;
+        const body = {
+          fields: {
+            active: { booleanValue: true },
+            code: { stringValue: String(code || '') },
+            deviceId: { stringValue: String(getDeviceId() || '') },
+            app: { stringValue: 'noor_tales' },
+            updatedAt: { integerValue: String(Date.now()) }
+          }
+        };
+        const res = await fetch(url, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function restoreLicenseFromCloud(phone) {
+      const pk = cleanPhoneKey(phone);
+      if (!pk || pk.length < 7) return { ok: false, reason: 'bad_phone' };
+      try {
+        const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/${FB_COLL}/${pk}`;
+        const res = await fetch(url);
+        if (res.status === 404) return { ok: false, reason: 'not_found' };
+        if (!res.ok) return { ok: false, reason: 'error' };
+        const data = await res.json();
+        const f = data && data.fields;
+        if (f && f.active && f.active.booleanValue === true) {
+          saveJson(PRO_PHONE_KEY, pk);
+          saveJson(PRO_KEY, { code: computeActivationCode(getDeviceId()), ts: Date.now(), restored: true, phone: pk });
+          return { ok: true };
+        }
+        return { ok: false, reason: 'not_active' };
+      } catch (e) {
+        return { ok: false, reason: 'network' };
+      }
+    }
+
+    const _restoreBtn = document.getElementById('btn-pro-restore');
+    if (_restoreBtn) {
+      _restoreBtn.addEventListener('click', async () => {
+        const isAr = settings.uiLang === 'ar';
+        const msgEl = document.getElementById('pro-code-msg');
+        const phone = (document.getElementById('pro-phone-input')?.value || '').trim();
+        if (!phone || cleanPhoneKey(phone).length < 7) {
+          playSfx('wrong');
+          msgEl.className = 'text-[11px] font-black text-rose-400 text-center';
+          msgEl.textContent = isAr ? 'أدخل رقم الجوال أولاً لاسترجاع تفعيلك.' : 'Enter your phone number first.';
+          return;
+        }
+        msgEl.className = 'text-[11px] font-bold text-sky-300 text-center';
+        msgEl.textContent = isAr ? 'جارٍ البحث عن تفعيلك في السحابة...' : 'Checking cloud license...';
+        const r = await restoreLicenseFromCloud(phone);
+        if (r.ok) {
+          playSfx('win');
+          updateProUI();
+          if (typeof renderOasis === 'function') renderOasis();
+          msgEl.className = 'text-[11px] font-black text-emerald-400 text-center';
+          msgEl.textContent = isAr ? 'تم استرجاع تفعيلك بنجاح مدى الحياة! ✓' : 'Lifetime license restored! ✓';
+          setTimeout(() => document.getElementById('modal-pro').classList.add('hidden'), 1100);
+        } else {
+          playSfx('wrong');
+          msgEl.className = 'text-[11px] font-black text-amber-300 text-center';
+          msgEl.textContent = r.reason === 'network'
+            ? (isAr ? 'تأكد من الاتصال بالإنترنت وجرّب مرة أخرى.' : 'Check your internet connection and try again.')
+            : (isAr ? 'لم يتم العثور على تفعيل مرتبط بهذا الرقم.' : 'No active license found for this phone number.');
+        }
       });
     }
     initDrawBoardOnce();
@@ -3834,6 +3934,7 @@
       document.getElementById('pro-device-id').value = devId;
       document.getElementById('pro-code-msg').textContent = '';
       document.getElementById('pro-code-input').value = '';
+      const _phEl = document.getElementById('pro-phone-input'); if (_phEl) _phEl.value = loadJson(PRO_PHONE_KEY, '');
       document.getElementById('pro-modal-title').textContent = isAr ? '👑 تفعيل حكايات النور' : '👑 Activate Noor Tales';
       document.getElementById('pro-modal-sub').textContent = isAr ? 'افتح قسم واحة الطفل الذكي بالكامل لمرة واحدة مدى الحياة!' : 'Unlock the entire Smart Kids Oasis forever with a one-time payment!';
       document.getElementById('pro-price-lbl').textContent = isAr ? 'قيمة التفعيل لمرة واحدة' : 'One-Time Activation';
@@ -3867,6 +3968,8 @@
       const msgEl = document.getElementById('pro-code-msg');
       if (entered === expected) {
         saveJson(PRO_KEY, { code: entered, ts: Date.now() });
+        const _pVal = (document.getElementById('pro-phone-input')?.value || '').trim();
+        if (_pVal) { saveLicenseToCloud(_pVal, entered); }
         playSfx('win');
         updateProUI();
         if (typeof renderOasis === 'function') renderOasis();
