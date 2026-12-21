@@ -1678,7 +1678,9 @@
 
     const NUMBERS_LIST = [
       [1,'واحد','One','⭐'],[2,'اثنان','Two','⭐⭐'],[3,'ثلاثة','Three','⭐⭐⭐'],[4,'أربعة','Four','⭐⭐⭐⭐'],[5,'خمسة','Five','⭐⭐⭐⭐⭐'],
-      [6,'ستة','Six','🌟🌟🌟🌟🌟🌟'],[7,'سبعة','Seven','🌟🌟🌟🌟🌟🌟🌟'],[8,'ثمانية','Eight','🌟🌟🌟🌟🌟🌟🌟🌟'],[9,'تسعة','Nine','🌟🌟🌟🌟🌟🌟🌟🌟🌟'],[10,'عشرة','Ten','🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟']
+      [6,'ستة','Six','🌟🌟🌟🌟🌟🌟'],[7,'سبعة','Seven','🌟🌟🌟🌟🌟🌟🌟'],[8,'ثمانية','Eight','🌟🌟🌟🌟🌟🌟🌟🌟'],[9,'تسعة','Nine','🌟🌟🌟🌟🌟🌟🌟🌟🌟'],[10,'عشرة','Ten','🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟'],
+      [11,'أحد عشر','Eleven','🔵'.repeat(11)],[12,'اثنا عشر','Twelve','🔵'.repeat(12)],[13,'ثلاثة عشر','Thirteen','🔵'.repeat(13)],[14,'أربعة عشر','Fourteen','🔵'.repeat(14)],[15,'خمسة عشر','Fifteen','🔵'.repeat(15)],
+      [16,'ستة عشر','Sixteen','🟢'.repeat(16)],[17,'سبعة عشر','Seventeen','🟢'.repeat(17)],[18,'ثمانية عشر','Eighteen','🟢'.repeat(18)],[19,'تسعة عشر','Nineteen','🟢'.repeat(19)],[20,'عشرون','Twenty','⭐'.repeat(20)]
     ];
 
     const FUN_FACTS = [
@@ -1788,6 +1790,7 @@
       },
       {
         id: 'c_sabah', emoji: '🌅',
+        audioUrl: 'sounds/curr_c_sabah_ar.mp3',
         tAr: 'أذكار الصباح للأطفال', tEn: 'Morning Adhkar for Kids',
         itemsAr: [
           'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.',
@@ -1806,6 +1809,7 @@
       },
       {
         id: 'c_masa', emoji: '🌙',
+        audioUrl: 'sounds/curr_c_masa_ar.mp3',
         tAr: 'أذكار المساء للأطفال', tEn: 'Evening Adhkar for Kids',
         itemsAr: [
           'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.',
@@ -1824,6 +1828,7 @@
       },
       {
         id: 'c1', emoji: '🕋',
+        audioUrl: 'sounds/curr_c1_ar.mp3',
         tAr: 'أركان الإسلام الخمسة', tEn: 'The 5 Pillars of Islam',
         itemsAr: ['1. الشهادتان: لا إله إلا الله محمد رسول الله', '2. إقام الصلاة (5 صلوات في اليوم)', '3. إيتاء الزكاة لمساعدة الفقراء', '4. صوم شهر رمضان المبارك', '5. حج البيت لمن استطاع إليه سبيلاً'],
         itemsEn: ['1. Shahadah (Declaration of Faith)', '2. Salah (5 daily prayers)', '3. Zakah (Charity for the needy)', '4. Sawm (Fasting in Ramadan)', '5. Hajj (Pilgrimage to Makkah if able)'],
@@ -1831,6 +1836,7 @@
       },
       {
         id: 'c2', emoji: '💧',
+        audioUrl: 'sounds/curr_c2_ar.mp3',
         tAr: 'خطوات الوضوء الصحيح', tEn: 'How to Perform Wudu',
         itemsAr: ['1. النية وقول: بسم الله', '2. غسل اليدين ثم المضمضة والاستنشاق', '3. غسل الوجه ثم اليدين إلى المرفقين', '4. مسح الرأس والأذنين', '5. غسل القدمين إلى الكعبين (3 مرات)'],
         itemsEn: ['1. Intention and say Bismillah', '2. Wash hands, rinse mouth & nose', '3. Wash face, then arms to elbows', '4. Wipe head and ears', '5. Wash feet up to the ankles'],
@@ -1838,6 +1844,7 @@
       },
       {
         id: 'c3', emoji: '✨',
+        audioUrl: 'sounds/curr_c3_ar.mp3',
         tAr: 'أركان الإيمان الستة', tEn: 'The 6 Pillars of Iman',
         itemsAr: ['1. الإيمان بالله', '2. الإيمان بالملائكة', '3. الإيمان بالكتب السماوية', '4. الإيمان بالرسل والأنبياء', '5. الإيمان باليوم الآخر وبالقدر خيره وشره'],
         itemsEn: ['1. Belief in Allah', '2. Belief in Angels', '3. Belief in Holy Books', '4. Belief in Prophets & Messengers', '5. Belief in the Last Day & Qadar'],
@@ -1845,6 +1852,7 @@
       },
       {
         id: 'c4', emoji: '🤝',
+        audioUrl: 'sounds/curr_c4_ar.mp3',
         tAr: 'آداب التعامل والأخلاق', tEn: 'Good Manners & Kindness',
         itemsAr: ['الصدق والأمانة في القول والعمل', 'بر الوالدين وطاعتهما بالمعروف', 'إلقاء السلام والابتسامة في وجه الجميع', 'احترام الكبير والعطف على الصغير', 'النظافة وترتيب الغرفة والألعاب'],
         itemsEn: ['Always tell the truth and be honest', 'Respect and help your parents', 'Greet others with Salaam and smile', 'Respect elders and be gentle to young ones', 'Keep your room and toys clean'],
@@ -1852,6 +1860,7 @@
       },
       {
         id: 'c5', emoji: '📖',
+        audioUrl: 'sounds/curr_c5_ar.mp3',
         tAr: 'قصار السور للحفظ', tEn: 'Short Surahs to Memorize',
         itemsAr: ['سورة الفاتحة (أم الكتاب)', 'سورة الكوثر وسورة النصر', 'سورة العصر وسورة قريش', 'سورة الفيل وسورة الماعون'],
         itemsEn: ['Surah Al-Fatihah', 'Surah Al-Kawthar & An-Nasr', 'Surah Al-Asr & Quraysh', 'Surah Al-Fil & Al-Maun'],
@@ -1859,6 +1868,7 @@
       },
       {
         id: 'c6', emoji: '🌍',
+        audioUrl: 'sounds/curr_c6_ar.mp3',
         tAr: 'مهارات الحياة والعلوم', tEn: 'Life Skills & Early Science',
         itemsAr: ['معرفة أيام الأسبوع والأشهر الهجرية', 'الفصول الأربعة: الصيف، الشتاء، الربيع، الخريف', 'الحفاظ على الماء والكهرباء والبيئة', 'الأكل الصحي والنوم مبكراً'],
         itemsEn: ['Days of the week & Islamic months', 'Four seasons: Summer, Winter, Spring, Autumn', 'Saving water, energy, and caring for nature', 'Healthy eating & sleeping early'],
@@ -2609,8 +2619,8 @@
             Promise.resolve(capTTS.speak({
               text: String(text || ''),
               lang: targetLang,
-              rate: 0.80,
-              pitch: 1.0,
+              rate: 0.84,
+              pitch: 1.06,
               volume: 1.0,
               category: 'ambient'
             })).catch(() => {
@@ -2626,7 +2636,15 @@
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = targetLang;
-        u.rate = 0.80;
+        u.rate = 0.84;
+        u.pitch = 1.06;
+        try {
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          const langPrefix = targetLang.slice(0, 2).toLowerCase();
+          const preferred = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix) && /google|natural|enhanced|female|laila|salma|zariyah|hoda/i.test(v.name))
+            || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+          if (preferred) u.voice = preferred;
+        } catch (e) {}
         u.onerror = () => {
           showToast(isAr ? 'تأكد من تفعيل صوت اللغة في إعدادات هاتفك' : 'Check that the language voice is installed in device settings');
         };
@@ -2763,9 +2781,9 @@
               <div class="text-sm font-black text-white mt-1">${escapeHtml(isAr ? a.ar : a.en)}</div>
               <div class="text-[11px] font-bold text-amber-300">${escapeHtml(isAr ? a.sndAr : a.sndEn)}</div>
             </div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" data-asnd="${idx}" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-black card-press">🗣️ ${isAr ? 'الاسم' : 'Name'}</button>
-              <button type="button" data-avid="${escapeHtml(isAr ? a.qAr : a.qEn)}" class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black card-press">▶ ${isAr ? 'صوت حقيقي' : 'Real Sound'}</button>
+            <div class="space-y-1.5 pt-1">
+              <button type="button" data-asnd="${idx}" class="w-full py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black card-press whitespace-nowrap flex items-center justify-center gap-1">🔊 <span>${isAr ? 'اسمع الاسم' : 'Hear Name'}</span></button>
+              <button type="button" data-avid="${escapeHtml(isAr ? a.qAr : a.qEn)}" class="w-full py-1.5 px-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black card-press whitespace-nowrap flex items-center justify-center gap-1">▶ <span>${isAr ? 'مشاهدة الصوت' : 'Watch Sound'}</span></button>
             </div>
           </div>
         `).join('');
@@ -2789,24 +2807,32 @@
         const hGrid = document.getElementById('edu-healthy-grid');
         hGrid.innerHTML = HEALTHY_FOODS.map(f => {
           const isWashed = washed.includes(f.id);
+          const speakBenefit = isAr
+            ? `${f.ar}. ${f.bAr} ${f.mustWash ? 'ويجب غسلها جيداً بالماء قبل الأكل.' : ''}`
+            : `${f.en}. ${f.bEn} ${f.mustWash ? 'Wash it well with water before eating.' : ''}`;
           return `
-            <div class="bg-slate-900 border-2 ${isWashed ? 'border-emerald-400' : 'border-slate-800'} rounded-2xl p-3 text-center space-y-1.5 flex flex-col justify-between">
-              <div class="space-y-1">
+            <div class="bg-slate-900 border-2 ${isWashed ? 'border-emerald-400' : 'border-slate-800'} rounded-2xl p-3 text-center space-y-2 flex flex-col justify-between">
+              <button type="button" data-food-speak="${escapeHtml(speakBenefit)}" class="w-full text-center space-y-1 card-press cursor-pointer">
                 <div class="text-4xl">${f.e}</div>
                 <div class="text-sm font-black text-white">${escapeHtml(isAr ? f.ar : f.en)}</div>
                 <div class="text-[11px] font-bold text-slate-400 leading-snug">${escapeHtml(isAr ? f.bAr : f.bEn)}</div>
-                <span class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full ${f.mustWash ? 'bg-sky-500/20 text-sky-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                <span class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full ${f.mustWash ? 'bg-sky-500/20 text-sky-700' : 'bg-emerald-500/20 text-emerald-700'}">
                   ${f.mustWash ? (isAr ? '💧 يجب غسله بالماء' : '💧 Must wash first') : (isAr ? '✓ جاهز وصحي' : '✓ Healthy & ready')}
                 </span>
-              </div>
-              <div class="pt-1">
+              </button>
+              <div class="space-y-1.5 pt-0.5">
+                <button type="button" data-food-speak="${escapeHtml(speakBenefit)}" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black card-press flex items-center justify-center gap-1">🔊 <span>${isAr ? 'اسمع فائدتها' : 'Hear Benefit'}</span></button>
                 ${f.mustWash
-                  ? `<button type="button" data-wash-id="${f.id}" class="w-full py-2 rounded-xl text-xs font-black card-press transition ${isWashed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-sky-400 hover:bg-sky-300 text-slate-950'}">${isWashed ? (isAr ? 'مغسول ونظيف ✓' : 'Clean & Washed ✓') : (isAr ? '💧 اغسلها +1 ⭐' : '💧 Wash +1 ⭐')}</button>`
-                  : `<button type="button" data-h-vid="${escapeHtml(isAr ? 'فوائد ' + f.ar + ' للاطفال' : 'benefits of ' + f.en + ' for kids')}" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black card-press">▶ ${isAr ? 'شاهد فائدته' : 'Watch'}</button>`}
+                  ? `<button type="button" data-wash-id="${f.id}" class="w-full py-2 rounded-xl text-xs font-black card-press transition ${isWashed ? 'bg-emerald-100 text-emerald-800 border border-emerald-400' : 'bg-sky-600 hover:bg-sky-500 text-white'}">${isWashed ? (isAr ? 'مغسول ونظيف ✓' : 'Clean & Washed ✓') : (isAr ? '💧 اغسلها +1 ⭐' : '💧 Wash +1 ⭐')}</button>`
+                  : ''}
               </div>
             </div>
           `;
         }).join('');
+        hGrid.querySelectorAll('[data-food-speak]').forEach(btn => btn.addEventListener('click', () => {
+          playSfx('tap');
+          speakText(btn.dataset.foodSpeak, isAr ? 'ar-SA' : 'en-US');
+        }));
         hGrid.querySelectorAll('[data-wash-id]').forEach(btn => btn.addEventListener('click', () => {
           const id = btn.dataset.washId;
           const cur = loadJson(WASHED_FOODS_KEY, []);
@@ -3107,7 +3133,7 @@
             </div>
             <div class="space-y-2 pt-2">
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-curr-audio="${escapeHtml(u.audioUrl || '')}" data-curr-fb="${escapeHtml(u.audioFallback || '')}" data-curr-title="${escapeHtml(isAr ? u.tAr : u.tEn)}" data-curr-speak="${escapeHtml(u.speakAr || (u.itemsAr || []).join('. '))}" class="py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-md card-press flex items-center justify-center gap-1.5">🔊 <span>${isAr ? (u.audioUrl ? 'تلاوة بصوت جميل' : 'استماع') : (u.audioUrl ? 'Play Recitation' : 'Listen')}</span></button>
+                <button type="button" data-curr-audio="${escapeHtml(u.audioUrl || '')}" data-curr-fb="${escapeHtml(u.audioFallback || '')}" data-curr-title="${escapeHtml(isAr ? u.tAr : u.tEn)}" data-curr-speak="${escapeHtml(u.speakAr || (u.itemsAr || []).join('. '))}" class="py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-black shadow-md card-press flex items-center justify-center gap-1.5">🔊 <span>${isAr ? (u.audioUrl && !u.audioUrl.startsWith('sounds/') ? 'تلاوة بصوت جميل' : 'استماع') : (u.audioUrl && !u.audioUrl.startsWith('sounds/') ? 'Play Recitation' : 'Listen')}</span></button>
                 <button type="button" data-curr-vid="${escapeHtml(isAr ? u.qAr : u.qEn)}" class="py-3 px-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-black shadow-md card-press flex items-center justify-center gap-1.5">▶ <span>${isAr ? 'مشاهدة' : 'Watch'}</span></button>
               </div>
               <button type="button" data-curr-done="${u.id}" class="w-full py-2.5 rounded-xl text-xs font-black card-press transition ${done ? 'bg-teal-500/20 text-teal-300 border border-teal-400/40' : 'bg-slate-800 hover:bg-teal-500 hover:text-slate-950 text-white border border-slate-700'}">
@@ -4710,8 +4736,9 @@
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         _quranAudioUrl = url;
         _quranAudio = new Audio(url);
-        _quranAudio.playbackRate = 0.92;
-        showToast(isAr ? `🎧 جارٍ تشغيل تلاوة ${title} بصوت هادئ...` : `🎧 Playing ${title}...`);
+        const _isLocalSound = url.startsWith('sounds/');
+        _quranAudio.playbackRate = _isLocalSound ? 1.0 : 0.92;
+        showToast(isAr ? (_isLocalSound ? `🎧 جارٍ تشغيل ${title}...` : `🎧 جارٍ تشغيل تلاوة ${title} بصوت هادئ...`) : `🎧 Playing ${title}...`);
         _quranAudio.play().catch(() => {
           if (fallbackUrl) {
             _quranAudio = new Audio(fallbackUrl);
