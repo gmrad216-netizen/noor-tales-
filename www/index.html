@@ -1111,17 +1111,21 @@
           <p id="pl-channel" class="text-[11px] text-emerald-300 font-semibold truncate"></p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="pl-fav" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200" title="مفضلة"><i data-lucide="heart" class="w-4 h-4"></i></button>
+          <button id="pl-fav" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-base flex items-center justify-center" title="مفضلة">🤍</button>
           <button id="pl-hide-btn" type="button" class="px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 text-[11px] font-extrabold flex items-center gap-1" title="إخفاء هذا الفيديو">
-            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i>
+            <span>🚫</span>
             <span id="pl-hide-lbl" class="hidden sm:inline">إخفاء</span>
           </button>
-          <button id="pl-close" type="button" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200" title="إغلاق"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button id="pl-close" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-black text-base flex items-center justify-center" title="إغلاق">✕</button>
         </div>
       </div>
 
-      <div class="aspect-video w-full bg-black">
-        <iframe id="pl-iframe" class="w-full h-full" src="" title="Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div id="pl-video-box" class="aspect-video w-full bg-black relative">
+        <iframe id="pl-iframe" class="w-full h-full" src="" title="Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+      </div>
+
+      <div class="px-3.5 pt-2.5 flex items-center gap-2">
+        <button id="pl-fullscreen-btn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm card-press flex items-center justify-center gap-2">⛶ <span id="pl-fs-lbl">عرض بملء الشاشة</span></button>
       </div>
 
       <div class="p-3.5 overflow-y-auto space-y-1">
@@ -3323,7 +3327,28 @@
     function openFullscreenDraw() {
       document.getElementById('modal-draw').classList.remove('hidden');
   
-      initDrawBoardOnce();
+  
+    // Dedicated Fullscreen / Landscape toggle for Kids Video Player
+    const _plFsBtn = document.getElementById('pl-fullscreen-btn');
+    if (_plFsBtn) {
+      _plFsBtn.addEventListener('click', async () => {
+        const box = document.getElementById('pl-video-box');
+        if (!box) return;
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+            if (screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+          } else {
+            if (box.requestFullscreen) await box.requestFullscreen();
+            else if (box.webkitRequestFullscreen) await box.webkitRequestFullscreen();
+            if (screen.orientation && screen.orientation.lock) { try { await screen.orientation.lock('landscape'); } catch (e) {} }
+          }
+        } catch (e) {
+          showToast(settings.uiLang === 'ar' ? 'أدِر الهاتف بالعرض أو اضغط سهم التكبير داخل الفيديو' : 'Rotate your phone sideways or tap expand inside the video');
+        }
+      });
+    }
+    initDrawBoardOnce();
       renderDrawTemplateButtons();
       setTimeout(() => resizeDrawCanvas(false), 40);
     }
