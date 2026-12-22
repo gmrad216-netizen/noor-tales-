@@ -839,13 +839,13 @@
       <!-- OASIS SUB-PANEL: FUN, MEMORY GAME & STICKERS SHOP (ترفيهي) -->
       <div id="oasis-panel-fun" class="hidden space-y-4 pop-in">
         <!-- Fun Mode Switcher -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" data-fun-mode="stickers" class="fun-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-black bg-amber-400 text-slate-950 transition card-press">🏅 ألبوم الملصقات</button>
-          <button type="button" data-fun-mode="memory" class="fun-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-black bg-slate-800 text-slate-200 transition card-press">🧠 الذاكرة</button>
-          <button type="button" data-fun-mode="balloons" class="fun-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-black bg-slate-800 text-slate-200 transition card-press">🎈 البالونات</button>
-          <button type="button" data-fun-mode="riddle" class="fun-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-black bg-slate-800 text-slate-200 transition card-press">🔍 لغز الإيموجي</button>
-          <button type="button" data-fun-mode="ttt" class="fun-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-black bg-slate-800 text-slate-200 transition card-press">🌟 إكس أو</button>
-          <button type="button" data-fun-mode="quiz" class="fun-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-black bg-slate-800 text-slate-200 transition card-press">🎯 المسابقة</button>
+        <div class="grid grid-cols-3 gap-2.5 pb-1">
+          <button type="button" data-fun-mode="stickers" class="fun-mode-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl text-xs font-black text-white bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg ring-4 ring-amber-300 transition card-press"><span class="text-2xl leading-none">🏅</span><span class="leading-tight text-center">ألبوم الملصقات</span></button>
+          <button type="button" data-fun-mode="memory" class="fun-mode-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl text-xs font-black text-white bg-gradient-to-br from-sky-400 to-blue-600 shadow-md opacity-85 transition card-press"><span class="text-2xl leading-none">🧠</span><span class="leading-tight text-center">الذاكرة</span></button>
+          <button type="button" data-fun-mode="balloons" class="fun-mode-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl text-xs font-black text-white bg-gradient-to-br from-pink-400 to-rose-600 shadow-md opacity-85 transition card-press"><span class="text-2xl leading-none">🎈</span><span class="leading-tight text-center">البالونات</span></button>
+          <button type="button" data-fun-mode="riddle" class="fun-mode-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl text-xs font-black text-white bg-gradient-to-br from-emerald-400 to-teal-600 shadow-md opacity-85 transition card-press"><span class="text-2xl leading-none">🔍</span><span class="leading-tight text-center">لغز الإيموجي</span></button>
+          <button type="button" data-fun-mode="ttt" class="fun-mode-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl text-xs font-black text-white bg-gradient-to-br from-violet-400 to-purple-600 shadow-md opacity-85 transition card-press"><span class="text-2xl leading-none">🌟</span><span class="leading-tight text-center">إكس أو</span></button>
+          <button type="button" data-fun-mode="quiz" class="fun-mode-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl text-xs font-black text-white bg-gradient-to-br from-indigo-400 to-cyan-600 shadow-md opacity-85 transition card-press"><span class="text-2xl leading-none">🎯</span><span class="leading-tight text-center">المسابقة</span></button>
         </div>
 
         <!-- 1. COLLECTIBLE STICKERS SHOP -->
@@ -3639,7 +3639,15 @@
     function renderFunPanel() {
       ['stickers', 'memory', 'balloons', 'riddle', 'ttt', 'quiz'].forEach(m => {
         const btn = document.querySelector(`[data-fun-mode="${m}"]`);
-        if (btn) btn.className = `fun-mode-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-black transition card-press ${funMode === m ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-200'}`;
+        const _funColors = {
+          stickers: 'from-amber-400 to-orange-500',
+          memory: 'from-sky-400 to-blue-600',
+          balloons: 'from-pink-400 to-rose-600',
+          riddle: 'from-emerald-400 to-teal-600',
+          ttt: 'from-violet-400 to-purple-600',
+          quiz: 'from-indigo-400 to-cyan-600'
+        };
+        if (btn) btn.className = `fun-mode-btn flex flex-col items-center justify-center gap-1.5 py-3.5 px-2 rounded-2xl text-xs font-black text-white bg-gradient-to-br ${_funColors[m]} transition card-press ${funMode === m ? 'shadow-lg ring-4 ring-amber-300 scale-[1.03]' : 'shadow-md opacity-80'}`;
         const wrap = document.getElementById('fun-' + m + '-wrap');
         if (wrap) wrap.classList.toggle('hidden', funMode !== m);
       });
@@ -4634,14 +4642,19 @@
             <p class="text-xs sm:text-sm font-bold text-white leading-relaxed">${escapeHtml(isAr ? s.sayAr : s.sayEn)}</p>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-salah-speak="${escapeHtml(s.speak)}" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black card-press flex items-center justify-center gap-1">🔊 <span>${isAr ? 'استماع' : 'Listen'}</span></button>
+            <button type="button" data-salah-num="${s.num}" data-salah-title="${escapeHtml(isAr ? s.tAr : s.tEn)}" data-salah-speak="${escapeHtml(s.speak)}" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black card-press flex items-center justify-center gap-1">🔊 <span>${isAr ? 'استماع' : 'Listen'}</span></button>
             <button type="button" data-salah-watch="${escapeHtml(isAr ? s.qAr : s.qEn)}" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-black card-press flex items-center justify-center gap-1">▶ <span>${isAr ? 'مشاهدة' : 'Watch'}</span></button>
           </div>
         </div>
       `).join('');
       sGrid.querySelectorAll('[data-salah-speak]').forEach(btn => btn.addEventListener('click', () => {
         playSfx('tap');
-        speakText(btn.dataset.salahSpeak, 'ar-SA');
+        const num = btn.dataset.salahNum;
+        if (num) {
+          playQuranAudio(`sounds/salah_${num}_ar.mp3`, '', btn.dataset.salahTitle || '', btn.dataset.salahSpeak);
+        } else {
+          speakText(btn.dataset.salahSpeak, 'ar-SA');
+        }
       }));
       sGrid.querySelectorAll('[data-salah-watch]').forEach(btn => btn.addEventListener('click', () => {
         playSfx('tap');
