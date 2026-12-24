@@ -2861,7 +2861,7 @@
           const cur = activeLetters[selectedLetterIdx];
           playSfx('tap');
           renderEdu();
-          playQuranAudio(`sounds/${isEnglishSet ? 'let_en_' : 'let_ar_'}${selectedLetterIdx}.mp3`, `${cur[0]} - ${cur[1]}`);
+          playQuranAudio(`sounds/${isEnglishSet ? 'let_en_' : 'let_ar_'}${selectedLetterIdx}.mp3`, '', `${cur[0]} - ${cur[1]}`, `${cur[0]} ... ${cur[1]}`);
         }));
       }
 
@@ -3079,7 +3079,7 @@
       document.getElementById('btn-quiz-next').classList.add('hidden');
       const opts = isAr ? q.oAr : q.oEn;
       if (!document.getElementById('fun-quiz-wrap').classList.contains('hidden')) {
-        setTimeout(() => { if (isAr) playQuranAudio(`sounds/quiz_${quizIdx % QUIZ_BANK.length}_ar.mp3`, 'سؤال المسابقة'); else speakText(qText, 'en-US'); }, 180);
+        setTimeout(() => { if (isAr) playQuranAudio(`sounds/quiz_${quizIdx % QUIZ_BANK.length}_ar.mp3`, '', 'سؤال المسابقة', qText); else speakText(qText, 'en-US'); }, 180);
       }
       const wrap = document.getElementById('quiz-options');
       wrap.innerHTML = opts.map((op, i) => `<button type="button" data-qopt="${i}" class="py-3 px-4 rounded-2xl bg-slate-800 hover:bg-purple-500/40 border-2 border-slate-700 text-sm font-black text-white transition card-press">${escapeHtml(op)}</button>`).join('');
@@ -3115,7 +3115,7 @@
       const isAr = settings.uiLang === 'ar';
       const q = QUIZ_BANK[quizIdx % QUIZ_BANK.length];
       playSfx('tap');
-      if (isAr) playQuranAudio(`sounds/quiz_${quizIdx % QUIZ_BANK.length}_ar.mp3`, 'سؤال المسابقة');
+      if (isAr) playQuranAudio(`sounds/quiz_${quizIdx % QUIZ_BANK.length}_ar.mp3`, '', 'سؤال المسابقة', q.qAr);
       else speakText(q.qEn, 'en-US');
     });
 
@@ -3159,12 +3159,13 @@
       const isEnglishSet = eduMode === 'enletters';
       const activeLetters = isEnglishSet ? ENGLISH_LETTERS : ARABIC_LETTERS;
       const cur = activeLetters[selectedLetterIdx] || activeLetters[0];
-      playQuranAudio(`sounds/${isEnglishSet ? 'let_en_' : 'let_ar_'}${selectedLetterIdx}.mp3`, `${cur[0]} - ${cur[1]}`);
+      playQuranAudio(`sounds/${isEnglishSet ? 'let_en_' : 'let_ar_'}${selectedLetterIdx}.mp3`, '', `${cur[0]} - ${cur[1]}`, `${cur[0]} ... ${cur[1]}`);
     });
     document.getElementById('btn-speak-num').addEventListener('click', () => {
       const cur = NUMBERS_LIST[selectedNumIdx] || NUMBERS_LIST[0];
       const isAr = settings.uiLang === 'ar';
-      speakText(isAr ? cur[1] : cur[2], isAr ? 'ar-SA' : 'en-US');
+      if (isAr) playQuranAudio(`sounds/num_${cur[0]}_ar.mp3`, '', cur[1], cur[1]);
+      else speakText(cur[2], 'en-US');
     });
     document.getElementById('btn-dyk-next').addEventListener('click', () => {
       dykIdx = (dykIdx + 1) % FUN_FACTS.length;
@@ -4081,7 +4082,7 @@
       if (spkLbl) spkLbl.textContent = isAr ? 'اسمع اللغز' : 'Listen to Riddle';
       document.getElementById('rid-feedback').textContent = '';
       if (!document.getElementById('fun-riddle-wrap').classList.contains('hidden')) {
-        setTimeout(() => { if (isAr) playQuranAudio(`sounds/rid_${ridIdx % RIDDLES_BANK.length}_ar.mp3`, 'لغز الإيموجي'); else speakText(clueText, 'en-US'); }, 180);
+        setTimeout(() => { if (isAr) playQuranAudio(`sounds/rid_${ridIdx % RIDDLES_BANK.length}_ar.mp3`, '', 'لغز الإيموجي', clueText); else speakText(clueText, 'en-US'); }, 180);
       }
       const wrap = document.getElementById('rid-options');
       wrap.innerHTML = r.opts.map((em, i) => `<button type="button" data-ropt="${i}" class="py-4 rounded-2xl bg-slate-800 hover:bg-emerald-500/30 border-2 border-slate-700 text-4xl transition card-press">${em}</button>`).join('');
@@ -4114,7 +4115,7 @@
       const isAr = settings.uiLang === 'ar';
       const r = RIDDLES_BANK[ridIdx % RIDDLES_BANK.length];
       playSfx('tap');
-      if (isAr) playQuranAudio(`sounds/rid_${ridIdx % RIDDLES_BANK.length}_ar.mp3`, 'لغز الإيموجي');
+      if (isAr) playQuranAudio(`sounds/rid_${ridIdx % RIDDLES_BANK.length}_ar.mp3`, '', 'لغز الإيموجي', r.ar);
       else speakText(r.en, 'en-US');
     });
 
@@ -4871,11 +4872,11 @@
             _quranAudio = new Audio(fallbackUrl);
             _quranAudio.playbackRate = 0.92;
             _quranAudio.play().catch(() => {
-              showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
+              showToast(isAr ? (_isLocalSound ? `⚠️ تعذّر تشغيل ${url}` : 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية') : 'No internet for audio — using device voice');
               speakText(fallbackSpeak, 'ar-SA');
             });
           } else {
-            showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
+            showToast(isAr ? (_isLocalSound ? `⚠️ ملف الصوت غير موجود: ${url}` : 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية') : 'No internet for audio — using device voice');
             speakText(fallbackSpeak, 'ar-SA');
           }
         });
