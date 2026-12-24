@@ -348,6 +348,80 @@
       color: #ffffff !important;
       text-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
     }
+    /* === PLAYFUL WARM STRIPED KIDS EDU MENU (Inspired by 58508.jpg) === */
+    .edu-kids-board {
+      background: repeating-linear-gradient(90deg, #f1d9b4 0px, #f1d9b4 24px, #fbf0dd 24px, #fbf0dd 48px);
+      border: 3px solid #e5c391;
+      border-radius: 1.5rem;
+      padding: 0.9rem 0.65rem;
+      box-shadow: 0 8px 24px rgba(120, 72, 24, 0.14);
+    }
+    .edu-ribbon-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      min-height: 60px;
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.85rem;
+      border: 2.5px solid rgba(255,255,255,0.75);
+      box-shadow: 0 5px 0 rgba(0,0,0,0.16), 0 8px 14px rgba(0,0,0,0.10);
+      color: #ffffff;
+      font-weight: 900;
+      text-shadow: 0 2px 3px rgba(0,0,0,0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .edu-ribbon-btn:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.16);
+    }
+    .edu-drill-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 54px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 3.5px dashed var(--badge-c, #ef4444);
+      border-radius: 9999px;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.10);
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--badge-c, #ef4444);
+      line-height: 1.05;
+      transition: transform 0.12s ease;
+    }
+    .edu-drill-badge.sq {
+      border-radius: 0.9rem;
+    }
+    .edu-drill-badge:active { transform: scale(0.94); }
+    .edu-quiz-ticket {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 48px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border: 2.5px solid #ffedd5;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 0 #c2410c;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+      transition: transform 0.12s ease;
+    }
+    .edu-quiz-ticket:active { transform: translateY(2px) scale(0.95); }
+    @media (min-width: 640px) {
+      .edu-kids-board { padding: 1.25rem; }
+      .edu-ribbon-btn { min-height: 72px; padding: 0.65rem 1rem; }
+      .edu-drill-badge { width: 70px; height: 64px; font-size: 12px; }
+      .edu-quiz-ticket { width: 76px; height: 54px; font-size: 13px; }
+    }
   </style>
 </head>
 <body class="kids-bright min-h-screen pb-24 selection:bg-emerald-500/30">
@@ -581,68 +655,87 @@
         </button>
 
         <!-- Big 2-Column Organized Lesson Grid (Matching Screenshot Layout!) -->
-        <div id="edu-menu-grid" class="grid grid-cols-2 gap-3">
-          <div class="col-span-2 grid grid-cols-3 gap-2 pb-1">
-            <button type="button" data-drill-start="words" class="rounded-2xl py-2.5 px-2 bg-amber-400 hover:bg-amber-300 text-slate-950 border-2 border-amber-200 shadow-md text-[11px] font-black card-press flex flex-col items-center gap-0.5">
-              <span class="text-lg">⭐</span>
-              <span id="dr-lbl-words">تدريب الكلمات</span>
+        <div id="edu-menu-grid" class="edu-kids-board space-y-2.5 sm:space-y-3">
+          <!-- Featured Salah Banner -->
+          <button type="button" data-edu-open="salah" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#047857 0%,#059669 60%,#0d9488 100%); min-height:66px;">
+            <div class="text-start space-y-0.5 pr-1">
+              <div class="text-sm sm:text-base font-black leading-tight" id="em-salah-title">تعليم الصلاة للأطفال</div>
+              <div class="text-[10px] sm:text-xs font-bold opacity-95" id="em-salah-sub">كم نصلي • كيف نصلي • ماذا نقول في كل خطوة</div>
+            </div>
+            <span class="text-4xl sm:text-5xl shrink-0 leading-none">🕌</span>
+          </button>
+
+          <!-- Row 1: الأعداد | تدريب | قرآن كريم -->
+          <div class="grid grid-cols-[1fr_62px_1fr] sm:grid-cols-[1fr_80px_1fr] gap-2 sm:gap-3 items-center">
+            <button type="button" data-edu-open="numbers" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ef4444,#dc2626);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-numbers">الأعداد</span>
+              <span class="text-xl sm:text-2xl font-black text-yellow-300 leading-none shrink-0">3<span class="text-sky-200 text-lg">5</span></span>
             </button>
-            <button type="button" data-drill-start="count" class="rounded-2xl py-2.5 px-2 bg-rose-500 hover:bg-rose-400 text-white border-2 border-rose-200 shadow-md text-[11px] font-black card-press flex flex-col items-center gap-0.5">
-              <span class="text-lg">🔢</span>
-              <span id="dr-lbl-count">تدريب العد</span>
+            <button type="button" data-drill-start="count" class="edu-drill-badge" style="--badge-c:#ef4444;">
+              <span id="dr-lbl-count">تدريب</span>
             </button>
-            <button type="button" data-drill-start="harakat" class="rounded-2xl py-2.5 px-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 border-2 border-emerald-200 shadow-md text-[11px] font-black card-press flex flex-col items-center gap-0.5">
-              <span class="text-lg">🎯</span>
-              <span id="dr-lbl-har">تدريب الحركات</span>
+            <button type="button" data-edu-open="quran" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#84cc16,#65a30d);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-quran">قرآن كريم</span>
+              <span class="text-2xl sm:text-3xl leading-none shrink-0">📖</span>
             </button>
           </div>
-          <button type="button" data-edu-open="salah" class="edu-menu-card col-span-2 rounded-2xl p-4 sm:p-5 text-white shadow-xl card-press flex items-center justify-between gap-3 border-2 border-emerald-200/70" style="background:linear-gradient(135deg,#047857 0%,#059669 60%,#0d9488 100%);">
-            <div class="text-start space-y-0.5">
-              <div class="text-base sm:text-lg font-black leading-tight" id="em-salah-title">تعليم الصلاة للأطفال</div>
-              <div class="text-xs font-bold opacity-95" id="em-salah-sub">كم نصلي • كيف نصلي • ماذا نقول في كل خطوة</div>
-            </div>
-            <span class="text-5xl shrink-0">🕌</span>
-          </button>
-          <button type="button" data-edu-open="numbers" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#ef4444,#dc2626);">
-            <span class="text-sm sm:text-base font-black" id="em-numbers">الأعداد</span>
-            <span class="text-3xl">🔢</span>
-          </button>
-          <button type="button" data-edu-open="quran" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#84cc16,#65a30d);">
-            <span class="text-sm sm:text-base font-black" id="em-quran">قرآن كريم</span>
-            <span class="text-3xl">📖</span>
-          </button>
-          <button type="button" data-edu-open="letters" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#f97316,#ea580c);">
-            <span class="text-sm sm:text-base font-black" id="em-letters">الحروف العربية</span>
-            <span class="text-xl font-black bg-white/25 px-2 py-1 rounded-xl">أ ب ت</span>
-          </button>
-          <button type="button" data-edu-open="animals" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#ec4899,#db2777);">
-            <span class="text-sm sm:text-base font-black" id="em-animals">الحيوانات</span>
-            <span class="text-3xl">🐓</span>
-          </button>
-          <button type="button" data-edu-open="shapes" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
-            <span class="text-sm sm:text-base font-black" id="em-shapes">أشكال الحروف</span>
-            <span class="text-xl font-black bg-white/25 px-2 py-1 rounded-xl">كـ ـك</span>
-          </button>
-          <button type="button" data-edu-open="healthy" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">
-            <span class="text-sm sm:text-base font-black" id="em-healthy">الفواكه والخضار</span>
-            <span class="text-3xl">🍏</span>
-          </button>
-          <button type="button" data-edu-open="harakat" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#10b981,#059669);">
-            <span class="text-sm sm:text-base font-black" id="em-harakat">حركات الحروف</span>
-            <span class="text-xl font-black bg-white/25 px-2 py-1 rounded-xl">بَ بُ بِ</span>
-          </button>
-          <button type="button" data-edu-open="colors" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);">
-            <span class="text-sm sm:text-base font-black" id="em-colors">الألوان</span>
-            <span class="text-3xl">🎨</span>
-          </button>
-          <button type="button" data-edu-open="enletters" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">
-            <span class="text-sm sm:text-base font-black" id="em-enletters">الإنجليزية</span>
-            <span class="text-lg font-black bg-white/25 px-2 py-1 rounded-xl">A B C</span>
-          </button>
-          <button type="button" data-edu-open="math" class="edu-menu-card rounded-2xl p-4 text-white shadow-lg card-press flex items-center justify-between gap-2" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
-            <span class="text-sm sm:text-base font-black" id="em-math">الحساب</span>
-            <span class="text-lg font-black bg-white/25 px-2 py-1 rounded-xl">＋－×</span>
-          </button>
+
+          <!-- Row 2: الحروف | تدريب | الحيوانات -->
+          <div class="grid grid-cols-[1fr_62px_1fr] sm:grid-cols-[1fr_80px_1fr] gap-2 sm:gap-3 items-center">
+            <button type="button" data-edu-open="letters" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-letters">الحروف</span>
+              <span class="text-[11px] sm:text-sm font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">أ ب ت</span>
+            </button>
+            <button type="button" data-drill-start="words" class="edu-drill-badge sq" style="--badge-c:#f97316;">
+              <span id="dr-lbl-words">تدريب</span>
+            </button>
+            <button type="button" data-edu-open="animals" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ec4899,#db2777);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-animals">الحيوانات</span>
+              <span class="text-2xl sm:text-3xl leading-none shrink-0">🐓</span>
+            </button>
+          </div>
+
+          <!-- Row 3: أشكال الحروف | تدريب | الفواكه والخضار -->
+          <div class="grid grid-cols-[1fr_62px_1fr] sm:grid-cols-[1fr_80px_1fr] gap-2 sm:gap-3 items-center">
+            <button type="button" data-edu-open="shapes" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+              <span class="text-[12px] sm:text-sm leading-tight" id="em-shapes">أشكال الحروف</span>
+              <span class="text-[10px] sm:text-xs font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">كـ ك</span>
+            </button>
+            <button type="button" data-drill-start="harakat" class="edu-drill-badge" style="--badge-c:#d97706;">
+              <span id="dr-lbl-har">تدريب</span>
+            </button>
+            <button type="button" data-edu-open="healthy" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#a855f7,#7c3aed);">
+              <span class="text-[11px] sm:text-sm leading-tight" id="em-healthy">الفواكه والخضار</span>
+              <span class="text-xl sm:text-2xl leading-none shrink-0">🍏</span>
+            </button>
+          </div>
+
+          <!-- Row 4: حركات الحروف | اختبار | الألوان -->
+          <div class="grid grid-cols-[1fr_62px_1fr] sm:grid-cols-[1fr_80px_1fr] gap-2 sm:gap-3 items-center">
+            <button type="button" data-edu-open="harakat" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
+              <span class="text-[12px] sm:text-sm leading-tight" id="em-harakat">حركات الحروف</span>
+              <span class="text-[10px] sm:text-xs font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">بَ بُ</span>
+            </button>
+            <button type="button" id="btn-edu-shortcut-quiz" class="edu-quiz-ticket">
+              <span>اختبار</span>
+            </button>
+            <button type="button" data-edu-open="colors" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-colors">الألوان</span>
+              <span class="text-2xl sm:text-3xl leading-none shrink-0">🎨</span>
+            </button>
+          </div>
+
+          <!-- Row 5: الإنجليزية | الحساب -->
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-0.5">
+            <button type="button" data-edu-open="enletters" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-enletters">الإنجليزية</span>
+              <span class="text-xs sm:text-sm font-black bg-white/25 px-2 py-0.5 rounded-lg leading-tight shrink-0">A B C</span>
+            </button>
+            <button type="button" data-edu-open="math" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-math">الحساب</span>
+              <span class="text-xs sm:text-sm font-black bg-white/25 px-2 py-0.5 rounded-lg leading-tight shrink-0">＋－×</span>
+            </button>
+          </div>
         </div>
 
         <!-- 5-STAR INTERACTIVE PRACTICE DRILL (Matching user screenshots 57801/57802/57803!) -->
@@ -2671,7 +2764,7 @@
               <p class="text-xs text-slate-400 font-semibold">${escapeHtml(isAr ? it.noteAr : it.noteEn)}</p>
             </div>
             <div class="flex items-center gap-2 pt-1 flex-wrap">
-              <button type="button" data-deeni-speak="${escapeHtml(it.textAr)}" data-speak-lang="ar-SA" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-slate-200 card-press">🔊 ${isAr ? 'اسمع عربي' : 'AR'}</button>
+              <button type="button" data-deeni-id="${it.id}" data-deeni-title="${escapeHtml(isAr ? it.tAr : it.tEn)}" data-deeni-speak="${escapeHtml(it.textAr)}" data-speak-lang="ar-SA" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-slate-200 card-press">🔊 ${isAr ? 'اسمع عربي' : 'AR'}</button>
               <button type="button" data-deeni-speak="${escapeHtml(it.textEn)}" data-speak-lang="en-US" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-extrabold text-amber-300 card-press">🔊 EN</button>
               <button type="button" data-deeni-done="${it.id}" class="flex-1 min-w-[110px] py-2 rounded-xl text-xs font-black card-press transition ${done ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'}">
                 ${done ? (isAr ? 'حفظتها ✓' : 'Learned ✓') : (isAr ? 'حفظتها! +1 ⭐' : 'Learned! +1 ⭐')}
@@ -2680,7 +2773,14 @@
           </div>
         `;
       }).join('');
-      grid.querySelectorAll('[data-deeni-speak]').forEach(b => b.addEventListener('click', () => speakText(b.dataset.deeniSpeak, b.dataset.speakLang || 'ar-SA')));
+      grid.querySelectorAll('[data-deeni-speak]').forEach(b => b.addEventListener('click', () => {
+        playSfx('tap');
+        if ((b.dataset.speakLang || 'ar-SA') === 'ar-SA' && b.dataset.deeniId) {
+          playQuranAudio(`sounds/deeni_${b.dataset.deeniId}_ar.mp3`, '', b.dataset.deeniTitle || '', b.dataset.deeniSpeak);
+        } else {
+          speakText(b.dataset.deeniSpeak, b.dataset.speakLang || 'ar-SA');
+        }
+      }));
       grid.querySelectorAll('[data-deeni-done]').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.deeniDone;
         if (!deeniDone.includes(id)) {
@@ -2761,7 +2861,7 @@
           const cur = activeLetters[selectedLetterIdx];
           playSfx('tap');
           renderEdu();
-          speakText(`${cur[0]} ... ${cur[1]}`, isEnglishSet ? 'en-US' : 'ar-SA');
+          playQuranAudio(`sounds/${isEnglishSet ? 'let_en_' : 'let_ar_'}${selectedLetterIdx}.mp3`, '', `${cur[0]} - ${cur[1]}`, `${cur[0]} ... ${cur[1]}`);
         }));
       }
 
@@ -2812,7 +2912,7 @@
             : `${f.en}. ${f.bEn} ${f.mustWash ? 'Wash it well with water before eating.' : ''}`;
           return `
             <div class="bg-slate-900 border-2 ${isWashed ? 'border-emerald-400' : 'border-slate-800'} rounded-2xl p-3 text-center space-y-2 flex flex-col justify-between">
-              <button type="button" data-food-speak="${escapeHtml(speakBenefit)}" class="w-full text-center space-y-1 card-press cursor-pointer">
+              <button type="button" data-food-id="${f.id}" data-food-title="${escapeHtml(isAr ? f.ar : f.en)}" data-food-speak="${escapeHtml(speakBenefit)}" class="w-full text-center space-y-1 card-press cursor-pointer">
                 <div class="text-4xl">${f.e}</div>
                 <div class="text-sm font-black text-white">${escapeHtml(isAr ? f.ar : f.en)}</div>
                 <div class="text-[11px] font-bold text-slate-400 leading-snug">${escapeHtml(isAr ? f.bAr : f.bEn)}</div>
@@ -2821,7 +2921,7 @@
                 </span>
               </button>
               <div class="space-y-1.5 pt-0.5">
-                <button type="button" data-food-speak="${escapeHtml(speakBenefit)}" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black card-press flex items-center justify-center gap-1">🔊 <span>${isAr ? 'اسمع فائدتها' : 'Hear Benefit'}</span></button>
+                <button type="button" data-food-id="${f.id}" data-food-title="${escapeHtml(isAr ? f.ar : f.en)}" data-food-speak="${escapeHtml(speakBenefit)}" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black card-press flex items-center justify-center gap-1">🔊 <span>${isAr ? 'اسمع فائدتها' : 'Hear Benefit'}</span></button>
                 ${f.mustWash
                   ? `<button type="button" data-wash-id="${f.id}" class="w-full py-2 rounded-xl text-xs font-black card-press transition ${isWashed ? 'bg-emerald-100 text-emerald-800 border border-emerald-400' : 'bg-sky-600 hover:bg-sky-500 text-white'}">${isWashed ? (isAr ? 'مغسول ونظيف ✓' : 'Clean & Washed ✓') : (isAr ? '💧 اغسلها +1 ⭐' : '💧 Wash +1 ⭐')}</button>`
                   : ''}
@@ -2831,7 +2931,11 @@
         }).join('');
         hGrid.querySelectorAll('[data-food-speak]').forEach(btn => btn.addEventListener('click', () => {
           playSfx('tap');
-          speakText(btn.dataset.foodSpeak, isAr ? 'ar-SA' : 'en-US');
+          if (isAr && btn.dataset.foodId) {
+            playQuranAudio(`sounds/food_${btn.dataset.foodId}_ar.mp3`, '', btn.dataset.foodTitle || '', btn.dataset.foodSpeak);
+          } else {
+            speakText(btn.dataset.foodSpeak, isAr ? 'ar-SA' : 'en-US');
+          }
         }));
         hGrid.querySelectorAll('[data-wash-id]').forEach(btn => btn.addEventListener('click', () => {
           const id = btn.dataset.washId;
@@ -2868,7 +2972,11 @@
         const cur = NUMBERS_LIST[selectedNumIdx];
         playSfx('tap');
         renderEdu();
-        speakText(isAr ? cur[1] : cur[2], isAr ? 'ar-SA' : 'en-US');
+        if (isAr) {
+          playQuranAudio(`sounds/num_${cur[0]}_ar.mp3`, '', cur[1], cur[1]);
+        } else {
+          speakText(cur[2], 'en-US');
+        }
       }));
     }
 
@@ -2971,7 +3079,7 @@
       document.getElementById('btn-quiz-next').classList.add('hidden');
       const opts = isAr ? q.oAr : q.oEn;
       if (!document.getElementById('fun-quiz-wrap').classList.contains('hidden')) {
-        setTimeout(() => speakText(qText, isAr ? 'ar-SA' : 'en-US'), 180);
+        setTimeout(() => { if (isAr) playQuranAudio(`sounds/quiz_${quizIdx % QUIZ_BANK.length}_ar.mp3`, '', 'سؤال المسابقة', qText); else speakText(qText, 'en-US'); }, 180);
       }
       const wrap = document.getElementById('quiz-options');
       wrap.innerHTML = opts.map((op, i) => `<button type="button" data-qopt="${i}" class="py-3 px-4 rounded-2xl bg-slate-800 hover:bg-purple-500/40 border-2 border-slate-700 text-sm font-black text-white transition card-press">${escapeHtml(op)}</button>`).join('');
@@ -3007,7 +3115,8 @@
       const isAr = settings.uiLang === 'ar';
       const q = QUIZ_BANK[quizIdx % QUIZ_BANK.length];
       playSfx('tap');
-      speakText(isAr ? q.qAr : q.qEn, isAr ? 'ar-SA' : 'en-US');
+      if (isAr) playQuranAudio(`sounds/quiz_${quizIdx % QUIZ_BANK.length}_ar.mp3`, '', 'سؤال المسابقة', q.qAr);
+      else speakText(q.qEn, 'en-US');
     });
 
     function renderOasis() {
@@ -3050,12 +3159,13 @@
       const isEnglishSet = eduMode === 'enletters';
       const activeLetters = isEnglishSet ? ENGLISH_LETTERS : ARABIC_LETTERS;
       const cur = activeLetters[selectedLetterIdx] || activeLetters[0];
-      speakText(`${cur[0]} ... ${cur[1]}`, isEnglishSet ? 'en-US' : 'ar-SA');
+      playQuranAudio(`sounds/${isEnglishSet ? 'let_en_' : 'let_ar_'}${selectedLetterIdx}.mp3`, '', `${cur[0]} - ${cur[1]}`, `${cur[0]} ... ${cur[1]}`);
     });
     document.getElementById('btn-speak-num').addEventListener('click', () => {
       const cur = NUMBERS_LIST[selectedNumIdx] || NUMBERS_LIST[0];
       const isAr = settings.uiLang === 'ar';
-      speakText(isAr ? cur[1] : cur[2], isAr ? 'ar-SA' : 'en-US');
+      if (isAr) playQuranAudio(`sounds/num_${cur[0]}_ar.mp3`, '', cur[1], cur[1]);
+      else speakText(cur[2], 'en-US');
     });
     document.getElementById('btn-dyk-next').addEventListener('click', () => {
       dykIdx = (dykIdx + 1) % FUN_FACTS.length;
@@ -3972,7 +4082,7 @@
       if (spkLbl) spkLbl.textContent = isAr ? 'اسمع اللغز' : 'Listen to Riddle';
       document.getElementById('rid-feedback').textContent = '';
       if (!document.getElementById('fun-riddle-wrap').classList.contains('hidden')) {
-        setTimeout(() => speakText(clueText, isAr ? 'ar-SA' : 'en-US'), 180);
+        setTimeout(() => { if (isAr) playQuranAudio(`sounds/rid_${ridIdx % RIDDLES_BANK.length}_ar.mp3`, '', 'لغز الإيموجي', clueText); else speakText(clueText, 'en-US'); }, 180);
       }
       const wrap = document.getElementById('rid-options');
       wrap.innerHTML = r.opts.map((em, i) => `<button type="button" data-ropt="${i}" class="py-4 rounded-2xl bg-slate-800 hover:bg-emerald-500/30 border-2 border-slate-700 text-4xl transition card-press">${em}</button>`).join('');
@@ -4005,7 +4115,8 @@
       const isAr = settings.uiLang === 'ar';
       const r = RIDDLES_BANK[ridIdx % RIDDLES_BANK.length];
       playSfx('tap');
-      speakText(isAr ? r.ar : r.en, isAr ? 'ar-SA' : 'en-US');
+      if (isAr) playQuranAudio(`sounds/rid_${ridIdx % RIDDLES_BANK.length}_ar.mp3`, '', 'لغز الإيموجي', r.ar);
+      else speakText(r.en, 'en-US');
     });
 
     // === GAME 3: TIC-TAC-TOE (STAR vs MOON) ===
@@ -4388,7 +4499,7 @@
       const isAr = settings.uiLang === 'ar';
       const grid = document.getElementById('edu-colors-grid');
       grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3';
-      grid.innerHTML = COLORS_LIST.map(c => `
+      grid.innerHTML = COLORS_LIST.map((c, cidx) => `
         <div class="rounded-2xl p-3 border-2 border-white/60 shadow-lg text-center space-y-2 transition" style="background:${c.hex};">
           <div class="text-4xl drop-shadow">${c.e}</div>
           <div class="rounded-xl px-2 py-1.5 space-y-0.5" style="background:rgba(255,255,255,0.92);color:#0f172a;">
@@ -4396,7 +4507,7 @@
             <div class="text-xs sm:text-sm font-black text-sky-700 leading-tight" dir="ltr">${escapeHtml(c.en)}</div>
           </div>
           <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-col-speak="${escapeHtml(c.ar)}" data-col-lang="ar-SA" data-col-pair="${escapeHtml(c.ar + ' — ' + c.en)}" class="py-1.5 rounded-lg text-[11px] font-black card-press" style="background:rgba(15,23,42,0.86);color:#ffffff;">🔊 عربي</button>
+            <button type="button" data-col-idx="${cidx}" data-col-speak="${escapeHtml(c.ar)}" data-col-lang="ar-SA" data-col-pair="${escapeHtml(c.ar + ' — ' + c.en)}" class="py-1.5 rounded-lg text-[11px] font-black card-press" style="background:rgba(15,23,42,0.86);color:#ffffff;">🔊 عربي</button>
             <button type="button" data-col-speak="${escapeHtml(c.en)}" data-col-lang="en-US" data-col-pair="${escapeHtml(c.en + ' — ' + c.ar)}" class="py-1.5 rounded-lg text-[11px] font-black card-press" style="background:rgba(14,165,233,0.95);color:#ffffff;">🔊 EN</button>
           </div>
         </div>
@@ -4404,7 +4515,11 @@
       grid.querySelectorAll('[data-col-speak]').forEach(b => b.addEventListener('click', () => {
         playSfx('tap');
         showToast(`🎨 ${b.dataset.colPair}`);
-        speakText(b.dataset.colSpeak, b.dataset.colLang);
+        if (b.dataset.colLang === 'ar-SA' && b.dataset.colIdx !== undefined && b.dataset.colIdx !== '') {
+          playQuranAudio(`sounds/color_${b.dataset.colIdx}_ar.mp3`, '', b.dataset.colSpeak, b.dataset.colSpeak);
+        } else {
+          speakText(b.dataset.colSpeak, b.dataset.colLang);
+        }
       }));
     }
 
@@ -4757,11 +4872,11 @@
             _quranAudio = new Audio(fallbackUrl);
             _quranAudio.playbackRate = 0.92;
             _quranAudio.play().catch(() => {
-              showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
+              showToast(isAr ? (_isLocalSound ? `⚠️ تعذّر تشغيل ${url}` : 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية') : 'No internet for audio — using device voice');
               speakText(fallbackSpeak, 'ar-SA');
             });
           } else {
-            showToast(isAr ? 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية' : 'No internet for audio — using device voice');
+            showToast(isAr ? (_isLocalSound ? `⚠️ ملف الصوت غير موجود: ${url}` : 'لا يوجد اتصال لتشغيل التلاوة — جارٍ القراءة المحلية') : 'No internet for audio — using device voice');
             speakText(fallbackSpeak, 'ar-SA');
           }
         });
@@ -4862,5 +4977,19 @@
     applyLanguage();
     runSearch('', false);
   </script>
+<script>
+    (function() {
+      const qBtn = document.getElementById('btn-edu-shortcut-quiz');
+      if (qBtn) {
+        qBtn.addEventListener('click', () => {
+          if (typeof playSfx === 'function') playSfx('tap');
+          if (typeof switchOasisTab === 'function') switchOasisTab('fun');
+          if (typeof funMode !== 'undefined') funMode = 'quiz';
+          if (typeof renderFunPanel === 'function') renderFunPanel();
+        });
+      }
+    })();
+  </script>
 </body>
+
 </html>
