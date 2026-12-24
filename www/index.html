@@ -736,6 +736,41 @@
               <span class="text-xs sm:text-sm font-black bg-white/25 px-2 py-0.5 rounded-lg leading-tight shrink-0">＋－×</span>
             </button>
           </div>
+
+          <!-- New V2 Mega-Education Section Divider -->
+          <div class="text-center pt-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-800 font-black text-[11px] sm:text-xs">✨ مكتبة التعليم الشاملة لبطل النور ✨</span>
+          </div>
+          <!-- Row A: Wudu + Tracing -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-edu-open="wudu" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#0284c7,#0369a1);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-wudu">خطوات الوضوء</span>
+              <span class="text-lg leading-none shrink-0">💧</span>
+            </button>
+            <button type="button" data-edu-open="trace" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ec4899,#be185d);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-trace">كتابة بالإصبع</span>
+              <span class="text-lg leading-none shrink-0">✍️</span>
+            </button>
+          </div>
+          <!-- Row B: Daily Dictionary + Short Stories -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-edu-open="dict" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-dict">قاموس الطفل</span>
+              <span class="text-lg leading-none shrink-0">📚</span>
+            </button>
+            <button type="button" data-edu-open="stories" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#d97706,#b45309);">
+              <span class="text-[13px] sm:text-base leading-tight" id="em-stories">قصص وعِبر</span>
+              <span class="text-lg leading-none shrink-0">📖</span>
+            </button>
+          </div>
+          <!-- Featured Certificate & Parent Progress Banner -->
+          <button type="button" data-edu-open="cert" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#f59e0b 0%,#d97706 55%,#b45309 100%); min-height:60px;">
+            <div class="text-right">
+              <div class="text-sm sm:text-base font-black leading-tight" id="em-cert">🏆 شهادة بطل النور وتقرير التقدّم</div>
+              <div class="text-[11px] font-bold opacity-90" id="em-cert-sub">ملخص إنجازات طفلك • إصدار شهادة باسمه ومشاركتها</div>
+            </div>
+            <span class="text-2xl shrink-0">🎓</span>
+          </button>
         </div>
 
         <!-- 5-STAR INTERACTIVE PRACTICE DRILL (Matching user screenshots 57801/57802/57803!) -->
@@ -865,15 +900,93 @@
 
         <!-- Mini Math Quiz (Separate +, -, × sections) -->
         <div id="edu-math-wrap" class="hidden bg-slate-900 border border-sky-500/30 rounded-2xl p-5 text-center space-y-4">
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button type="button" data-math-op="add" class="math-op-btn py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs sm:text-sm card-press transition">➕ الجمع</button>
             <button type="button" data-math-op="sub" class="math-op-btn py-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 font-black text-xs sm:text-sm card-press transition">➖ الطرح</button>
             <button type="button" data-math-op="mul" class="math-op-btn py-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 font-black text-xs sm:text-sm card-press transition">✖️ الضرب</button>
+            <button type="button" data-math-op="cmp" class="math-op-btn py-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 font-black text-xs sm:text-sm card-press transition">⚖️ مقارنة</button>
           </div>
           <p id="math-prompt" class="text-xs font-extrabold text-sky-300">أجب لتحصل على نجمة ⭐</p>
           <div id="math-question" class="text-4xl font-black text-white dir-ltr" dir="ltr">2 + 3 = ?</div>
           <div id="math-options" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
           <p id="math-feedback" class="text-sm font-black min-h-[1.5rem]"></p>
+        </div>
+
+        <!-- WUDU STEPS PANEL (خطوات الوضوء بالصوت البشري) -->
+        <div id="edu-wudu-wrap" class="hidden space-y-3">
+          <div class="bg-gradient-to-l from-sky-700 to-cyan-700 rounded-3xl p-4 text-center text-white shadow-lg">
+            <div class="text-3xl mb-1">💧</div>
+            <h3 class="text-base sm:text-lg font-black">خطوات الوضوء الصحيحة للأطفال</h3>
+            <p class="text-xs font-bold opacity-90">اضغط على أي خطوة لسماع الشرح بصوت بشري دافئ ✨</p>
+          </div>
+          <div id="wudu-steps-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- FINGER TRACING PANEL (كتابة الحروف والأرقام بالإصبع) -->
+        <div id="edu-trace-wrap" class="hidden space-y-3">
+          <div class="bg-slate-900 border-2 border-pink-400/60 rounded-3xl p-4 text-center space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm sm:text-base font-black text-pink-300">✍️ تعلّم الكتابة بالإصبع</h3>
+              <div class="flex gap-1.5">
+                <button type="button" data-trace-tab="letters" class="trace-tab-btn px-3 py-1 rounded-full bg-pink-500 text-white text-xs font-black">الحروف</button>
+                <button type="button" data-trace-tab="numbers" class="trace-tab-btn px-3 py-1 rounded-full bg-slate-800 text-slate-200 text-xs font-black">الأعداد</button>
+              </div>
+            </div>
+            <div id="trace-picker" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+            <div class="relative mx-auto w-full max-w-[320px] aspect-square rounded-3xl border-4 border-dashed border-amber-400/70 bg-white overflow-hidden touch-none">
+              <div id="trace-guide-glyph" class="absolute inset-0 flex items-center justify-center text-[150px] sm:text-[175px] font-black text-slate-300/60 select-none pointer-events-none leading-none">أ</div>
+              <canvas id="trace-canvas" width="320" height="320" class="relative z-10 w-full h-full cursor-crosshair"></canvas>
+            </div>
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <button type="button" data-trace-color="#0ea5e9" class="w-8 h-8 rounded-full bg-sky-500 border-2 border-white shadow"></button>
+              <button type="button" data-trace-color="#ec4899" class="w-8 h-8 rounded-full bg-pink-500 border-2 border-white shadow"></button>
+              <button type="button" data-trace-color="#10b981" class="w-8 h-8 rounded-full bg-emerald-500 border-2 border-white shadow"></button>
+              <button type="button" data-trace-color="#f59e0b" class="w-8 h-8 rounded-full bg-amber-500 border-2 border-white shadow"></button>
+              <button type="button" id="btn-trace-clear" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-black card-press">🧹 مسح</button>
+              <button type="button" id="btn-trace-done" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black card-press">✅ كتبتها! +2 ⭐</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAILY DICTIONARY PANEL (قاموس الطفل اليومي) -->
+        <div id="edu-dict-wrap" class="hidden space-y-3">
+          <div class="bg-gradient-to-l from-violet-700 to-purple-700 rounded-3xl p-4 text-center text-white shadow-lg">
+            <div class="text-3xl mb-1">📚</div>
+            <h3 class="text-base sm:text-lg font-black">قاموس الطفل اليومي (عربي / إنجليزي)</h3>
+            <p class="text-xs font-bold opacity-90">اختر فئة واضغط على أي بطاقة لسماع النطق</p>
+          </div>
+          <div id="dict-cats-bar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="dict-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- SHORT STORIES PANEL (قصص الأخلاق والأنبياء) -->
+        <div id="edu-stories-wrap" class="hidden space-y-3">
+          <div class="bg-gradient-to-l from-amber-600 to-orange-600 rounded-3xl p-4 text-center text-white shadow-lg">
+            <div class="text-3xl mb-1">📖</div>
+            <h3 class="text-base sm:text-lg font-black">قصص الأخلاق والأنبياء القصيرة</h3>
+            <p class="text-xs font-bold opacity-90">اقرأ القصة أو استمع لها وأجب عن السؤال لتكسب نجمتين ⭐</p>
+          </div>
+          <div id="stories-list" class="space-y-3"></div>
+        </div>
+
+        <!-- CERTIFICATE & PROGRESS PANEL (شهادة بطل النور وتقرير التقدّم) -->
+        <div id="edu-cert-wrap" class="hidden space-y-3">
+          <div class="bg-slate-900 border-2 border-amber-400/70 rounded-3xl p-4 space-y-4 text-center">
+            <div class="text-3xl">🏆🎓</div>
+            <h3 class="text-base sm:text-lg font-black text-amber-300">شهادة بطل النور وتقرير تقدّم طفلك</h3>
+            <div id="parent-progress-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+            <div class="space-y-2 max-w-sm mx-auto">
+              <label for="cert-child-name" class="block text-xs font-extrabold text-slate-300">اكتب اسم طفلك لتظهر في الشهادة:</label>
+              <input id="cert-child-name" type="text" placeholder="مثال: محمد / سارة" class="w-full px-4 py-2.5 rounded-2xl bg-slate-800 border border-amber-400/50 text-white text-center font-black text-sm focus:outline-none focus:border-amber-300">
+              <div class="flex gap-2 justify-center">
+                <button type="button" id="btn-cert-render" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs card-press">✨ إصدار الشهادة</button>
+                <button type="button" id="btn-cert-download" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs card-press">⬇️ حفظ الصورة</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <canvas id="cert-canvas" width="720" height="480" class="mx-auto rounded-2xl border-2 border-amber-300/60 shadow-2xl max-w-full h-auto"></canvas>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -881,7 +994,7 @@
       <div id="oasis-panel-curriculum" class="hidden space-y-4 pop-in">
         <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
           <h3 id="curr-heading" class="text-sm font-black text-teal-300">منهج الطفل المسلم المتكامل والأناشيد</h3>
-          <span id="curr-progress-pill" class="text-[11px] font-black bg-teal-500/20 text-teal-200 border border-teal-400/40 px-3 py-1 rounded-full">0 / 0</span>
+          <div class="flex items-center gap-1.5"><button type="button" id="btn-quran-loop" class="text-[11px] font-black bg-slate-800 text-slate-200 border border-teal-400/40 px-2.5 py-1 rounded-full card-press">🔁 تكرار السورة: متوقف</button><span id="curr-progress-pill" class="text-[11px] font-black bg-teal-500/20 text-teal-200 border border-teal-400/40 px-3 py-1 rounded-full">0 / 0</span></div>
         </div>
 
         <!-- Nasheeds Quick Row -->
@@ -1966,7 +2079,15 @@
         itemsAr: ['معرفة أيام الأسبوع والأشهر الهجرية', 'الفصول الأربعة: الصيف، الشتاء، الربيع، الخريف', 'الحفاظ على الماء والكهرباء والبيئة', 'الأكل الصحي والنوم مبكراً'],
         itemsEn: ['Days of the week & Islamic months', 'Four seasons: Summer, Winter, Spring, Autumn', 'Saving water, energy, and caring for nature', 'Healthy eating & sleeping early'],
         qAr: 'الفصول الاربعة وايام الاسبوع للاطفال', qEn: 'four seasons and days of week for kids'
-      }
+      },
+      { id: 's_fatiha', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/001.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/001.mp3', tAr: 'سورة الفاتحة', tEn: 'Surah Al-Fatihah', itemsAr: ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'], itemsEn: ['The Opening Surah — recited in every prayer.'], qAr: 'سورة الفاتحة المنشاوي', qEn: 'Surah Al-Fatihah Minshawi' },
+      { id: 's_fil', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/105.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/105.mp3', tAr: 'سورة الفيل', tEn: 'Surah Al-Fil', itemsAr: ['أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ...'], itemsEn: ['Story of the Elephant — Allah protects His House.'], qAr: 'سورة الفيل للاطفال', qEn: 'Surah Al-Fil kids' },
+      { id: 's_quraysh', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/106.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/106.mp3', tAr: 'سورة قريش', tEn: 'Surah Quraysh', itemsAr: ['لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ...'], itemsEn: ['Gratitude for safety and provision.'], qAr: 'سورة قريش للاطفال', qEn: 'Surah Quraysh kids' },
+      { id: 's_maun', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/107.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/107.mp3', tAr: 'سورة الماعون', tEn: 'Surah Al-Maun', itemsAr: ['أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ...'], itemsEn: ['Kindness, prayer, and helping others.'], qAr: 'سورة الماعون للاطفال', qEn: 'Surah Al-Maun kids' },
+      { id: 's_kawthar', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/108.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/108.mp3', tAr: 'سورة الكوثر', tEn: 'Surah Al-Kawthar', itemsAr: ['إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ'], itemsEn: ['The shortest Surah in the Quran — abundance of goodness.'], qAr: 'سورة الكوثر للاطفال', qEn: 'Surah Al-Kawthar kids' },
+      { id: 's_kafirun', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/109.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/109.mp3', tAr: 'سورة الكافرون', tEn: 'Surah Al-Kafirun', itemsAr: ['قُلْ يَا أَيُّهَا الْكَافِرُونَ... لَكُمْ دِينُكُمْ وَلِيَ دِينِ'], itemsEn: ['Firmness in faith and worshiping Allah alone.'], qAr: 'سورة الكافرون للاطفال', qEn: 'Surah Al-Kafirun kids' },
+      { id: 's_nasr', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/110.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/110.mp3', tAr: 'سورة النصر', tEn: 'Surah An-Nasr', itemsAr: ['إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ... فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ'], itemsEn: ['Praise Allah and seek forgiveness.'], qAr: 'سورة النصر للاطفال', qEn: 'Surah An-Nasr kids' },
+      { id: 's_masad', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/111.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/111.mp3', tAr: 'سورة المسد', tEn: 'Surah Al-Masad', itemsAr: ['تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ...'], itemsEn: ['Short Surah from Juz Amma.'], qAr: 'سورة المسد للاطفال', qEn: 'Surah Al-Masad kids' }
     ];
 
     const QUIZ_BANK = [
@@ -1977,7 +2098,39 @@
       { qAr: 'ما هو الحيوان الذي يُسمى سفينة الصحراء؟', qEn: 'Which animal is called the Ship of the Desert?', oAr: ['الحصان', 'الجمل', 'الفيل', 'الأسد'], oEn: ['Horse', 'Camel', 'Elephant', 'Lion'], ans: 1 },
       { qAr: 'من هو العالم الذي أسس علم الجبر؟', qEn: 'Who is known as the Father of Algebra?', oAr: ['الخوارزمي', 'ابن فرناس', 'ابن بطوطة', 'المتنبي'], oEn: ['Al-Khwarizmi', 'Ibn Firnas', 'Ibn Battuta', 'Al-Mutanabbi'], ans: 0 },
       { qAr: 'ماذا نقول قبل أن نبدأ بالأكل؟', qEn: 'What do we say before eating?', oAr: ['سبحان الله', 'بسم الله', 'إن شاء الله', 'ما شاء الله'], oEn: ['SubhanAllah', 'Bismillah', 'InshaAllah', 'MashaAllah'], ans: 1 },
-      { qAr: 'كم عدد أيام الأسبوع؟', qEn: 'How many days are in a week?', oAr: ['5 أيام', '6 أيام', '7 أيام', '8 أيام'], oEn: ['5', '6', '7', '8'], ans: 2 }
+      { qAr: 'كم عدد أيام الأسبوع؟', qEn: 'How many days are in a week?', oAr: ['5 أيام', '6 أيام', '7 أيام', '8 أيام'], oEn: ['5', '6', '7', '8'], ans: 2 },
+      { qAr: 'ما هي أول سورة في القرآن الكريم؟', qEn: 'What is the first Surah of the Quran?', oAr: ['الناس', 'الفاتحة', 'البقرة', 'الإخلاص'], oEn: ['An-Nas', 'Al-Fatihah', 'Al-Baqarah', 'Al-Ikhlas'], ans: 1 },
+      { qAr: 'كم عدد أشهر السنة الهجرية؟', qEn: 'How many months are in the Hijri year?', oAr: ['10', '11', '12', '13'], oEn: ['10', '11', '12', '13'], ans: 2 },
+      { qAr: 'ما هو الكوكب الأحمر؟', qEn: 'Which planet is called the Red Planet?', oAr: ['الزهرة', 'المريخ', 'عطارد', 'زحل'], oEn: ['Venus', 'Mars', 'Mercury', 'Saturn'], ans: 1 },
+      { qAr: 'ما هي قبلة المسلمين في الصلاة؟', qEn: 'What is the direction of prayer for Muslims?', oAr: ['المدينة', 'القدس', 'الكعبة المشرفة', 'القاهرة'], oEn: ['Madinah', 'Jerusalem', 'The Kaaba', 'Cairo'], ans: 2 },
+      { qAr: 'كم عدد فصول السنة؟', qEn: 'How many seasons are in a year?', oAr: ['2', '3', '4', '5'], oEn: ['2', '3', '4', '5'], ans: 2 },
+      { qAr: 'ما هو أسرع حيوان بري في العالم؟', qEn: 'What is the fastest land animal?', oAr: ['الأسد', 'الفهد', 'الحصان', 'الغزال'], oEn: ['Lion', 'Cheetah', 'Horse', 'Gazelle'], ans: 1 },
+      { qAr: 'ماذا نقول عند العطاس؟', qEn: 'What do we say after sneezing?', oAr: ['بسم الله', 'الحمد لله', 'ما شاء الله', 'سبحان الله'], oEn: ['Bismillah', 'Alhamdulillah', 'Mashallah', 'SubhanAllah'], ans: 1 },
+      { qAr: 'من هو خاتم الأنبياء والمرسلين؟', qEn: 'Who is the final Prophet?', oAr: ['موسى عليه السلام', 'عيسى عليه السلام', 'محمد ﷺ', 'إبراهيم عليه السلام'], oEn: ['Musa', 'Isa', 'Muhammad ﷺ', 'Ibrahim'], ans: 2 },
+      { qAr: 'كم عدد أرجل النحلة؟', qEn: 'How many legs does a bee have?', oAr: ['4', '6', '8', '10'], oEn: ['4', '6', '8', '10'], ans: 1 },
+      { qAr: 'ما هو أكبر حيوان على وجه الأرض؟', qEn: 'What is the largest animal on Earth?', oAr: ['الفيل', 'الزرافة', 'الحوت الأزرق', 'الدب'], oEn: ['Elephant', 'Giraffe', 'Blue Whale', 'Bear'], ans: 2 },
+      { qAr: 'كم عدد حروف اللغة العربية؟', qEn: 'How many letters are in the Arabic alphabet?', oAr: ['24', '26', '28', '30'], oEn: ['24', '26', '28', '30'], ans: 2 },
+      { qAr: 'أين توجد الكعبة المشرفة؟', qEn: 'Where is the Kaaba located?', oAr: ['مكة المكرمة', 'المدينة المنورة', 'صنعاء', 'دمشق'], oEn: ['Makkah', 'Madinah', 'Sanaa', 'Damascus'], ans: 0 },
+      { qAr: 'ما هو لون السماء الصافية في النهار؟', qEn: 'What color is the clear sky in the day?', oAr: ['أحمر', 'أزرق', 'أخضر', 'أصفر'], oEn: ['Red', 'Blue', 'Green', 'Yellow'], ans: 1 },
+      { qAr: 'كم ركعة في صلاة الفجر؟', qEn: 'How many rakahs are in Fajr prayer?', oAr: ['2', '3', '4', '5'], oEn: ['2', '3', '4', '5'], ans: 0 },
+      { qAr: 'كم ركعة في صلاة المغرب؟', qEn: 'How many rakahs are in Maghrib prayer?', oAr: ['2', '3', '4', '5'], oEn: ['2', '3', '4', '5'], ans: 1 },
+      { qAr: 'ما هو العضو الذي يضخ الدم في الجسم؟', qEn: 'Which organ pumps blood in the body?', oAr: ['الرئة', 'المعدة', 'القلب', 'العقل'], oEn: ['Lungs', 'Stomach', 'Heart', 'Brain'], ans: 2 },
+      { qAr: 'ما هي ألوان علم اليمن؟', qEn: 'What are the colors of Yemen flag?', oAr: ['أحمر وأبيض وأسود', 'أخضر وأبيض', 'أزرق وأصفر', 'أحمر وأخضر'], oEn: ['Red White Black', 'Green White', 'Blue Yellow', 'Red Green'], ans: 0 },
+      { qAr: 'كم عدد أصابع اليدين معاً؟', qEn: 'How many fingers are on both hands?', oAr: ['8', '10', '12', '5'], oEn: ['8', '10', '12', '5'], ans: 1 },
+      { qAr: 'من أين تشرق الشمس؟', qEn: 'Where does the sun rise?', oAr: ['الغرب', 'الشمال', 'الشرق', 'الجنوب'], oEn: ['West', 'North', 'East', 'South'], ans: 2 },
+      { qAr: 'ماذا نصنع من الحليب؟', qEn: 'What do we make from milk?', oAr: ['العسل', 'الجبن واللبن', 'الخبز', 'العصير'], oEn: ['Honey', 'Cheese & Yogurt', 'Bread', 'Juice'], ans: 1 },
+      { qAr: 'ما هو الطائر الذي يصنع العسل؟ لا، بل من يصنع العسل؟', qEn: 'Which insect makes honey?', oAr: ['النملة', 'النحلة', 'الفراشة', 'الذبابة'], oEn: ['Ant', 'Bee', 'Butterfly', 'Fly'], ans: 1 },
+      { qAr: 'ما اسم كتاب الله المنزّل على سيدنا محمد ﷺ؟', qEn: 'What is the holy book revealed to Prophet Muhammad ﷺ?', oAr: ['التوراة', 'القرآن الكريم', 'الإنجيل', 'الزبور'], oEn: ['Torah', 'Holy Quran', 'Gospel', 'Psalms'], ans: 1 },
+      { qAr: 'كم ناتج 5 + 5؟', qEn: 'What is 5 + 5?', oAr: ['8', '9', '10', '11'], oEn: ['8', '9', '10', '11'], ans: 2 },
+      { qAr: 'كم ناتج 3 × 3؟', qEn: 'What is 3 × 3?', oAr: ['6', '8', '9', '12'], oEn: ['6', '8', '9', '12'], ans: 2 },
+      { qAr: 'ما هو الحيوان الذي يعطينا الصوف؟', qEn: 'Which animal gives us wool?', oAr: ['البقرة', 'الخروف', 'الدجاجة', 'القطة'], oEn: ['Cow', 'Sheep', 'Chicken', 'Cat'], ans: 1 },
+      { qAr: 'ما هي عاصمة اليمن؟', qEn: 'What is the capital of Yemen?', oAr: ['عدن', 'تعز', 'صنعاء', 'المكلا'], oEn: ['Aden', 'Taiz', 'Sanaa', 'Mukalla'], ans: 2 },
+      { qAr: 'أي سورة تسمى عروس القرآن أو تعدل ثلثه؟ (ثلث القرآن)', qEn: 'Which Surah equals one third of the Quran?', oAr: ['الفلق', 'الإخلاص', 'الناس', 'الكوثر'], oEn: ['Al-Falaq', 'Al-Ikhlas', 'An-Nas', 'Al-Kawthar'], ans: 1 },
+      { qAr: 'ماذا نقول عند الانتهاء من الأكل؟', qEn: 'What do we say after eating?', oAr: ['الحمد لله الذي أطعمنا وسقانا', 'بسم الله', 'أستغفر الله', 'لا حول ولا قوة إلا بالله'], oEn: ['Alhamdulillah', 'Bismillah', 'Astaghfirullah', 'Hawqala'], ans: 0 },
+      { qAr: 'ما هو اليوم المبارك في الأسبوع للمسلمين؟', qEn: 'Which day is blessed for Muslims?', oAr: ['الاثنين', 'الخميس', 'الجمعة', 'الأحد'], oEn: ['Monday', 'Thursday', 'Friday', 'Sunday'], ans: 2 },
+      { qAr: 'أي فصل تتساقط فيه أوراق الأشجار؟', qEn: 'In which season do leaves fall?', oAr: ['الربيع', 'الصيف', 'الخريف', 'الشتاء'], oEn: ['Spring', 'Summer', 'Autumn', 'Winter'], ans: 2 },
+      { qAr: 'كم عدد أضلاع المثلث؟', qEn: 'How many sides does a triangle have?', oAr: ['2', '3', '4', '5'], oEn: ['2', '3', '4', '5'], ans: 1 },
+      { qAr: 'ما هو أكبر محيط في العالم؟', qEn: 'What is the largest ocean in the world?', oAr: ['الأطلسي', 'الهندي', 'الهادئ', 'المتجمد'], oEn: ['Atlantic', 'Indian', 'Pacific', 'Arctic'], ans: 2 }
     ];
 
     function loadJson(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
@@ -2835,6 +2988,15 @@
       document.getElementById('edu-animals-wrap').classList.toggle('hidden', eduMode !== 'animals');
       document.getElementById('edu-healthy-wrap').classList.toggle('hidden', eduMode !== 'healthy');
       document.getElementById('edu-numbers-wrap').classList.toggle('hidden', eduMode !== 'numbers');
+      ['wudu','trace','dict','stories','cert'].forEach(m => {
+        const el = document.getElementById('edu-' + m + '-wrap');
+        if (el) el.classList.toggle('hidden', eduMode !== m);
+      });
+      if (eduMode === 'wudu') renderWuduLesson();
+      if (eduMode === 'trace') renderTraceLesson();
+      if (eduMode === 'dict') renderDictLesson();
+      if (eduMode === 'stories') renderStoriesLesson();
+      if (eduMode === 'cert') renderCertLesson();
       document.getElementById('edu-math-wrap').classList.toggle('hidden', eduMode !== 'math');
 
       // Labels translation for switcher
@@ -3010,11 +3172,36 @@
         b = Math.floor(Math.random() * (a - 1)) + 1;
         mathAnswer = a - b;
         sym = '−';
-      } else {
+      } else if (mathOp === 'mul') {
         a = Math.floor(Math.random() * 8) + 1;
         b = Math.floor(Math.random() * 8) + 1;
         mathAnswer = a * b;
         sym = '×';
+      } else {
+        a = Math.floor(Math.random() * 20) + 1;
+        b = Math.floor(Math.random() * 20) + 1;
+        mathAnswer = a > b ? '>' : (a < b ? '<' : '=');
+        document.getElementById('math-question').textContent = `${a}  ⬜  ${b}`;
+        document.getElementById('math-feedback').textContent = '';
+        const arr = ['>', '=', '<'];
+        const wrap = document.getElementById('math-options');
+        wrap.innerHTML = arr.map(v => `<button type="button" data-mans="${v}" class="py-3.5 rounded-2xl bg-slate-800 hover:bg-sky-500 hover:text-slate-950 border border-slate-700 font-black text-2xl transition card-press">${v}</button>`).join('');
+        wrap.querySelectorAll('[data-mans]').forEach(btn => btn.addEventListener('click', () => {
+          const val = btn.dataset.mans;
+          const fb = document.getElementById('math-feedback');
+          if (val === mathAnswer) {
+            addStars(1, 'math-cmp');
+            playSfx('win');
+            fb.className = 'text-sm font-black text-emerald-400';
+            fb.textContent = settings.uiLang === 'ar' ? 'أحسنت يا بطل! +1 ⭐' : 'Awesome! +1 ⭐';
+            setTimeout(generateMathProblem, 900);
+          } else {
+            playSfx('tap');
+            fb.className = 'text-sm font-black text-amber-300';
+            fb.textContent = settings.uiLang === 'ar' ? 'حاول مرة أخرى 💪' : 'Try again!';
+          }
+        }));
+        return;
       }
       document.getElementById('math-question').textContent = `${a} ${sym} ${b} = ?`;
       document.getElementById('math-feedback').textContent = '';
@@ -4866,6 +5053,7 @@
         _quranAudio = new Audio(url);
         const _isLocalSound = url.startsWith('sounds/');
         _quranAudio.playbackRate = _isLocalSound ? 1.0 : 0.92;
+        _quranAudio.loop = (!_isLocalSound && !!window._quranLoopEnabled);
         showToast(isAr ? (_isLocalSound ? `🎧 جارٍ تشغيل ${title}...` : `🎧 جارٍ تشغيل تلاوة ${title} بصوت هادئ...`) : `🎧 Playing ${title}...`);
         _quranAudio.play().catch(() => {
           if (fallbackUrl) {
@@ -4990,6 +5178,282 @@
       }
     })();
   </script>
+
+  <script>
+    // === V2 MEGA-EDUCATION MODULES ===
+    // 1. WUDU STEPS (8 steps with real human Arabic MP3s!)
+    const WUDU_STEPS = [
+      { n: 1, e: '💭', t: 'النية والتسمية', d: 'أنوي الوضوء في قلبي وأقول: بسم الله.' },
+      { n: 2, e: '🙌', t: 'غسل الكفين (3 مرات)', d: 'أغسل كفّيّ جيداً وأنظف بين أصابعي.' },
+      { n: 3, e: '💧', t: 'المضمضة (3 مرات)', d: 'أدخل قليلاً من الماء في فمي ثم أخرجه.' },
+      { n: 4, e: '👃', t: 'الاستنشاق والاستنثار (3 مرات)', d: 'أستنشق قليلاً من الماء بأنفي ثم أخرجه.' },
+      { n: 5, e: '😊', t: 'غسل الوجه (3 مرات)', d: 'أغسل وجهي كاملاً من منابت الشعر إلى الذقن ومن الأذن إلى الأذن.' },
+      { n: 6, e: '💪', t: 'غسل اليدين إلى المرفقين (3 مرات)', d: 'أغسل يدي اليمنى ثم اليسرى من الأصابع حتى المرفقين.' },
+      { n: 7, e: '🧔', t: 'مسح الرأس والأذنين (مرة واحدة)', d: 'أمسح رأسي بيدي المبللتين ثم أمسح أذنيّ من الداخل والخارج.' },
+      { n: 8, e: '🦶', t: 'غسل الرجلين والدعاء (3 مرات)', d: 'أغسل رجلي اليمنى ثم اليسرى حتى الكعبين، ثم أقول الشهادتين.' }
+    ];
+    function renderWuduLesson() {
+      const g = document.getElementById('wudu-steps-grid');
+      if (!g) return;
+      g.innerHTML = WUDU_STEPS.map(s => `
+        <div class="bg-slate-900 border-2 border-sky-400/40 rounded-3xl p-4 space-y-2.5 text-center shadow">
+          <div class="flex items-center justify-center gap-2">
+            <span class="w-8 h-8 rounded-full bg-sky-500 text-slate-950 font-black flex items-center justify-center text-sm">${s.n}</span>
+            <span class="text-3xl">${s.e}</span>
+          </div>
+          <div class="text-sm font-black text-sky-200">${s.t}</div>
+          <p class="text-xs font-bold text-slate-300 leading-relaxed">${s.d}</p>
+          <div class="flex gap-2 justify-center">
+            <button type="button" data-wudu-play="${s.n}" class="px-3.5 py-2 rounded-xl bg-sky-500 text-slate-950 font-black text-xs card-press">🔊 اسمع</button>
+            <button type="button" data-wudu-done="${s.n}" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs card-press">✅ حفظتها +1 ⭐</button>
+          </div>
+        </div>
+      `).join('');
+      g.querySelectorAll('[data-wudu-play]').forEach(b => b.addEventListener('click', () => {
+        const n = Number(b.dataset.wuduPlay);
+        const st = WUDU_STEPS.find(x => x.n === n);
+        playQuranAudio(`sounds/wudu_${n}_ar.mp3`, '', `الوضوء - ${st.t}`, `${st.t}. ${st.d}`);
+      }));
+      g.querySelectorAll('[data-wudu-done]').forEach(b => b.addEventListener('click', () => {
+        addStars(1, `wudu_${b.dataset.wuduDone}`);
+        try { localStorage.setItem('noor_wudu_done', String(Math.max(Number(localStorage.getItem('noor_wudu_done')||0), Number(b.dataset.wuduDone)))); } catch {}
+        playSfx('win');
+        showToast('🌟 أحسنت يا بطل! +1 نجمة');
+      }));
+    }
+
+    // 2. FINGER TRACING CANVAS
+    let _traceMode = 'letters', _traceIdx = 0, _traceColor = '#0ea5e9', _traceBound = false;
+    function renderTraceLesson() {
+      const picker = document.getElementById('trace-picker');
+      const guide = document.getElementById('trace-guide-glyph');
+      const canvas = document.getElementById('trace-canvas');
+      if (!picker || !guide || !canvas) return;
+      const list = _traceMode === 'letters'
+        ? ARABIC_LETTERS.map(x => x[0])
+        : NUMBERS_LIST.map(x => String(x[0]));
+      if (_traceIdx >= list.length) _traceIdx = 0;
+      guide.textContent = list[_traceIdx];
+      picker.innerHTML = list.map((ch, i) => `
+        <button type="button" data-ti="${i}" class="shrink-0 w-10 h-10 rounded-xl font-black text-lg card-press ${i === _traceIdx ? 'bg-pink-500 text-white' : 'bg-slate-800 text-slate-200'}">${ch}</button>
+      `).join('');
+      picker.querySelectorAll('[data-ti]').forEach(b => b.addEventListener('click', () => {
+        _traceIdx = Number(b.dataset.ti);
+        clearTraceCanvas();
+        renderTraceLesson();
+      }));
+      document.querySelectorAll('.trace-tab-btn').forEach(b => {
+        const active = b.dataset.traceTab === _traceMode;
+        b.className = 'trace-tab-btn px-3 py-1 rounded-full text-xs font-black ' + (active ? 'bg-pink-500 text-white' : 'bg-slate-800 text-slate-200');
+      });
+      if (!_traceBound) {
+        _traceBound = true;
+        document.querySelectorAll('.trace-tab-btn').forEach(b => b.addEventListener('click', () => {
+          _traceMode = b.dataset.traceTab;
+          _traceIdx = 0;
+          clearTraceCanvas();
+          renderTraceLesson();
+        }));
+        document.querySelectorAll('[data-trace-color]').forEach(b => b.addEventListener('click', () => {
+          _traceColor = b.dataset.traceColor;
+        }));
+        document.getElementById('btn-trace-clear')?.addEventListener('click', clearTraceCanvas);
+        document.getElementById('btn-trace-done')?.addEventListener('click', () => {
+          addStars(2, `trace_${_traceMode}_${_traceIdx}`);
+          try {
+            const k = 'noor_trace_count';
+            localStorage.setItem(k, String(Number(localStorage.getItem(k)||0) + 1));
+          } catch {}
+          playSfx('win');
+          showToast('🎉 خط رائع يا بطل! +2 نجمتان');
+          clearTraceCanvas();
+          _traceIdx = (_traceIdx + 1) % list.length;
+          renderTraceLesson();
+        });
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+        const getPos = (e) => {
+          const r = canvas.getBoundingClientRect();
+          const p = e.touches ? e.touches[0] : e;
+          return { x: (p.clientX - r.left) * (canvas.width / r.width), y: (p.clientY - r.top) * (canvas.height / r.height) };
+        };
+        const start = (e) => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+        const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = _traceColor; ctx.lineTo(p.x, p.y); ctx.stroke(); };
+        const end = () => { drawing = false; };
+        canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+        canvas.addEventListener('touchstart', start, { passive: false }); canvas.addEventListener('touchmove', move, { passive: false }); canvas.addEventListener('touchend', end);
+      }
+    }
+    function clearTraceCanvas() {
+      const c = document.getElementById('trace-canvas');
+      if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+
+    // 3. DAILY DICTIONARY (6 categories / 37 words)
+    const DICT_CATS = [
+      { id: 'body', t: 'أعضاء الجسم', e: '🧍', items: [['👁️','عين','Eye'],['👂','أذن','Ear'],['👃','أنف','Nose'],['👄','فم','Mouth'],['✋','يد','Hand'],['🦶','قدم','Foot'],['🫀','قلب','Heart'],['🧠','عقل','Brain']] },
+      { id: 'family', t: 'الأسرة', e: '👨‍👩‍👧‍👦', items: [['👨','أب','Father'],['👩','أم','Mother'],['👦','أخ','Brother'],['👧','أخت','Sister'],['👴','جد','Grandpa'],['👵','جدة','Grandma']] },
+      { id: 'days', t: 'الأيام', e: '📅', items: [['1️⃣','السبت','Saturday'],['2️⃣','الأحد','Sunday'],['3️⃣','الاثنين','Monday'],['4️⃣','الثلاثاء','Tuesday'],['5️⃣','الأربعاء','Wednesday'],['6️⃣','الخميس','Thursday'],['🕌','الجمعة','Friday']] },
+      { id: 'seasons', t: 'الفصول', e: '🌦️', items: [['🌸','الربيع','Spring'],['☀️','الصيف','Summer'],['🍂','الخريف','Autumn'],['❄️','الشتاء','Winter']] },
+      { id: 'manners', t: 'الآداب', e: '🤝', items: [['👋','السلام عليكم','Peace be upon you'],['🙏','شكراً لك','Thank you'],['😊','من فضلك','Please'],['💛','آسف','Sorry'],['🍽️','بسم الله','Bismillah'],['🤲','الحمد لله','Alhamdulillah']] },
+      { id: 'jobs', t: 'المهن', e: '👷', items: [['🩺','طبيب','Doctor'],['👩‍🏫','معلم','Teacher'],['🚒','إطفائي','Firefighter'],['👷','مهندس','Engineer'],['👨‍🍳','طباخ','Chef'],['✈️','طيار','Pilot']] }
+    ];
+    let _dictCat = 'body';
+    function renderDictLesson() {
+      const bar = document.getElementById('dict-cats-bar');
+      const grid = document.getElementById('dict-items-grid');
+      if (!bar || !grid) return;
+      bar.innerHTML = DICT_CATS.map(c => `
+        <button type="button" data-dcat="${c.id}" class="shrink-0 px-3 py-2 rounded-2xl text-xs font-black card-press ${c.id === _dictCat ? 'bg-violet-500 text-white' : 'bg-slate-800 text-slate-200 border border-slate-700'}">${c.e} ${c.t}</button>
+      `).join('');
+      bar.querySelectorAll('[data-dcat]').forEach(b => b.addEventListener('click', () => {
+        _dictCat = b.dataset.dcat; renderDictLesson();
+      }));
+      const cur = DICT_CATS.find(c => c.id === _dictCat) || DICT_CATS[0];
+      grid.innerHTML = cur.items.map((it, i) => `
+        <button type="button" data-di="${i}" class="bg-slate-900 border-2 border-violet-400/40 rounded-2xl p-3 text-center space-y-1 card-press">
+          <div class="text-3xl">${it[0]}</div>
+          <div class="text-sm font-black text-white">${it[1]}</div>
+          <div class="text-xs font-bold text-violet-300">${it[2]}</div>
+        </button>
+      `).join('');
+      grid.querySelectorAll('[data-di]').forEach(b => b.addEventListener('click', () => {
+        const it = cur.items[Number(b.dataset.di)];
+        playSfx('tap');
+        speakText(settings.uiLang === 'ar' ? it[1] : it[2], settings.uiLang === 'ar' ? 'ar-SA' : 'en-US');
+      }));
+    }
+
+    // 4. SHORT MORAL & PROPHETS STORIES (10 stories with comprehension check)
+    const SHORT_STORIES = [
+      { e: '✨', t: 'الصدق ينجي صاحبه', s: 'كان طفلٌ يلعب فكسر كوباً دون قصد، فخاف قليلاً ثم قال لأمه الصدق. ابتسمت أمه وفرحت بشجاعته وسامحته.', m: 'الصدق يُفرِح الله ويُكسبنا ثقة أهلنا.', q: 'ماذا فعل الطفل عندما كسر الكوب؟', opts: ['قال الصدق', 'كذب'], ans: 0 },
+      { e: '🐜', t: 'النملة وسليمان عليه السلام', s: 'سمع نبي الله سليمان عليه السلام نملةً تحذّر أصحابها من جيشه، فتبسّم وشكر الله على نعمه وحفظ النمل.', m: 'نرحم حتى الكائنات الصغيرة.', q: 'من هو النبي الذي سمع النملة؟', opts: ['نوح', 'سليمان'], ans: 1 },
+      { e: '🤲', t: 'برّ الوالدين', s: 'ساعدت سارة أمها في ترتيب البيت، فأعطتها أمها حضناً دافئاً ودعت لها بالخير والتوفيق.', m: 'طاعة الوالدين ومساعدتهما طريق الجنة.', q: 'كيف نسعد أمنا وأبانا؟', opts: ['بالصراخ', 'بالمساعدة والطاعة'], ans: 1 },
+      { e: '🚢', t: 'سفينة نوح عليه السلام', s: 'بنى نبي الله نوح عليه السلام سفينةً كبيرة بأمر الله، فنجا هو ومن آمن معه من الطوفان.', m: 'الصبر والثقة بالله يجلبان النجاة.', q: 'ماذا بنى نوح عليه السلام؟', opts: ['سفينة', 'سيارة'], ans: 0 },
+      { e: '💧', t: 'الماء نعمة عظيمة', s: 'عندما أغلق أحمد صنبور الماء بعد الوضوء، قال له أبوه: أحسنت، المسلم لا يسرف في الماء.', m: 'نحافظ على الماء ولا نهدره.', q: 'ماذا نفعل بالصنبور بعد الوضوء؟', opts: ['نغلقه فوراً', 'نتركه مفتوحاً'], ans: 0 },
+      { e: '😊', t: 'الابتسامة صدقة', s: 'دخل عمر المدرسة وهو مبتسم، فسلّم على أصدقائه ولعب معهم بلطف فأحبه الجميع.', m: 'الابتسامة والكلمة الطيبة تصنعان المحبة.', q: 'ما أثر الابتسامة على أصدقائنا؟', opts: ['تُفرحهم', 'تُغضبهم'], ans: 0 },
+      { e: '🐪', t: 'الرفق بالحيوان', s: 'أعطى ولدٌ صالح قطةً عطشانة قليلاً من الماء فشربت بارتياح، والرفق بالحيوان فيه أجر كبير.', m: 'نطعم الحيوانات ولا نؤذيها.', q: 'ماذا فعل الولد للقطة العطشانة؟', opts: ['سقاها ماءً', 'أخافها'], ans: 0 },
+      { e: '📚', t: 'حب العلم والمطالعة', s: 'كانت مريم تقرأ قصةً مفيدةً كل مساء، فأصبحت متفوقةً في المدرسة وذكيةً جداً.', m: 'القراءة تفتح أبواب المعرفة والنجاح.', q: 'ماذا كانت مريم تفعل كل مساء؟', opts: ['تقرأ قصة مفيدة', 'تغضب'], ans: 0 },
+      { e: '🤝', t: 'المشاركة مع الإخوة', s: 'تقاسم علي تفاحته مع أخته الصغيرة، فشعرا معاً بسعادة أكبر مما لو أكلها وحده.', m: 'المشاركة تملأ البيت بالحب.', q: 'كيف شعر علي عندما شارك أخته؟', opts: ['بسعادة أكبر', 'بالحزن'], ans: 0 },
+      { e: '🌙', t: 'الأمانة صفة النبي ﷺ', s: 'عُرف نبينا محمد ﷺ منذ صغره بالصادق الأمين، فكان الناس يحفظون أماناتهم عنده بكل اطمئنان.', m: 'نحفظ أمانات غيرنا ونعيدها سليمة.', q: 'بماذا عُرف نبينا محمد ﷺ؟', opts: ['الصادق الأمين', 'المتكبر'], ans: 0 }
+    ];
+    function renderStoriesLesson() {
+      const box = document.getElementById('stories-list');
+      if (!box) return;
+      box.innerHTML = SHORT_STORIES.map((st, idx) => `
+        <div class="bg-slate-900 border-2 border-amber-400/40 rounded-3xl p-4 space-y-2.5 text-right">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-sm font-black text-amber-300">${st.e} ${st.t}</h4>
+            <button type="button" data-st-say="${idx}" class="px-2.5 py-1 rounded-xl bg-amber-400 text-slate-950 font-black text-xs card-press">🔊 استمع</button>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-200 leading-relaxed">${st.s}</p>
+          <div class="text-xs font-extrabold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 rounded-xl px-3 py-1.5">💡 ماذا تعلمنا؟ ${st.m}</div>
+          <div class="pt-1 flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-black text-sky-200">❓ ${st.q}</span>
+            <div class="flex gap-1.5">
+              ${st.opts.map((o, oi) => `<button type="button" data-st-ans="${idx}:${oi}" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-white font-black text-xs card-press">${o}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-st-say]').forEach(b => b.addEventListener('click', () => {
+        const st = SHORT_STORIES[Number(b.dataset.stSay)];
+        speakText(`${st.t}. ${st.s} ماذا تعلمنا؟ ${st.m}`, 'ar-SA');
+      }));
+      box.querySelectorAll('[data-st-ans]').forEach(b => b.addEventListener('click', () => {
+        const [si, oi] = b.dataset.stAns.split(':').map(Number);
+        if (oi === SHORT_STORIES[si].ans) {
+          addStars(2, `story_${si}`);
+          playSfx('win');
+          showToast('🌟 إجابة صحيحة يا بطل! +2 نجمتان');
+        } else {
+          playSfx('tap');
+          showToast('اقرأ القصة مرة أخرى وحاول 💪');
+        }
+      }));
+    }
+
+    // 5. CERTIFICATE & PARENT PROGRESS SUMMARY
+    function renderCertLesson() {
+      const stats = document.getElementById('parent-progress-stats');
+      const totalStars = Number(localStorage.getItem('noor_stars_v1') || localStorage.getItem('kids_stars') || 0);
+      const traceCnt = Number(localStorage.getItem('noor_trace_count') || 0);
+      const wuduDone = Number(localStorage.getItem('noor_wudu_done') || 0);
+      if (stats) {
+        stats.innerHTML = `
+          <div class="bg-slate-800 rounded-2xl p-2.5"><div class="text-xl font-black text-amber-300">⭐ ${totalStars}</div><div class="text-[11px] font-bold text-slate-300">مجموع النجوم</div></div>
+          <div class="bg-slate-800 rounded-2xl p-2.5"><div class="text-xl font-black text-pink-300">✍️ ${traceCnt}</div><div class="text-[11px] font-bold text-slate-300">تدريبات الكتابة</div></div>
+          <div class="bg-slate-800 rounded-2xl p-2.5"><div class="text-xl font-black text-sky-300">💧 ${wuduDone}/8</div><div class="text-[11px] font-bold text-slate-300">خطوات الوضوء</div></div>
+          <div class="bg-slate-800 rounded-2xl p-2.5"><div class="text-xl font-black text-emerald-300">📖 12</div><div class="text-[11px] font-bold text-slate-300">سور قصيرة متاحة</div></div>
+        `;
+      }
+      drawCertificate();
+      if (!window._certBound) {
+        window._certBound = true;
+        document.getElementById('btn-cert-render')?.addEventListener('click', drawCertificate);
+        document.getElementById('btn-cert-download')?.addEventListener('click', () => {
+          const c = document.getElementById('cert-canvas');
+          if (!c) return;
+          const a = document.createElement('a');
+          a.download = 'noor_hero_certificate.png';
+          a.href = c.toDataURL('image/png');
+          a.click();
+          showToast('🎉 تم تجهيز شهادة بطل النور للحفظ!');
+        });
+        document.getElementById('btn-quran-loop')?.addEventListener('click', () => {
+          window._quranLoopEnabled = !window._quranLoopEnabled;
+          const b = document.getElementById('btn-quran-loop');
+          if (b) {
+            b.textContent = window._quranLoopEnabled ? '🔁 تكرار السورة: مفعّل ✅' : '🔁 تكرار السورة: متوقف';
+            b.className = 'text-[11px] font-black px-2.5 py-1 rounded-full card-press ' + (window._quranLoopEnabled ? 'bg-teal-500 text-slate-950' : 'bg-slate-800 text-slate-200 border border-teal-400/40');
+          }
+          if (_quranAudio && !_quranAudio.src.includes('sounds/')) _quranAudio.loop = window._quranLoopEnabled;
+        });
+      }
+    }
+    function drawCertificate() {
+      const c = document.getElementById('cert-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const name = (document.getElementById('cert-child-name')?.value || '').trim() || 'بطل النور الصغير';
+      const stars = Number(localStorage.getItem('noor_stars_v1') || localStorage.getItem('kids_stars') || 0);
+      const dateStr = new Date().toLocaleDateString('ar-YE');
+      // Warm cream & gold background
+      const grad = ctx.createLinearGradient(0, 0, 720, 480);
+      grad.addColorStop(0, '#fffbeb');
+      grad.addColorStop(1, '#fef3c7');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 480);
+      // Outer golden border
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(18, 18, 684, 444);
+      ctx.strokeStyle = '#0f766e';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(32, 32, 656, 416);
+      // Text
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f766e';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.fillText('🏆 شهادة شكر وتفوّق 🏆', 360, 95);
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('يشهد تطبيق «حكايات النور» بأن البطل المبدع:', 360, 150);
+      ctx.fillStyle = '#b45309';
+      ctx.font = 'bold 46px sans-serif';
+      ctx.fillText(name, 360, 220);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('قد أبدع في التعلّم وحفظ القرآن والأدعية والأخلاق الحميدة', 360, 280);
+      ctx.fillStyle = '#047857';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(`⭐ مجموع النجوم: ${stars} ⭐`, 360, 335);
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(`التاريخ: ${dateStr}   •   حكايات النور`, 360, 405);
+    }
+  </script>
+
 </body>
 
 </html>
