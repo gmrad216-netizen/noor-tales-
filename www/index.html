@@ -1939,7 +1939,125 @@
 
     const CURRICULUM_UNITS = [
       {
-        id: 'c_ikhlas', emoji: '💚', audioUrl: 'https://server10.mp3quran.net/minsh/112.mp3',
+        id: 's_fatiha', category: 'quran', emoji: '📖',
+        audioUrl: 'https://server10.mp3quran.net/minsh/001.mp3',
+        tAr: 'سورة الفاتحة', tEn: 'Surah Al-Fatihah',
+        itemsAr: [
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'
+        ],
+        itemsEn: [
+          'In the name of Allah, the Entirely Merciful, the Especially Merciful. All praise is due to Allah, Lord of the worlds. The Entirely Merciful, the Especially Merciful. Sovereign of the Day of Recompense. It is You we worship and You we ask for help. Guide us to the straight path — the path of those upon whom You have bestowed favor, not of those who have evoked Your anger or of those who are astray.'
+        ],
+        speakAr: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ. الرَّحْمَنِ الرَّحِيمِ. مَالِكِ يَوْمِ الدِّينِ. إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ. اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ. صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ.',
+        qAr: 'سورة الفاتحة للاطفال مكررة للحفظ', qEn: 'Surah Al-Fatihah for kids repeat memorization'
+      },
+      {
+        id: 's_fil', category: 'quran', emoji: '🐘',
+        audioUrl: 'https://server10.mp3quran.net/minsh/105.mp3',
+        tAr: 'سورة الفيل', tEn: 'Surah Al-Fil',
+        itemsAr: [
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          'أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ۝ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ ۝ فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ'
+        ],
+        itemsEn: [
+          'Have you not considered how your Lord dealt with the companions of the elephant?',
+          'Did He not make their plan into misguidance? And He sent against them birds in flocks, striking them with stones of hard clay, and He made them like eaten straw.'
+        ],
+        speakAr: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ. أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ. وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ. تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ. فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ.',
+        qAr: 'سورة الفيل للاطفال مكررة للحفظ', qEn: 'Surah Al-Fil for kids repeat memorization'
+      },
+      {
+        id: 's_quraysh', category: 'quran', emoji: '🕌',
+        audioUrl: 'https://server10.mp3quran.net/minsh/106.mp3',
+        tAr: 'سورة قريش', tEn: 'Surah Quraysh',
+        itemsAr: [
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          'لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ ۝ الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ'
+        ],
+        itemsEn: [
+          'For the accustomed security of the Quraysh — their accustomed security in the caravan of winter and summer.',
+          'Let them worship the Lord of this House, who has fed them, saving them from hunger, and made them safe, saving them from fear.'
+        ],
+        speakAr: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. لِإِيلَافِ قُرَيْشٍ. إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ. فَلْيَعْبُدُوا رَبَّ هَذَا الْبَيْتِ. الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ.',
+        qAr: 'سورة قريش للاطفال مكررة للحفظ', qEn: 'Surah Quraysh for kids repeat memorization'
+      },
+      {
+        id: 's_maun', category: 'quran', emoji: '🤲',
+        audioUrl: 'https://server10.mp3quran.net/minsh/107.mp3',
+        tAr: 'سورة الماعون', tEn: 'Surah Al-Maun',
+        itemsAr: [
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          'أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ۝ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ۝ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ ۝ فَوَيْلٌ لِلْمُصَلِّينَ ۝ الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ ۝ الَّذِينَ هُمْ يُرَاءُونَ ۝ وَيَمْنَعُونَ الْمَاعُونَ'
+        ],
+        itemsEn: [
+          'Have you seen the one who denies the Recompense? For that is the one who drives away the orphan and does not encourage the feeding of the poor.',
+          'So woe to those who pray, who are heedless of their prayer, who make show of their deeds and withhold small kindnesses.'
+        ],
+        speakAr: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ. فَذَلِكَ الَّذِي يَدُعُّ الْيَتِيمَ. وَلَا يَحُضُّ عَلَى طَعَامِ الْمِسْكِينِ. فَوَيْلٌ لِلْمُصَلِّينَ. الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ. الَّذِينَ هُمْ يُرَاءُونَ. وَيَمْنَعُونَ الْمَاعُونَ.',
+        qAr: 'سورة الماعون للاطفال مكررة للحفظ', qEn: 'Surah Al-Maun for kids repeat memorization'
+      },
+      {
+        id: 's_kawthar', category: 'quran', emoji: '💧',
+        audioUrl: 'https://server10.mp3quran.net/minsh/108.mp3',
+        tAr: 'سورة الكوثر', tEn: 'Surah Al-Kawthar',
+        itemsAr: [
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ'
+        ],
+        itemsEn: [
+          'Indeed, We have granted you Al-Kawthar (abundance of goodness).',
+          'So pray to your Lord and sacrifice. Indeed, your enemy is the one cut off.'
+        ],
+        speakAr: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ. فَصَلِّ لِرَبِّكَ وَانْحَرْ. إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ.',
+        qAr: 'سورة الكوثر للاطفال مكررة للحفظ', qEn: 'Surah Al-Kawthar for kids repeat memorization'
+      },
+      {
+        id: 's_kafirun', category: 'quran', emoji: '🌟',
+        audioUrl: 'https://server10.mp3quran.net/minsh/109.mp3',
+        tAr: 'سورة الكافرون', tEn: 'Surah Al-Kafirun',
+        itemsAr: [
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          'قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ ۝ وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ لَكُمْ دِينُكُمْ وَلِيَ دِينِ'
+        ],
+        itemsEn: [
+          'Say: O disbelievers, I do not worship what you worship. Nor are you worshippers of what I worship.',
+          'Nor will I be a worshipper of what you worship. Nor will you be worshippers of what I worship. For you is your religion, and for me is my religion.'
+        ],
+        speakAr: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. قُلْ يَا أَيُّهَا الْكَافِرُونَ. لَا أَعْبُدُ مَا تَعْبُدُونَ. وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ. وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ. وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ. لَكُمْ دِينُكُمْ وَلِيَ دِينِ.',
+        qAr: 'سورة الكافرون للاطفال مكررة للحفظ', qEn: 'Surah Al-Kafirun for kids repeat memorization'
+      },
+      {
+        id: 's_nasr', category: 'quran', emoji: '🌿',
+        audioUrl: 'https://server10.mp3quran.net/minsh/110.mp3',
+        tAr: 'سورة النصر', tEn: 'Surah An-Nasr',
+        itemsAr: [
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          'إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ۝ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ۝ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا'
+        ],
+        itemsEn: [
+          'When the victory of Allah has come and the conquest, and you see the people entering into the religion of Allah in multitudes,',
+          'then exalt Him with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.'
+        ],
+        speakAr: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ. وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا. فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا.',
+        qAr: 'سورة النصر للاطفال مكررة للحفظ', qEn: 'Surah An-Nasr for kids repeat memorization'
+      },
+      {
+        id: 's_masad', category: 'quran', emoji: '📜',
+        audioUrl: 'https://server10.mp3quran.net/minsh/111.mp3',
+        tAr: 'سورة المسد', tEn: 'Surah Al-Masad',
+        itemsAr: [
+          'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          'تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ ۝ مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ ۝ سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ ۝ وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ ۝ فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ'
+        ],
+        itemsEn: [
+          'May the hands of Abu Lahab be ruined, and ruined is he. His wealth will not avail him or that which he gained.',
+          'He will enter to burn in a Fire of blazing flame, and his wife as well — the carrier of firewood. Around her neck is a rope of twisted fiber.'
+        ],
+        speakAr: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ. تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ. مَا أَغْنَى عَنْهُ مَالُهُ وَمَا كَسَبَ. سَيَصْلَى نَارًا ذَاتَ لَهَبٍ. وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ. فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ.',
+        qAr: 'سورة المسد للاطفال مكررة للحفظ', qEn: 'Surah Al-Masad for kids repeat memorization'
+      },
+      {
+        id: 'c_ikhlas', category: 'quran', emoji: '💚', audioUrl: 'https://server10.mp3quran.net/minsh/112.mp3',
         tAr: 'سورة الإخلاص', tEn: 'Surah Al-Ikhlas',
         itemsAr: [
           'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -1953,7 +2071,7 @@
         qAr: 'سورة الاخلاص للاطفال مكررة للحفظ', qEn: 'Surah Al Ikhlas for kids repeat memorization'
       },
       {
-        id: 'c_falaq', emoji: '🌅', audioUrl: 'https://server10.mp3quran.net/minsh/113.mp3',
+        id: 'c_falaq', category: 'quran', emoji: '🌅', audioUrl: 'https://server10.mp3quran.net/minsh/113.mp3',
         tAr: 'سورة الفلق', tEn: 'Surah Al-Falaq',
         itemsAr: [
           'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -1967,7 +2085,7 @@
         qAr: 'سورة الفلق للاطفال مكررة للحفظ', qEn: 'Surah Al Falaq for kids repeat memorization'
       },
       {
-        id: 'c_nas', emoji: '🛡️', audioUrl: 'https://server10.mp3quran.net/minsh/114.mp3',
+        id: 'c_nas', category: 'quran', emoji: '🛡️', audioUrl: 'https://server10.mp3quran.net/minsh/114.mp3',
         tAr: 'سورة الناس', tEn: 'Surah An-Nas',
         itemsAr: [
           'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
@@ -1981,7 +2099,7 @@
         qAr: 'سورة الناس للاطفال مكررة للحفظ', qEn: 'Surah An Nas for kids repeat memorization'
       },
       {
-        id: 'c_kursi', emoji: '✨', audioUrl: 'https://everyayah.com/data/Husary_128kbps/002255.mp3', audioFallback: 'https://everyayah.com/data/Alafasy_128kbps/002255.mp3',
+        id: 'c_kursi', category: 'quran', emoji: '✨', audioUrl: 'https://everyayah.com/data/Husary_128kbps/002255.mp3', audioFallback: 'https://everyayah.com/data/Alafasy_128kbps/002255.mp3',
         tAr: 'آية الكرسي كاملة', tEn: 'Ayat al-Kursi (Full)',
         itemsAr: [
           'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
@@ -2079,15 +2197,7 @@
         itemsAr: ['معرفة أيام الأسبوع والأشهر الهجرية', 'الفصول الأربعة: الصيف، الشتاء، الربيع، الخريف', 'الحفاظ على الماء والكهرباء والبيئة', 'الأكل الصحي والنوم مبكراً'],
         itemsEn: ['Days of the week & Islamic months', 'Four seasons: Summer, Winter, Spring, Autumn', 'Saving water, energy, and caring for nature', 'Healthy eating & sleeping early'],
         qAr: 'الفصول الاربعة وايام الاسبوع للاطفال', qEn: 'four seasons and days of week for kids'
-      },
-      { id: 's_fatiha', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/001.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/001.mp3', tAr: 'سورة الفاتحة', tEn: 'Surah Al-Fatihah', itemsAr: ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'], itemsEn: ['The Opening Surah — recited in every prayer.'], qAr: 'سورة الفاتحة المنشاوي', qEn: 'Surah Al-Fatihah Minshawi' },
-      { id: 's_fil', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/105.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/105.mp3', tAr: 'سورة الفيل', tEn: 'Surah Al-Fil', itemsAr: ['أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ...'], itemsEn: ['Story of the Elephant — Allah protects His House.'], qAr: 'سورة الفيل للاطفال', qEn: 'Surah Al-Fil kids' },
-      { id: 's_quraysh', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/106.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/106.mp3', tAr: 'سورة قريش', tEn: 'Surah Quraysh', itemsAr: ['لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ...'], itemsEn: ['Gratitude for safety and provision.'], qAr: 'سورة قريش للاطفال', qEn: 'Surah Quraysh kids' },
-      { id: 's_maun', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/107.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/107.mp3', tAr: 'سورة الماعون', tEn: 'Surah Al-Maun', itemsAr: ['أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ...'], itemsEn: ['Kindness, prayer, and helping others.'], qAr: 'سورة الماعون للاطفال', qEn: 'Surah Al-Maun kids' },
-      { id: 's_kawthar', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/108.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/108.mp3', tAr: 'سورة الكوثر', tEn: 'Surah Al-Kawthar', itemsAr: ['إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ'], itemsEn: ['The shortest Surah in the Quran — abundance of goodness.'], qAr: 'سورة الكوثر للاطفال', qEn: 'Surah Al-Kawthar kids' },
-      { id: 's_kafirun', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/109.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/109.mp3', tAr: 'سورة الكافرون', tEn: 'Surah Al-Kafirun', itemsAr: ['قُلْ يَا أَيُّهَا الْكَافِرُونَ... لَكُمْ دِينُكُمْ وَلِيَ دِينِ'], itemsEn: ['Firmness in faith and worshiping Allah alone.'], qAr: 'سورة الكافرون للاطفال', qEn: 'Surah Al-Kafirun kids' },
-      { id: 's_nasr', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/110.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/110.mp3', tAr: 'سورة النصر', tEn: 'Surah An-Nasr', itemsAr: ['إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ... فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ'], itemsEn: ['Praise Allah and seek forgiveness.'], qAr: 'سورة النصر للاطفال', qEn: 'Surah An-Nasr kids' },
-      { id: 's_masad', category: 'quran', audioUrl: 'https://server10.mp3quran.net/minsh/111.mp3', fallbackAudioUrl: 'https://server10.mp3quran.net/minsh/111.mp3', tAr: 'سورة المسد', tEn: 'Surah Al-Masad', itemsAr: ['تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ...'], itemsEn: ['Short Surah from Juz Amma.'], qAr: 'سورة المسد للاطفال', qEn: 'Surah Al-Masad kids' }
+      }
     ];
 
     const QUIZ_BANK = [
