@@ -446,16 +446,20 @@
     .qg-gold-btn:active { transform: scale(0.92); }
     #quran-garden-card.qg-fullscreen {
       position: fixed !important;
-      inset: 0 !important;
-      z-index: 9999 !important;
+      top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+      z-index: 2147483000 !important;
       border-radius: 0 !important;
       border: none !important;
       margin: 0 !important;
       width: 100vw !important;
       height: 100dvh !important;
+      max-height: 100dvh !important;
+      padding-top: max(env(safe-area-inset-top, 12px), 18px) !important;
+      padding-bottom: max(env(safe-area-inset-bottom, 16px), 24px) !important;
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
+      box-sizing: border-box !important;
     }
     #quran-garden-card.qg-fullscreen #qg-ayah-text {
       font-size: clamp(1.4rem, 5.2vw, 2.3rem) !important;
@@ -820,7 +824,44 @@
               <span class="text-sm sm:text-base font-black leading-tight">اختبار الذكاء الشامل</span>
               <span class="text-2xl leading-none shrink-0">🧠</span>
             </button>
-            <button type="button" data-edu-open="cert" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#f59e0b 0%,#d97706 55%,#b45309 100%); min-height:62px;">
+                      <!-- Section 5: School Holiday Academy (6 New Activities!) -->
+          <div class="space-y-2 pt-2">
+            <div class="flex items-center gap-2 px-1">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-600/20 border border-teal-500/40 text-teal-900 font-black text-xs">🏖️ 5. أنشطة العطلة والذكاء والإبداع</span>
+            </div>
+            <button type="button" data-edu-open="holiday" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#0d9488 0%,#0f766e 100%); min-height:58px;">
+              <div class="text-start">
+                <div class="text-sm sm:text-base font-black leading-tight">🗓️ تحدّي العطلة (30 يوماً)</div>
+                <div class="text-[11px] font-bold opacity-90">3 مهام يومية صغيرة مع نجوم ذهبية</div>
+              </div>
+              <span class="text-3xl shrink-0">🏆</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edu-open="wordbuild" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#f97316,#c2410c);">
+                <span class="text-[12px] sm:text-sm leading-tight">تركيب الكلمات</span>
+                <span class="text-2xl leading-none shrink-0">🧩</span>
+              </button>
+              <button type="button" data-edu-open="patterns" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#7c3aed,#5b21b6);">
+                <span class="text-[12px] sm:text-sm leading-tight">ألغاز الأنماط</span>
+                <span class="text-2xl leading-none shrink-0">🧠</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edu-open="clock" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#0284c7,#1d4ed8);">
+                <span class="text-[12px] sm:text-sm leading-tight">تعلّم الساعة</span>
+                <span class="text-2xl leading-none shrink-0">⏰</span>
+              </button>
+              <button type="button" data-edu-open="science" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#16a34a,#15803d);">
+                <span class="text-[12px] sm:text-sm leading-tight">تجارب علمية</span>
+                <span class="text-2xl leading-none shrink-0">🔬</span>
+              </button>
+            </div>
+            <button type="button" data-edu-open="whatif" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#e11d48,#be123c); min-height:54px;">
+              <span class="text-sm sm:text-base font-black leading-tight">❤️ ماذا أفعل لو...؟ (الآداب والأمان)</span>
+              <span class="text-2xl leading-none shrink-0">🛡️</span>
+            </button>
+          </div>
+          <button type="button" data-edu-open="cert" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#f59e0b 0%,#d97706 55%,#b45309 100%); min-height:62px;">
               <div class="text-start">
                 <div class="text-sm sm:text-base font-black leading-tight" id="em-cert">🏆 شهادة بطل النور وتقرير التقدّم</div>
                 <div class="text-[11px] font-bold opacity-90" id="em-cert-sub">ملخص إنجازات طفلك • إصدار شهادة باسمه ومشاركتها</div>
@@ -1045,7 +1086,90 @@
             </div>
           </div>
         </div>
-      </div>
+      
+        <!-- HOLIDAY 1: 30-DAY HOLIDAY CHALLENGE -->
+        <div id="edu-holiday-wrap" class="hidden space-y-3">
+          <div class="rounded-3xl p-4 text-center space-y-2 border-2 border-teal-300/60" style="background:linear-gradient(135deg,#0f766e,#115e59);">
+            <h4 class="text-base font-black text-amber-200">🗓️ تحدّي العطلة — 30 يوماً من الإنجاز</h4>
+            <p class="text-xs font-bold text-teal-100">أنجز 3 مهام صغيرة كل يوم: آية قرآنية • برّ الوالدين • ترتيب المكان</p>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button type="button" id="btn-hol-intro" class="px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black card-press">🔊 استمع للشرح</button>
+              <span id="hol-progress-pill" class="px-3 py-1.5 rounded-full bg-slate-950/60 text-amber-200 text-xs font-black">0 / 30 يوم</span>
+            </div>
+          </div>
+          <div id="hol-days-grid" class="grid grid-cols-5 sm:grid-cols-6 gap-2"></div>
+        </div>
+
+        <!-- HOLIDAY 2: WORD BUILDER GAME -->
+        <div id="edu-wordbuild-wrap" class="hidden space-y-3">
+          <div class="bg-slate-900 border-2 border-orange-400/60 rounded-3xl p-4 text-center space-y-3">
+            <h4 class="text-base font-black text-orange-300">🧩 لعبة تركيب الحروف لتكوين كلمة</h4>
+            <div id="wb-emoji" class="text-6xl py-1">🦁</div>
+            <div id="wb-slots" class="flex items-center justify-center gap-2 flex-wrap min-h-[52px]" dir="rtl"></div>
+            <div id="wb-tiles" class="flex items-center justify-center gap-2 flex-wrap pt-1" dir="rtl"></div>
+            <div id="wb-feedback" class="text-sm font-black min-h-[22px]"></div>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button type="button" id="btn-wb-hear" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black card-press">🔊 اسمع الكلمة</button>
+              <button type="button" id="btn-wb-clear" class="px-3.5 py-2 rounded-xl bg-slate-700 text-white text-xs font-black card-press">↺ مسح</button>
+              <button type="button" id="btn-wb-next" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-black card-press">التالي ⬅</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOLIDAY 3: PATTERN PUZZLES -->
+        <div id="edu-patterns-wrap" class="hidden space-y-3">
+          <div class="bg-slate-900 border-2 border-violet-400/60 rounded-3xl p-4 text-center space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm sm:text-base font-black text-violet-300">🧠 ألغاز الأنماط والتركيز</h4>
+              <button type="button" id="btn-pat-intro" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black card-press">🔊 استمع</button>
+            </div>
+            <div id="pat-seq" class="flex items-center justify-center gap-2 text-3xl sm:text-4xl py-3 bg-slate-950 rounded-2xl border border-slate-800"></div>
+            <div id="pat-opts" class="grid grid-cols-3 gap-2.5"></div>
+            <div id="pat-feedback" class="text-sm font-black min-h-[22px]"></div>
+          </div>
+        </div>
+
+        <!-- HOLIDAY 4: LEARN THE CLOCK -->
+        <div id="edu-clock-wrap" class="hidden space-y-3">
+          <div class="bg-slate-900 border-2 border-sky-400/60 rounded-3xl p-4 text-center space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm sm:text-base font-black text-sky-300">⏰ تعلّم قراءة الساعة</h4>
+              <button type="button" id="btn-clk-intro" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black card-press">🔊 استمع</button>
+            </div>
+            <div class="flex justify-center">
+              <svg id="clk-svg" width="190" height="190" viewBox="0 0 200 200" class="drop-shadow-lg">
+                <circle cx="100" cy="100" r="92" fill="#fffbeb" stroke="#0284c7" stroke-width="8"/>
+                <circle cx="100" cy="100" r="82" fill="none" stroke="#bae6fd" stroke-width="2"/>
+                <g id="clk-nums" fill="#0f172a" font-weight="900" font-size="16" text-anchor="middle" dominant-baseline="central"></g>
+                <line id="clk-hour-hand" x1="100" y1="100" x2="100" y2="54" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+                <line id="clk-min-hand" x1="100" y1="100" x2="100" y2="34" stroke="#e11d48" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="100" cy="100" r="7" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+              </svg>
+            </div>
+            <div id="clk-question" class="text-sm font-black text-amber-200">كم الساعة الآن؟</div>
+            <div id="clk-opts" class="grid grid-cols-3 gap-2"></div>
+            <div id="clk-feedback" class="text-sm font-black min-h-[22px]"></div>
+          </div>
+        </div>
+
+        <!-- HOLIDAY 5: SAFE HOME SCIENCE EXPERIMENTS -->
+        <div id="edu-science-wrap" class="hidden space-y-3">
+          <div class="rounded-3xl p-3.5 text-center border-2 border-emerald-400/50" style="background:linear-gradient(135deg,#15803d,#166534);">
+            <h4 class="text-base font-black text-amber-200">🔬 تجارب علمية منزلية آمنة</h4>
+            <p class="text-[11px] font-bold text-emerald-100">تُجرى دائماً بإشراف ماما أو بابا • اضغط استمع لسماع الشرح</p>
+          </div>
+          <div id="sci-cards-grid" class="space-y-3"></div>
+        </div>
+
+        <!-- HOLIDAY 6: WHAT WOULD I DO? (MANNERS & SAFETY) -->
+        <div id="edu-whatif-wrap" class="hidden space-y-3">
+          <div class="rounded-3xl p-3.5 text-center border-2 border-rose-400/50" style="background:linear-gradient(135deg,#be123c,#9f1239);">
+            <h4 class="text-base font-black text-amber-200">❤️ ماذا أفعل لو...؟ (الآداب والأمان)</h4>
+            <p class="text-[11px] font-bold text-rose-100">اختر التصرّف الصحيح واستمع للنصيحة بصوت بشري</p>
+          </div>
+          <div id="wif-cards-grid" class="space-y-3"></div>
+        </div>
+</div>
 
       <!-- OASIS SUB-PANEL: CURRICULUM & NASHEEDS (منهج وأناشيد) -->
       <div id="oasis-panel-curriculum" class="hidden space-y-4 pop-in">
@@ -1128,7 +1252,7 @@
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" id="qg-btn-creature" class="px-2.5 py-1.5 rounded-full bg-white/90 text-emerald-950 text-[10px] sm:text-xs font-black border border-amber-300 shadow card-press whitespace-nowrap">🦋+🐦</button>
-              <button type="button" id="qg-btn-fullscreen" class="px-2.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10px] sm:text-xs font-black border border-amber-100 shadow card-press whitespace-nowrap">⛶ ملء الشاشة</button>
+              <button type="button" id="qg-btn-fullscreen" class="px-3 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] sm:text-xs font-black border border-amber-100 shadow-lg card-press whitespace-nowrap">⛶ ملء الشاشة</button>
             </div>
           </div>
 
@@ -3273,7 +3397,7 @@
       document.getElementById('edu-animals-wrap').classList.toggle('hidden', eduMode !== 'animals');
       document.getElementById('edu-healthy-wrap').classList.toggle('hidden', eduMode !== 'healthy');
       document.getElementById('edu-numbers-wrap').classList.toggle('hidden', eduMode !== 'numbers');
-      ['wudu','trace','dict','stories','cert'].forEach(m => {
+      ['wudu','trace','dict','stories','cert','holiday','wordbuild','patterns','clock','science','whatif'].forEach(m => {
         const el = document.getElementById('edu-' + m + '-wrap');
         if (el) el.classList.toggle('hidden', eduMode !== m);
       });
@@ -3282,6 +3406,12 @@
       if (eduMode === 'dict') renderDictLesson();
       if (eduMode === 'stories') renderStoriesLesson();
       if (eduMode === 'cert') renderCertLesson();
+      if (eduMode === 'holiday' && window.renderHolidayBoard) window.renderHolidayBoard();
+      if (eduMode === 'wordbuild' && window.renderWordBuild) window.renderWordBuild();
+      if (eduMode === 'patterns' && window.renderPatternPuzzle) window.renderPatternPuzzle();
+      if (eduMode === 'clock' && window.renderClockQuiz) window.renderClockQuiz();
+      if (eduMode === 'science' && window.renderScienceCards) window.renderScienceCards();
+      if (eduMode === 'whatif' && window.renderWhatIfCards) window.renderWhatIfCards();
       document.getElementById('edu-math-wrap').classList.toggle('hidden', eduMode !== 'math');
 
       // Labels translation for switcher
@@ -5915,11 +6045,28 @@
       const fsBtn = document.getElementById('qg-btn-fullscreen');
       const exitFsBtn = document.getElementById('qg-btn-exit-fs');
       const tapHint = document.getElementById('qg-tap-hint');
+      const qgPlaceholder = document.createElement('div');
+      qgPlaceholder.id = 'qg-home-placeholder';
+      qgPlaceholder.style.display = 'none';
+      if (gardenCard && gardenCard.parentNode) {
+        gardenCard.parentNode.insertBefore(qgPlaceholder, gardenCard);
+      }
       function setGardenFullscreen(on) {
         if (!gardenCard) return;
-        gardenCard.classList.toggle('qg-fullscreen', !!on);
-        document.body.style.overflow = on ? 'hidden' : '';
-        if (fsBtn) fsBtn.textContent = on ? '🗗 تصغير' : '⛶ ملء الشاشة';
+        if (on) {
+          if (gardenCard.parentNode !== document.body) {
+            document.body.appendChild(gardenCard);
+          }
+          gardenCard.classList.add('qg-fullscreen');
+          document.body.style.overflow = 'hidden';
+        } else {
+          gardenCard.classList.remove('qg-fullscreen');
+          if (qgPlaceholder.parentNode && gardenCard.parentNode === document.body) {
+            qgPlaceholder.parentNode.insertBefore(gardenCard, qgPlaceholder.nextSibling);
+          }
+          document.body.style.overflow = '';
+        }
+        if (fsBtn) fsBtn.textContent = on ? '✕ خروج' : '⛶ ملء الشاشة';
         if (exitFsBtn) exitFsBtn.classList.toggle('hidden', !on);
         if (tapHint) tapHint.classList.toggle('hidden', !!on);
       }
@@ -5946,6 +6093,305 @@
         }
       });
       renderQuranGarden();
+    })();
+
+    // === SCHOOL HOLIDAY ACADEMY (6 Interactive Modules + Human Arabic Voices!) ===
+    (function initHolidayAcademy() {
+      const playPraiseHuman = () => {
+        const i = Math.floor(Math.random() * 5);
+        playQuranAudio(`sounds/praise_${i}_ar.mp3`, '', 'تشجيع', 'أحسنت يا بطل!');
+      };
+      const playTryAgainHuman = () => {
+        playQuranAudio('sounds/praise_try_again_ar.mp3', '', 'تشجيع', 'جرّب مرة أخرى يا بطل!');
+      };
+
+      // 1) 30-Day Holiday Challenge
+      const HOL_KEY = 'noor_holiday_days_v1';
+      window.renderHolidayBoard = function() {
+        const done = loadJson(HOL_KEY, []);
+        const pill = document.getElementById('hol-progress-pill');
+        if (pill) pill.textContent = `${done.length} / 30 يوم`;
+        const grid = document.getElementById('hol-days-grid');
+        if (!grid) return;
+        let html = '';
+        for (let d = 1; d <= 30; d++) {
+          const ok = done.includes(d);
+          html += `<button type="button" data-holday="${d}" class="py-3 rounded-2xl border-2 font-black text-sm card-press transition ${ok ? 'bg-amber-400 text-slate-950 border-amber-200 shadow' : 'bg-slate-900 text-white border-slate-700 hover:border-teal-400'}">
+            <div>${ok ? '⭐' : '📅'}</div>
+            <div class="text-xs mt-0.5">يوم ${d}</div>
+          </button>`;
+        }
+        grid.innerHTML = html;
+        grid.querySelectorAll('[data-holday]').forEach(b => b.addEventListener('click', () => {
+          const d = parseInt(b.dataset.holday, 10);
+          let list = loadJson(HOL_KEY, []);
+          if (!list.includes(d)) {
+            list.push(d);
+            saveJson(HOL_KEY, list);
+            playSfx('win');
+            addStars(2, `أنجزت اليوم ${d} في تحدّي العطلة! +2 ⭐`, `Day ${d} done! +2 ⭐`);
+            playPraiseHuman();
+          } else {
+            list = list.filter(x => x !== d);
+            saveJson(HOL_KEY, list);
+            playSfx('tap');
+          }
+          window.renderHolidayBoard();
+        }));
+      };
+      document.getElementById('btn-hol-intro')?.addEventListener('click', () => {
+        playSfx('tap');
+        playQuranAudio('sounds/hol_intro_ar.mp3', '', 'تحدّي العطلة', 'أهلاً يا بطل في تحدي العطلة!');
+      });
+
+      // 2) Word Builder Game
+      const WB_WORDS = [{"w": "أسد", "e": "🦁", "a": "sounds/sw_0_ar.mp3"}, {"w": "قمر", "e": "🌙", "a": "sounds/sw_37_ar.mp3"}, {"w": "شمس", "e": "☀️", "a": "sounds/sw_45_ar.mp3"}, {"w": "قلم", "e": "✏️", "a": "sounds/sw_80_ar.mp3"}, {"w": "كتاب", "e": "📖", "a": "sounds/sw_9_ar.mp3"}, {"w": "بيت", "e": "🏠", "a": "sounds/sw_10_ar.mp3"}, {"w": "سمكة", "e": "🐟", "a": "sounds/sw_43_ar.mp3"}, {"w": "موز", "e": "🍌", "a": "sounds/sw_41_ar.mp3"}, {"w": "نحلة", "e": "🐝", "a": "sounds/sw_21_ar.mp3"}, {"w": "تفاح", "e": "🍎", "a": "sounds/sw_8_ar.mp3"}, {"w": "وردة", "e": "🌹", "a": "sounds/sw_90_ar.mp3"}, {"w": "جمل", "e": "🐪", "a": "sounds/sw_16_ar.mp3"}];
+      let wbIdx = 0;
+      let wbTyped = [];
+      let wbPool = [];
+      function shuffleArr(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function initWbWord() {
+        const item = WB_WORDS[wbIdx % WB_WORDS.length];
+        wbTyped = [];
+        const chars = Array.from(item.w);
+        wbPool = shuffleArr(chars.map((c, idx) => ({ c, used: false, id: idx })));
+        if (wbPool.map(x => x.c).join('') === item.w && wbPool.length > 1) wbPool.reverse();
+      }
+      window.renderWordBuild = function(keepPool) {
+        if (!keepPool) initWbWord();
+        const item = WB_WORDS[wbIdx % WB_WORDS.length];
+        const chars = Array.from(item.w);
+        document.getElementById('wb-emoji').textContent = item.e;
+        document.getElementById('wb-slots').innerHTML = chars.map((_, i) => `
+          <div class="w-12 h-12 rounded-2xl border-2 flex items-center justify-center text-2xl font-black ${wbTyped[i] ? 'bg-amber-400 text-slate-950 border-amber-200' : 'bg-slate-950 text-slate-500 border-slate-700'}">${wbTyped[i] ? wbTyped[i].c : 'ـ'}</div>
+        `).join('');
+        document.getElementById('wb-tiles').innerHTML = wbPool.map((t, i) => `
+          <button type="button" data-wbt="${i}" ${t.used ? 'disabled' : ''} class="w-12 h-12 rounded-2xl font-black text-2xl border-2 card-press transition ${t.used ? 'bg-slate-800/40 text-slate-600 border-slate-800' : 'bg-sky-500 text-slate-950 border-sky-200 shadow'}">${t.c}</button>
+        `).join('');
+        const fb = document.getElementById('wb-feedback');
+        document.getElementById('wb-tiles').querySelectorAll('[data-wbt]').forEach(btn => btn.addEventListener('click', () => {
+          const t = wbPool[parseInt(btn.dataset.wbt, 10)];
+          if (!t || t.used) return;
+          t.used = true;
+          wbTyped.push(t);
+          playSfx('tap');
+          window.renderWordBuild(true);
+          if (wbTyped.length === chars.length) {
+            const built = wbTyped.map(x => x.c).join('');
+            if (built === item.w) {
+              fb.className = 'text-sm font-black text-emerald-400';
+              fb.textContent = `🎉 ممتاز! كوّنت كلمة: ${item.w}`;
+              playSfx('win');
+              addStars(2, `كوّنت كلمة ${item.w}! +2 ⭐`, `Word built! +2 ⭐`);
+              playQuranAudio(item.a, '', item.w, item.w);
+              setTimeout(() => { wbIdx = (wbIdx + 1) % WB_WORDS.length; fb.textContent = ''; window.renderWordBuild(false); }, 1800);
+            } else {
+              fb.className = 'text-sm font-black text-rose-400';
+              fb.textContent = 'جرّب ترتيباً آخر يا بطل!';
+              playSfx('wrong');
+              playTryAgainHuman();
+              setTimeout(() => { initWbWord(); fb.textContent = ''; window.renderWordBuild(true); }, 1000);
+            }
+          }
+        }));
+      };
+      document.getElementById('btn-wb-hear')?.addEventListener('click', () => {
+        const item = WB_WORDS[wbIdx % WB_WORDS.length];
+        playQuranAudio(item.a, '', item.w, item.w);
+      });
+      document.getElementById('btn-wb-clear')?.addEventListener('click', () => {
+        initWbWord();
+        document.getElementById('wb-feedback').textContent = '';
+        playSfx('tap');
+        window.renderWordBuild(true);
+      });
+      document.getElementById('btn-wb-next')?.addEventListener('click', () => {
+        wbIdx = (wbIdx + 1) % WB_WORDS.length;
+        document.getElementById('wb-feedback').textContent = '';
+        playSfx('tap');
+        window.renderWordBuild(false);
+      });
+
+      // 3) Pattern Puzzles
+      const PATTERNS = [
+        { seq: ['🍎','🍌','🍎','🍌'], ans: '🍎', opts: ['🍎','🍇','🚗'] },
+        { seq: ['⭐','🌙','⭐','🌙'], ans: '⭐', opts: ['☀️','⭐','🎈'] },
+        { seq: ['🐱','🐶','🐱','🐶'], ans: '🐱', opts: ['🦁','🐱','🐟'] },
+        { seq: ['🔵','🔴','🔵','🔴'], ans: '🔵', opts: ['🟢','🟡','🔵'] },
+        { seq: ['🌸','🌸','🌻','🌸','🌸'], ans: '🌻', opts: ['🌻','🌳','🍀'] },
+        { seq: ['🚗','🚲','🚗','🚲'], ans: '🚗', opts: ['✈️','🚗','🚢'] },
+        { seq: ['1️⃣','2️⃣','3️⃣','4️⃣'], ans: '5️⃣', opts: ['5️⃣','7️⃣','9️⃣'] },
+        { seq: ['🌞','☁️','🌞','☁️'], ans: '🌞', opts: ['🌧️','🌞','⚡'] },
+        { seq: ['🍓','🍊','🍓','🍊'], ans: '🍓', opts: ['🍓','🍉','🥕'] },
+        { seq: ['🐦','🦋','🐦','🦋'], ans: '🐦', opts: ['🐢','🐦','🐸'] },
+      ];
+      let patIdx = 0;
+      window.renderPatternPuzzle = function() {
+        const p = PATTERNS[patIdx % PATTERNS.length];
+        document.getElementById('pat-seq').innerHTML = p.seq.map(x => `<span>${x}</span>`).join('') + '<span class="px-2 rounded-xl bg-amber-400/20 border-2 border-dashed border-amber-400 text-amber-300">؟</span>';
+        const fb = document.getElementById('pat-feedback');
+        fb.textContent = '';
+        document.getElementById('pat-opts').innerHTML = shuffleArr(p.opts).map(o => `
+          <button type="button" data-po="${o}" class="py-4 rounded-2xl bg-slate-800 hover:bg-violet-600/30 border-2 border-slate-700 text-4xl card-press">${o}</button>
+        `).join('');
+        document.getElementById('pat-opts').querySelectorAll('[data-po]').forEach(b => b.addEventListener('click', () => {
+          if (b.dataset.po === p.ans) {
+            b.className = 'py-4 rounded-2xl bg-emerald-500 border-2 border-emerald-200 text-4xl';
+            fb.className = 'text-sm font-black text-emerald-400';
+            fb.textContent = '🎉 ذكاء رائع! +1 نجمة';
+            playSfx('correct');
+            addStars(1);
+            playPraiseHuman();
+            setTimeout(() => { patIdx++; window.renderPatternPuzzle(); }, 1300);
+          } else {
+            b.className = 'py-4 rounded-2xl bg-rose-500/80 border-2 border-rose-300 text-4xl';
+            fb.className = 'text-sm font-black text-rose-400';
+            fb.textContent = 'جرّب مرة أخرى يا بطل!';
+            playSfx('wrong');
+            playTryAgainHuman();
+          }
+        }));
+      };
+      document.getElementById('btn-pat-intro')?.addEventListener('click', () => {
+        playQuranAudio('sounds/pat_intro_ar.mp3', '', 'ألغاز الأنماط', 'اختر الشكل الذي يكمل السلسلة');
+      });
+
+      // 4) Interactive Clock Quiz
+      const clkNums = document.getElementById('clk-nums');
+      if (clkNums && !clkNums.innerHTML.trim()) {
+        let nh = '';
+        for (let n = 1; n <= 12; n++) {
+          const ang = (n * 30 - 90) * Math.PI / 180;
+          const x = 100 + Math.cos(ang) * 68;
+          const y = 100 + Math.sin(ang) * 68;
+          nh += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${n}</text>`;
+        }
+        clkNums.innerHTML = nh;
+      }
+      let curClkAns = '3:00';
+      window.renderClockQuiz = function() {
+        const h = Math.floor(Math.random() * 12) + 1;
+        const m = Math.random() < 0.5 ? 0 : 30;
+        const hAng = (h % 12) * 30 + (m === 30 ? 15 : 0);
+        const mAng = m * 6;
+        document.getElementById('clk-hour-hand')?.setAttribute('transform', `rotate(${hAng} 100 100)`);
+        document.getElementById('clk-min-hand')?.setAttribute('transform', `rotate(${mAng} 100 100)`);
+        const fmt = (hh, mm) => `${hh}:${mm === 0 ? '00' : '30'}`;
+        curClkAns = fmt(h, m);
+        const set = new Set([curClkAns]);
+        while (set.size < 3) {
+          const rh = Math.floor(Math.random() * 12) + 1;
+          const rm = Math.random() < 0.5 ? 0 : 30;
+          set.add(fmt(rh, rm));
+        }
+        const fb = document.getElementById('clk-feedback');
+        fb.textContent = '';
+        document.getElementById('clk-opts').innerHTML = shuffleArr(Array.from(set)).map(o => `
+          <button type="button" data-co="${o}" class="py-3 rounded-2xl bg-slate-800 hover:bg-sky-500/30 border-2 border-slate-700 text-white font-black text-lg card-press" dir="ltr">${o}</button>
+        `).join('');
+        document.getElementById('clk-opts').querySelectorAll('[data-co]').forEach(b => b.addEventListener('click', () => {
+          if (b.dataset.co === curClkAns) {
+            b.className = 'py-3 rounded-2xl bg-emerald-500 border-2 border-emerald-200 text-slate-950 font-black text-lg';
+            fb.className = 'text-sm font-black text-emerald-400';
+            fb.textContent = `🎉 صحيح! الساعة ${curClkAns} (+1 نجمة)`;
+            playSfx('correct');
+            addStars(1);
+            playPraiseHuman();
+            setTimeout(() => window.renderClockQuiz(), 1400);
+          } else {
+            b.className = 'py-3 rounded-2xl bg-rose-500/80 border-2 border-rose-300 text-white font-black text-lg';
+            fb.className = 'text-sm font-black text-rose-400';
+            fb.textContent = 'انظر إلى العقرب الصغير والكبير وجرّب مرة أخرى!';
+            playSfx('wrong');
+            playTryAgainHuman();
+          }
+        }));
+      };
+      document.getElementById('btn-clk-intro')?.addEventListener('click', () => {
+        playQuranAudio('sounds/clk_intro_ar.mp3', '', 'تعلّم الساعة', 'العقرب الصغير للساعات والكبير للدقائق');
+      });
+
+      // 5) Safe Home Science Experiments
+      const SCIENCE_EXPS = [
+        { e: '🌋', t: 'بركان الخل الآمن', mat: 'كوب • خل • بيكربونات الصوديوم', s: 'ضع ملعقة بيكربونات في الكوب وأضف قليلاً من الخل فتفور الرغوة كالبركان!', why: 'لأنهما يطلقان غاز ثاني أكسيد الكربون.' },
+        { e: '🌈', t: 'قوس قزح بالماء', mat: 'كوب ماء شفاف • ورقة بيضاء • شمس', s: 'ضع كوب الماء عند ضوء الشمس لينعكس على الورقة بألوان قوس قزح!', why: 'لأن الماء يفرّق الضوء الأبيض إلى ألوانه السبعة.' },
+        { e: '🥚', t: 'البيضة العائمة', mat: 'كوب ماء • بيضة • 3 ملاعق ملح', s: 'في الماء العادي تغرق البيضة، وعند إضافة الملح تطفو فوق السطح!', why: 'لأن الملح يجعل الماء أثقل وأكثر كثافة.' },
+        { e: '🌸', t: 'زهرة الورق المتفتّحة', mat: 'ورقة مرسوم عليها زهرة • صحن ماء', s: 'اطوِ أوراق الزهرة للداخل وضعها على الماء فتتفتح وحدها ببطء!', why: 'لأن الورق يمتص الماء فينتفخ ويفتح الأوراق.' },
+        { e: '🧲', t: 'المغناطيس العجيب', mat: 'مغناطيس • ملعقة معدن • قلم خشب', s: 'قرّب المغناطيس من الملعقة ومن القلم وشاهد ماذا يجذب!', why: 'لأنه يجذب الحديد وبعض المعادن فقط.' },
+        { e: '💨', t: 'الهواء يشغل مكاناً', mat: 'كوب • منديل جاف • إناء ماء', s: 'ثبّت المنديل داخل الكوب واقلبه عمودياً بالماء؛ سيبقى جافاً!', why: 'لأن الهواء المحبوس منع الماء من الدخول.' },
+      ];
+      window.renderScienceCards = function() {
+        const grid = document.getElementById('sci-cards-grid');
+        if (!grid) return;
+        grid.innerHTML = SCIENCE_EXPS.map((ex, i) => `
+          <div class="bg-slate-900 border-2 border-emerald-500/40 rounded-3xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h5 class="text-sm sm:text-base font-black text-emerald-300 flex items-center gap-2"><span class="text-2xl">${ex.e}</span>${ex.t}</h5>
+              <button type="button" data-sciplay="${i}" class="px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black card-press shrink-0">🔊 استمع</button>
+            </div>
+            <div class="text-[11px] font-bold text-amber-200 bg-amber-500/10 border border-amber-400/30 rounded-xl px-2.5 py-1">🧰 الأدوات: ${ex.mat}</div>
+            <p class="text-xs text-slate-200 font-semibold leading-relaxed">${ex.s}</p>
+            <div class="text-xs font-bold text-sky-200 bg-sky-500/10 border border-sky-400/30 rounded-xl px-2.5 py-1.5">💡 لماذا؟ ${ex.why}</div>
+          </div>
+        `).join('');
+        grid.querySelectorAll('[data-sciplay]').forEach(b => b.addEventListener('click', () => {
+          const idx = parseInt(b.dataset.sciplay, 10);
+          playSfx('tap');
+          playQuranAudio(`sounds/sci_${idx}_ar.mp3`, '', SCIENCE_EXPS[idx].t, SCIENCE_EXPS[idx].s);
+        }));
+      };
+
+      // 6) What Would I Do? (Manners & Safety)
+      const WHAT_IF_CARDS = [
+        { e: '🔑', q: 'وجدتُ شيئاً ليس لي؟', ok: 'أسلّمه لأمي أو أبي أو المعلمة', bad: 'آخذه وأخبّئه' },
+        { e: '🤝', q: 'أخطأتُ في حق صديقي؟', ok: 'أعتذر بأدب وأقول: آسف', bad: 'أخاصمه وأتركه' },
+        { e: '🏬', q: 'ضعتُ في السوق؟', ok: 'أقف بمكاني وأطلب مساعدة الأمن', bad: 'أركض وحدي في الشارع' },
+        { e: '🍬', q: 'أعطاني غريب حلوى؟', ok: 'أرفض بأدب وأخبر أهلي فوراً', bad: 'آخذها وأذهب معه' },
+        { e: '🥤', q: 'كسرتُ كوباً بدون قصد؟', ok: 'أقول الصدق لأهلي', bad: 'أكذب وألوم غيري' },
+        { e: '😊', q: 'رأيتُ صديقي حزيناً؟', ok: 'أبتسم وأسأله وأحاول إسعاده', bad: 'أسخر منه وأضحك' },
+        { e: '🚦', q: 'أردتُ عبور الشارع؟', ok: 'أنتظر أهلي وأنظر يميناً ويساراً', bad: 'أجري وحدي بسرعة' },
+        { e: '🚪', q: 'أردتُ دخول غرفة والديّ؟', ok: 'أستأذن وأطرق الباب بهدوء', bad: 'أدخل فجأة بدون استئذان' },
+      ];
+      window.renderWhatIfCards = function() {
+        const grid = document.getElementById('wif-cards-grid');
+        if (!grid) return;
+        grid.innerHTML = WHAT_IF_CARDS.map((w, i) => `
+          <div class="bg-slate-900 border-2 border-rose-400/40 rounded-3xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h5 class="text-sm font-black text-rose-200 flex items-center gap-2"><span class="text-2xl">${w.e}</span>${w.q}</h5>
+              <button type="button" data-wifplay="${i}" class="px-3 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black card-press shrink-0">🔊 استمع</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-wifok="1" class="py-2.5 px-2 rounded-xl bg-slate-800 border-2 border-slate-700 text-white text-[11px] font-bold card-press">${w.ok}</button>
+              <button type="button" data-wifok="0" class="py-2.5 px-2 rounded-xl bg-slate-800 border-2 border-slate-700 text-white text-[11px] font-bold card-press">${w.bad}</button>
+            </div>
+          </div>
+        `).join('');
+        grid.querySelectorAll('[data-wifplay]').forEach(b => b.addEventListener('click', () => {
+          const idx = parseInt(b.dataset.wifplay, 10);
+          playSfx('tap');
+          playQuranAudio(`sounds/wif_${idx}_ar.mp3`, '', WHAT_IF_CARDS[idx].q, WHAT_IF_CARDS[idx].ok);
+        }));
+        grid.querySelectorAll('[data-wifok]').forEach(b => b.addEventListener('click', () => {
+          if (b.dataset.wifok === '1') {
+            b.className = 'py-2.5 px-2 rounded-xl bg-emerald-500 border-2 border-emerald-200 text-slate-950 text-[11px] font-black';
+            playSfx('correct');
+            addStars(1, 'تصرّف حكيم ورائع! +1 ⭐', 'Smart choice! +1 ⭐');
+            playPraiseHuman();
+          } else {
+            b.className = 'py-2.5 px-2 rounded-xl bg-rose-600 border-2 border-rose-300 text-white text-[11px] font-black';
+            playSfx('wrong');
+            playTryAgainHuman();
+          }
+        }));
+      };
     })();
 </script>
 
