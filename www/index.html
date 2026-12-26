@@ -3395,13 +3395,13 @@
           fb.className = 'text-sm font-black text-emerald-400 text-center';
           fb.textContent = isAr ? 'إجابة ممتازة! +2 نجمة 🌟' : 'Excellent! +2 stars 🌟';
           playSfx('correct');
-          speakText(isAr ? 'إجابة ممتازة يا بطل!' : 'Excellent answer!', isAr ? 'ar-SA' : 'en-US');
+          if (isAr) playQuranAudio('sounds/praise_excellent_quiz_ar.mp3', '', 'تشجيع', 'إجابة ممتازة يا بطل!'); else speakText('Excellent answer!', 'en-US');
           addStars(2);
         } else {
           fb.className = 'text-sm font-black text-amber-300 text-center';
           fb.textContent = isAr ? 'قريب جداً! الإجابة الصحيحة ملوّنة بالأخضر.' : 'Close! The right answer is in green.';
           playSfx('wrong');
-          speakText(isAr ? 'قريب جداً، الإجابة الصحيحة هي ' + opts[q.ans] : 'Close! The right answer is ' + opts[q.ans], isAr ? 'ar-SA' : 'en-US');
+          if (isAr) playQuranAudio('sounds/praise_try_again_ar.mp3', '', 'تشجيع', 'جرّب مرة أخرى يا بطل!'); else speakText('Close! The right answer is ' + opts[q.ans], 'en-US');
         }
         document.getElementById('quiz-score-pill').textContent = `${quizCorrect} / ${quizAnswered}`;
         document.getElementById('btn-quiz-next').classList.remove('hidden');
@@ -4394,7 +4394,7 @@
           fb.textContent = isAr ? 'أحسنت يا ذكي! +1 نجمة 🌟' : 'Smart guess! +1 star 🌟';
           ridScore++;
           playSfx('correct');
-          speakText(isAr ? 'أحسنت يا ذكي!' : 'Smart guess!', isAr ? 'ar-SA' : 'en-US');
+          if (isAr) playQuranAudio('sounds/praise_smart_ar.mp3', '', 'تشجيع', 'أحسنت يا ذكي!'); else speakText('Smart guess!', 'en-US');
           addStars(1);
           setTimeout(() => { ridIdx++; renderRiddle(); }, 1350);
         } else {
@@ -4402,7 +4402,7 @@
           fb.className = 'text-sm font-black text-rose-400';
           fb.textContent = isAr ? 'جرّب مرة أخرى يا بطل!' : 'Try again!';
           playSfx('wrong');
-          speakText(isAr ? 'جرّب مرة أخرى يا بطل!' : 'Try again!', isAr ? 'ar-SA' : 'en-US');
+          if (isAr) playQuranAudio('sounds/praise_try_again_ar.mp3', '', 'تشجيع', 'جرّب مرة أخرى يا بطل!'); else speakText('Try again!', 'en-US');
           setTimeout(() => { ridLocked = false; btn.className = 'py-4 rounded-2xl bg-slate-800 border-2 border-slate-700 text-4xl'; }, 650);
         }
       }));
@@ -4929,11 +4929,12 @@
         drillStars++;
         updateDrillStarsBar();
         btnEl.className = 'py-4 px-2 rounded-2xl bg-emerald-500 border-2 border-emerald-200 text-slate-950 font-black shadow-lg transform scale-105 transition';
-        const praise = isAr ? PRAISE_AR[Math.floor(Math.random() * PRAISE_AR.length)] : PRAISE_EN[Math.floor(Math.random() * PRAISE_EN.length)];
+        const pIdx = isAr ? Math.floor(Math.random() * PRAISE_AR.length) : Math.floor(Math.random() * PRAISE_EN.length);
+        const praise = isAr ? PRAISE_AR[pIdx] : PRAISE_EN[pIdx];
         fb.className = 'text-base font-black text-emerald-400';
         fb.textContent = `🎉 ${praise}`;
         playSfx(drillStars >= 5 ? 'win' : 'correct');
-        speakText(rightWord ? `${praise} ${rightWord}` : praise, isAr ? 'ar-SA' : 'en-US');
+        if (isAr) playQuranAudio(`sounds/praise_${pIdx}_ar.mp3`, '', 'تشجيع', praise); else speakText(rightWord ? `${praise} ${rightWord}` : praise, 'en-US');
 
         if (drillStars >= 5) {
           addStars(3, 'أكملت 5 نجوم! رائع يا بطل +3 ⭐', '5 Stars Complete! +3 ⭐');
