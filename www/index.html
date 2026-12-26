@@ -4849,10 +4849,11 @@
       updateDrillStarsBar();
 
       if (drillType === 'words') {
-        const q = DRILL_WORDS[Math.floor(Math.random() * DRILL_WORDS.length)];
+        const dwIdx = Math.floor(Math.random() * DRILL_WORDS.length);
+        const q = DRILL_WORDS[dwIdx];
         titleEl.textContent = isAr ? 'اختر الصورة الصحيحة للكلمة:' : 'Pick the matching picture:';
         promptBox.innerHTML = `<button type="button" id="drill-speak-btn" class="text-5xl font-black text-white card-press">${highlightLetterInWord(q.word, q.target)}</button><span class="text-[11px] font-bold text-slate-400">🔊 ${isAr ? 'اضغط على الكلمة لسماعها' : 'Tap to hear'}</span>`;
-        document.getElementById('drill-speak-btn').addEventListener('click', () => speakText(q.word, 'ar-SA'));
+        document.getElementById('drill-speak-btn').addEventListener('click', () => playQuranAudio(`sounds/dw_${dwIdx}_ar.mp3`, '', q.word, q.word));
         const choices = [q.ans, ...q.decoys].sort(() => Math.random() - 0.5);
         optsGrid.innerHTML = choices.map(em => `<button type="button" data-d-ok="${em === q.ans ? '1' : '0'}" class="py-5 rounded-2xl bg-slate-800 hover:bg-amber-400/25 border-2 border-slate-700 text-5xl card-press transition">${em}</button>`).join('');
         optsGrid.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => handleDrillAnswer(btn.dataset.dOk === '1', btn, q.word)));
@@ -4870,10 +4871,11 @@
         optsGrid.innerHTML = choices.map(v => `<button type="button" data-d-ok="${v === n ? '1' : '0'}" class="py-4 rounded-2xl bg-slate-800 hover:bg-rose-400/25 border-2 border-slate-700 text-4xl font-black text-rose-500 card-press transition">${isAr ? toArabicDigits(v) : v}</button>`).join('');
         optsGrid.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => handleDrillAnswer(btn.dataset.dOk === '1', btn, String(n))));
       } else {
-        const q = DRILL_HARAKAT[Math.floor(Math.random() * DRILL_HARAKAT.length)];
+        const dhIdx = Math.floor(Math.random() * DRILL_HARAKAT.length);
+        const q = DRILL_HARAKAT[dhIdx];
         titleEl.textContent = isAr ? 'اختر الحركة الصحيحة للصورة:' : 'Pick the right vowel (haraka):';
         promptBox.innerHTML = `<button type="button" id="drill-speak-btn" class="text-7xl card-press">${q.e}</button><span class="text-xs font-extrabold text-amber-300">🔊 ${isAr ? 'اضغط لسماع الاسم' : 'Tap to hear'}</span>`;
-        document.getElementById('drill-speak-btn').addEventListener('click', () => speakText(q.word, 'ar-SA'));
+        document.getElementById('drill-speak-btn').addEventListener('click', () => playQuranAudio(`sounds/dh_${dhIdx}_ar.mp3`, '', q.word, q.word));
         optsGrid.innerHTML = q.opts.map(op => `<button type="button" data-d-ok="${op === q.right ? '1' : '0'}" class="py-4 rounded-2xl bg-slate-800 hover:bg-emerald-400/25 border-2 border-slate-700 text-5xl font-black text-rose-500 card-press transition">${op}</button>`).join('');
         optsGrid.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => handleDrillAnswer(btn.dataset.dOk === '1', btn, q.word)));
       }
@@ -5318,9 +5320,11 @@
         </button>
       `).join('');
       grid.querySelectorAll('[data-di]').forEach(b => b.addEventListener('click', () => {
-        const it = cur.items[Number(b.dataset.di)];
+        const di = Number(b.dataset.di);
+        const it = cur.items[di];
         playSfx('tap');
-        speakText(settings.uiLang === 'ar' ? it[1] : it[2], settings.uiLang === 'ar' ? 'ar-SA' : 'en-US');
+        if (settings.uiLang === 'ar') playQuranAudio(`sounds/dict_${cur.id}_${di}_ar.mp3`, '', it[1], it[1]);
+        else speakText(it[2], 'en-US');
       }));
     }
 
@@ -5357,8 +5361,9 @@
         </div>
       `).join('');
       box.querySelectorAll('[data-st-say]').forEach(b => b.addEventListener('click', () => {
-        const st = SHORT_STORIES[Number(b.dataset.stSay)];
-        speakText(`${st.t}. ${st.s} ماذا تعلمنا؟ ${st.m}`, 'ar-SA');
+        const si = Number(b.dataset.stSay);
+        const st = SHORT_STORIES[si];
+        playQuranAudio(`sounds/story_${si}_ar.mp3`, '', st.t, `${st.t}. ${st.s} ماذا تعلمنا؟ ${st.m}`);
       }));
       box.querySelectorAll('[data-st-ans]').forEach(b => b.addEventListener('click', () => {
         const [si, oi] = b.dataset.stAns.split(':').map(Number);
