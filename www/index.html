@@ -655,122 +655,136 @@
         </button>
 
         <!-- Big 2-Column Organized Lesson Grid (Matching Screenshot Layout!) -->
-        <div id="edu-menu-grid" class="edu-kids-board space-y-2.5 sm:space-y-3">
-          <!-- Featured Salah Banner -->
-          <button type="button" data-edu-open="salah" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#047857 0%,#059669 60%,#0d9488 100%); min-height:66px;">
-            <div class="text-start space-y-0.5 pr-1">
-              <div class="text-sm sm:text-base font-black leading-tight" id="em-salah-title">تعليم الصلاة للأطفال</div>
-              <div class="text-[10px] sm:text-xs font-bold opacity-95" id="em-salah-sub">كم نصلي • كيف نصلي • ماذا نقول في كل خطوة</div>
+        <div id="edu-menu-grid" class="edu-kids-board space-y-3.5 sm:space-y-4">
+          <!-- Section 1: Faith & Quran -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 px-1">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-800 font-black text-xs">🕌 1. الإيمان والقرآن</span>
             </div>
-            <span class="text-4xl sm:text-5xl shrink-0 leading-none">🕌</span>
-          </button>
-
-          <!-- Row 1: الأعداد | تدريب | قرآن كريم -->
-          <div class="grid grid-cols-[1fr_62px_1fr] sm:grid-cols-[1fr_80px_1fr] gap-2 sm:gap-3 items-center">
-            <button type="button" data-edu-open="numbers" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ef4444,#dc2626);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-numbers">الأعداد</span>
-              <span class="text-xl sm:text-2xl font-black text-yellow-300 leading-none shrink-0">3<span class="text-sky-200 text-lg">5</span></span>
+            <button type="button" data-edu-open="salah" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#047857 0%,#059669 60%,#0d9488 100%); min-height:66px;">
+              <div class="text-start space-y-0.5 pr-1">
+                <div class="text-sm sm:text-base font-black leading-tight" id="em-salah-title">تعليم الصلاة للأطفال</div>
+                <div class="text-[10px] sm:text-xs font-bold opacity-95" id="em-salah-sub">كم نصلي • كيف نصلي • ماذا نقول في كل خطوة</div>
+              </div>
+              <span class="text-4xl sm:text-5xl shrink-0 leading-none">🕌</span>
             </button>
-            <button type="button" data-drill-start="count" class="edu-drill-badge" style="--badge-c:#ef4444;">
-              <span id="dr-lbl-count">تدريب</span>
-            </button>
-            <button type="button" data-edu-open="quran" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#84cc16,#65a30d);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-quran">قرآن كريم</span>
-              <span class="text-2xl sm:text-3xl leading-none shrink-0">📖</span>
-            </button>
-          </div>
-
-          <!-- Row 2: الحروف | تدريب | الحيوانات -->
-          <div class="grid grid-cols-[1fr_62px_1fr] sm:grid-cols-[1fr_80px_1fr] gap-2 sm:gap-3 items-center">
-            <button type="button" data-edu-open="letters" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-letters">الحروف</span>
-              <span class="text-[11px] sm:text-sm font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">أ ب ت</span>
-            </button>
-            <button type="button" data-drill-start="words" class="edu-drill-badge sq" style="--badge-c:#f97316;">
-              <span id="dr-lbl-words">تدريب</span>
-            </button>
-            <button type="button" data-edu-open="animals" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ec4899,#db2777);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-animals">الحيوانات</span>
-              <span class="text-2xl sm:text-3xl leading-none shrink-0">🐓</span>
-            </button>
-          </div>
-
-          <!-- Row 3: أشكال الحروف | تدريب | الفواكه والخضار -->
-          <div class="grid grid-cols-[1fr_62px_1fr] sm:grid-cols-[1fr_80px_1fr] gap-2 sm:gap-3 items-center">
-            <button type="button" data-edu-open="shapes" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
-              <span class="text-[12px] sm:text-sm leading-tight" id="em-shapes">أشكال الحروف</span>
-              <span class="text-[10px] sm:text-xs font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">كـ ك</span>
-            </button>
-            <button type="button" data-drill-start="harakat" class="edu-drill-badge" style="--badge-c:#d97706;">
-              <span id="dr-lbl-har">تدريب</span>
-            </button>
-            <button type="button" data-edu-open="healthy" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#a855f7,#7c3aed);">
-              <span class="text-[11px] sm:text-sm leading-tight" id="em-healthy">الفواكه والخضار</span>
-              <span class="text-xl sm:text-2xl leading-none shrink-0">🍏</span>
-            </button>
-          </div>
-
-          <!-- Row 4: حركات الحروف | اختبار | الألوان -->
-          <div class="grid grid-cols-[1fr_62px_1fr] sm:grid-cols-[1fr_80px_1fr] gap-2 sm:gap-3 items-center">
-            <button type="button" data-edu-open="harakat" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
-              <span class="text-[12px] sm:text-sm leading-tight" id="em-harakat">حركات الحروف</span>
-              <span class="text-[10px] sm:text-xs font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">بَ بُ</span>
-            </button>
-            <button type="button" id="btn-edu-shortcut-quiz" class="edu-quiz-ticket">
-              <span>اختبار</span>
-            </button>
-            <button type="button" data-edu-open="colors" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-colors">الألوان</span>
-              <span class="text-2xl sm:text-3xl leading-none shrink-0">🎨</span>
-            </button>
-          </div>
-
-          <!-- Row 5: الإنجليزية | الحساب -->
-          <div class="grid grid-cols-2 gap-2.5 sm:gap-3 pt-0.5">
-            <button type="button" data-edu-open="enletters" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-enletters">الإنجليزية</span>
-              <span class="text-xs sm:text-sm font-black bg-white/25 px-2 py-0.5 rounded-lg leading-tight shrink-0">A B C</span>
-            </button>
-            <button type="button" data-edu-open="math" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-math">الحساب</span>
-              <span class="text-xs sm:text-sm font-black bg-white/25 px-2 py-0.5 rounded-lg leading-tight shrink-0">＋－×</span>
-            </button>
-          </div>
-
-          <!-- New V2 Mega-Education Section Divider -->
-          <div class="text-center pt-1">
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-800 font-black text-[11px] sm:text-xs">✨ مكتبة التعليم الشاملة لبطل النور ✨</span>
-          </div>
-          <!-- Row A: Wudu + Tracing -->
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-edu-open="wudu" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#0284c7,#0369a1);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-wudu">خطوات الوضوء</span>
-              <span class="text-lg leading-none shrink-0">💧</span>
-            </button>
-            <button type="button" data-edu-open="trace" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ec4899,#be185d);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-trace">كتابة بالإصبع</span>
-              <span class="text-lg leading-none shrink-0">✍️</span>
-            </button>
-          </div>
-          <!-- Row B: Daily Dictionary + Short Stories -->
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-edu-open="dict" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">
-              <span class="text-[13px] sm:text-base leading-tight" id="em-dict">قاموس الطفل</span>
-              <span class="text-lg leading-none shrink-0">📚</span>
-            </button>
-            <button type="button" data-edu-open="stories" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#d97706,#b45309);">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edu-open="wudu" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#0284c7,#0369a1);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-wudu">خطوات الوضوء</span>
+                <span class="text-2xl leading-none shrink-0">💧</span>
+              </button>
+              <button type="button" data-edu-open="quran" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#65a30d,#4d7c0f);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-quran">قرآن كريم</span>
+                <span class="text-2xl leading-none shrink-0">📖</span>
+              </button>
+            </div>
+            <button type="button" data-edu-open="stories" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#d97706,#b45309);">
               <span class="text-[13px] sm:text-base leading-tight" id="em-stories">قصص وعِبر</span>
-              <span class="text-lg leading-none shrink-0">📖</span>
+              <span class="text-2xl leading-none shrink-0">📜</span>
             </button>
           </div>
-          <!-- Featured Certificate & Parent Progress Banner -->
-          <button type="button" data-edu-open="cert" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#f59e0b 0%,#d97706 55%,#b45309 100%); min-height:60px;">
-            <div class="text-right">
-              <div class="text-sm sm:text-base font-black leading-tight" id="em-cert">🏆 شهادة بطل النور وتقرير التقدّم</div>
-              <div class="text-[11px] font-bold opacity-90" id="em-cert-sub">ملخص إنجازات طفلك • إصدار شهادة باسمه ومشاركتها</div>
+
+          <!-- Section 2: Arabic & Reading -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center gap-2 px-1">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-600/20 border border-orange-500/40 text-orange-800 font-black text-xs">📚 2. اللغة العربية والقراءة</span>
             </div>
-            <span class="text-2xl shrink-0">🎓</span>
-          </button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edu-open="letters" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#f97316,#ea580c);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-letters">الحروف</span>
+                <span class="text-[11px] sm:text-sm font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">أ ب ت</span>
+              </button>
+              <button type="button" data-edu-open="shapes" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+                <span class="text-[12px] sm:text-sm leading-tight" id="em-shapes">أشكال الحروف</span>
+                <span class="text-[10px] sm:text-xs font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">كـ ك</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edu-open="harakat" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
+                <span class="text-[12px] sm:text-sm leading-tight" id="em-harakat">حركات الحروف</span>
+                <span class="text-[10px] sm:text-xs font-black bg-white/25 px-1.5 py-0.5 rounded-lg leading-tight shrink-0">بَ بُ</span>
+              </button>
+              <button type="button" data-edu-open="trace" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ec4899,#be185d);">
+                <span class="text-[12px] sm:text-sm leading-tight" id="em-trace">كتابة بالإصبع</span>
+                <span class="text-2xl leading-none shrink-0">✍️</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-drill-start="words" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#fb923c,#c2410c); min-height:54px;">
+                <span class="text-[12px] sm:text-sm leading-tight" id="dr-lbl-words">تدريب الكلمات</span>
+                <span class="text-xl leading-none shrink-0">🎯</span>
+              </button>
+              <button type="button" data-drill-start="harakat" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#10b981,#047857); min-height:54px;">
+                <span class="text-[12px] sm:text-sm leading-tight" id="dr-lbl-har">تدريب الحركات</span>
+                <span class="text-xl leading-none shrink-0">⭐</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Section 3: Math & English -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center gap-2 px-1">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-600/20 border border-indigo-500/40 text-indigo-800 font-black text-xs">🔢 3. الرياضيات والإنجليزية</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edu-open="numbers" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ef4444,#dc2626);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-numbers">الأعداد</span>
+                <span class="text-xl sm:text-2xl font-black text-yellow-300 leading-none shrink-0">3<span class="text-sky-200 text-lg">5</span></span>
+              </button>
+              <button type="button" data-edu-open="math" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-math">الحساب</span>
+                <span class="text-xs sm:text-sm font-black bg-white/25 px-2 py-0.5 rounded-lg leading-tight shrink-0">＋－×</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-drill-start="count" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#f43f5e,#be123c); min-height:54px;">
+                <span class="text-[12px] sm:text-sm leading-tight" id="dr-lbl-count">تدريب العدّ</span>
+                <span class="text-xl leading-none shrink-0">🧮</span>
+              </button>
+              <button type="button" data-edu-open="enletters" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-enletters">الإنجليزية</span>
+                <span class="text-xs sm:text-sm font-black bg-white/25 px-2 py-0.5 rounded-lg leading-tight shrink-0">A B C</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Section 4: My World & Rewards -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center gap-2 px-1">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-600/20 border border-purple-500/40 text-purple-800 font-black text-xs">🌍 4. عالمي اليومي والمكافآت</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edu-open="animals" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#ec4899,#db2777);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-animals">الحيوانات</span>
+                <span class="text-2xl leading-none shrink-0">🐓</span>
+              </button>
+              <button type="button" data-edu-open="healthy" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#a855f7,#7c3aed);">
+                <span class="text-[11px] sm:text-sm leading-tight" id="em-healthy">الفواكه والخضار</span>
+                <span class="text-2xl leading-none shrink-0">🍏</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-edu-open="colors" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-colors">الألوان</span>
+                <span class="text-2xl leading-none shrink-0">🎨</span>
+              </button>
+              <button type="button" data-edu-open="dict" class="edu-ribbon-btn" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">
+                <span class="text-[13px] sm:text-base leading-tight" id="em-dict">قاموس الطفل</span>
+                <span class="text-2xl leading-none shrink-0">📚</span>
+              </button>
+            </div>
+            <button type="button" id="btn-edu-shortcut-quiz" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#0ea5e9,#2563eb); min-height:56px;">
+              <span class="text-sm sm:text-base font-black leading-tight">اختبار الذكاء الشامل</span>
+              <span class="text-2xl leading-none shrink-0">🧠</span>
+            </button>
+            <button type="button" data-edu-open="cert" class="edu-ribbon-btn w-full" style="background:linear-gradient(135deg,#f59e0b 0%,#d97706 55%,#b45309 100%); min-height:62px;">
+              <div class="text-start">
+                <div class="text-sm sm:text-base font-black leading-tight" id="em-cert">🏆 شهادة بطل النور وتقرير التقدّم</div>
+                <div class="text-[11px] font-bold opacity-90" id="em-cert-sub">ملخص إنجازات طفلك • إصدار شهادة باسمه ومشاركتها</div>
+              </div>
+              <span class="text-3xl shrink-0">🎓</span>
+            </button>
+          </div>
         </div>
 
         <!-- 5-STAR INTERACTIVE PRACTICE DRILL (Matching user screenshots 57801/57802/57803!) -->
@@ -4722,7 +4736,7 @@
     let harIdx = 0;
 
     function highlightLetterInWord(word, letter) {
-      const target = letter === 'أ' ? '[أإآا]' : letter;
+      const target = letter === 'أ' ? (/[أإآ]/.test(word) ? '[أإآ]' : (word.includes('ء') ? 'ء' : 'ا')) : letter;
       const re = new RegExp(`(${target})`, 'g');
       return escapeHtml(word).replace(re, '<span class="text-rose-500 font-black">$1</span>');
     }
@@ -4742,9 +4756,13 @@
           <div class="text-[11px] font-bold text-amber-300">${escapeHtml(pos)}</div>
         </button>
       `).join('');
+      const SHAPE_WORD_AUDIO = {"أسد": "sounds/sw_0_ar.mp3", "فأس": "sounds/sw_1_ar.mp3", "مرفأ": "sounds/sw_2_ar.mp3", "دواء": "sounds/sw_3_ar.mp3", "بصل": "sounds/sw_4_ar.mp3", "علبة": "sounds/sw_5_ar.mp3", "ذئب": "sounds/sw_6_ar.mp3", "دب": "sounds/sw_7_ar.mp3", "تفاح": "sounds/sw_8_ar.mp3", "كتاب": "sounds/sw_9_ar.mp3", "بيت": "sounds/sw_10_ar.mp3", "توت": "sounds/sw_11_ar.mp3", "ثعلب": "sounds/sw_12_ar.mp3", "مثبت": "sounds/sw_13_ar.mp3", "مثلث": "sounds/sw_14_ar.mp3", "محراث": "sounds/sw_15_ar.mp3", "جمل": "sounds/sw_16_ar.mp3", "شجرة": "sounds/sw_17_ar.mp3", "ثلج": "sounds/sw_18_ar.mp3", "برج": "sounds/sw_19_ar.mp3", "حصان": "sounds/sw_20_ar.mp3", "نحلة": "sounds/sw_21_ar.mp3", "ملح": "sounds/sw_22_ar.mp3", "مفتاح": "sounds/sw_23_ar.mp3", "خروف": "sounds/sw_24_ar.mp3", "نخلة": "sounds/sw_25_ar.mp3", "مطبخ": "sounds/sw_26_ar.mp3", "خوخ": "sounds/sw_27_ar.mp3", "ديك": "sounds/sw_28_ar.mp3", "حديقة": "sounds/sw_29_ar.mp3", "يد": "sounds/sw_30_ar.mp3", "ذرة": "sounds/sw_31_ar.mp3", "حذاء": "sounds/sw_32_ar.mp3", "قنفذ": "sounds/sw_33_ar.mp3", "أستاذ": "sounds/sw_34_ar.mp3", "رمان": "sounds/sw_35_ar.mp3", "زرافة": "sounds/sw_36_ar.mp3", "قمر": "sounds/sw_37_ar.mp3", "جزر": "sounds/sw_38_ar.mp3", "زهرة": "sounds/sw_39_ar.mp3", "جزيرة": "sounds/sw_40_ar.mp3", "موز": "sounds/sw_41_ar.mp3", "أرز": "sounds/sw_42_ar.mp3", "سمكة": "sounds/sw_43_ar.mp3", "مسجد": "sounds/sw_44_ar.mp3", "شمس": "sounds/sw_45_ar.mp3", "جرس": "sounds/sw_46_ar.mp3", "مشمش": "sounds/sw_47_ar.mp3", "عش": "sounds/sw_48_ar.mp3", "فراش": "sounds/sw_49_ar.mp3", "صقر": "sounds/sw_50_ar.mp3", "عصفور": "sounds/sw_51_ar.mp3", "مقص": "sounds/sw_52_ar.mp3", "باص": "sounds/sw_53_ar.mp3", "ضفدع": "sounds/sw_54_ar.mp3", "أخضر": "sounds/sw_55_ar.mp3", "بيض": "sounds/sw_56_ar.mp3", "أرض": "sounds/sw_57_ar.mp3", "طائرة": "sounds/sw_58_ar.mp3", "بطة": "sounds/sw_59_ar.mp3", "قط": "sounds/sw_60_ar.mp3", "أخطبوط": "sounds/sw_61_ar.mp3", "ظرف": "sounds/sw_62_ar.mp3", "مظلة": "sounds/sw_63_ar.mp3", "محفظة": "sounds/sw_64_ar.mp3", "حفاظ": "sounds/sw_65_ar.mp3", "عسل": "sounds/sw_66_ar.mp3", "إصبع": "sounds/sw_67_ar.mp3", "غزال": "sounds/sw_68_ar.mp3", "ببغاء": "sounds/sw_69_ar.mp3", "صمغ": "sounds/sw_70_ar.mp3", "فراغ": "sounds/sw_71_ar.mp3", "فيل": "sounds/sw_72_ar.mp3", "هاتف": "sounds/sw_73_ar.mp3", "بقرة": "sounds/sw_74_ar.mp3", "طبق": "sounds/sw_75_ar.mp3", "برق": "sounds/sw_76_ar.mp3", "كرة": "sounds/sw_77_ar.mp3", "شباك": "sounds/sw_78_ar.mp3", "ليمون": "sounds/sw_79_ar.mp3", "قلم": "sounds/sw_80_ar.mp3", "جبل": "sounds/sw_81_ar.mp3", "علم": "sounds/sw_82_ar.mp3", "نجوم": "sounds/sw_83_ar.mp3", "عنب": "sounds/sw_84_ar.mp3", "عين": "sounds/sw_85_ar.mp3", "أذن": "sounds/sw_86_ar.mp3", "هلال": "sounds/sw_87_ar.mp3", "وجه": "sounds/sw_88_ar.mp3", "مياه": "sounds/sw_89_ar.mp3", "وردة": "sounds/sw_90_ar.mp3", "فراولة": "sounds/sw_91_ar.mp3", "دلو": "sounds/sw_92_ar.mp3", "عدو": "sounds/sw_93_ar.mp3", "كرسي": "sounds/sw_94_ar.mp3", "شاي": "sounds/sw_95_ar.mp3"};
       grid.querySelectorAll('[data-sw]').forEach(b => b.addEventListener('click', () => {
         playSfx('tap');
-        speakText(b.dataset.sw, 'ar-SA');
+        const sw = b.dataset.sw;
+        const audioPath = SHAPE_WORD_AUDIO[sw];
+        if (audioPath) playQuranAudio(audioPath, '', sw, sw);
+        else speakText(sw, 'ar-SA');
       }));
 
       const strip = document.getElementById('shape-letter-strip');
