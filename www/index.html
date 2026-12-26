@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="color-scheme" content="light" />
-  <title>حكايات النور — عالم آمن للأطفال</title>
+  <title>نور تيوب — عالم آمن للأطفال</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -481,7 +481,7 @@
           <i data-lucide="sparkles" class="w-5 h-5 text-amber-200"></i>
         </div>
         <div class="min-w-0">
-          <h1 id="app-title" class="text-base sm:text-xl font-black text-white leading-none truncate">حكايات النور</h1>
+          <h1 id="app-title" class="text-base sm:text-xl font-black text-white leading-none truncate">نور تيوب</h1>
           <p id="app-subtitle" class="text-[11px] text-emerald-300 font-bold mt-0.5 truncate flex items-center gap-1">
             <span>محتوى آمن للأطفال</span>
           </p>
@@ -575,7 +575,7 @@
       <div id="safety-block-box" class="hidden bg-amber-500/15 border-2 border-amber-400/50 rounded-2xl p-5 text-center space-y-2">
         <i data-lucide="shield-alert" class="w-10 h-10 text-amber-300 mx-auto"></i>
         <p id="safety-block-title" class="text-base font-black text-amber-200">عذراً، هذا البحث غير مناسب للأطفال</p>
-        <p id="safety-block-desc" class="text-xs text-amber-100/80">تطبيق «حكايات النور» يعرض فقط القصص الإسلامية والكرتون والمحتوى التعليمي الآمن.</p>
+        <p id="safety-block-desc" class="text-xs text-amber-100/80">تطبيق «نور تيوب» يعرض فقط القصص الإسلامية والكرتون والمحتوى التعليمي الآمن.</p>
       </div>
 
       <!-- Results Header -->
@@ -1770,7 +1770,7 @@
     <div class="bg-slate-900 border-2 border-amber-400/60 w-full max-w-sm rounded-3xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2">
         <div>
-          <h3 id="pro-modal-title" class="text-base font-black text-white flex items-center gap-1.5">👑 تفعيل حكايات النور</h3>
+          <h3 id="pro-modal-title" class="text-base font-black text-white flex items-center gap-1.5">👑 تفعيل نور تيوب</h3>
           <p id="pro-modal-sub" class="text-xs text-slate-300 font-semibold mt-0.5">افتح كل شيء لطفلك بلا حدود يومية أو إعلانات!</p>
         </div>
         <button id="btn-pro-close" type="button" class="p-1.5 rounded-xl bg-slate-800 text-slate-300 card-press">✕</button>
@@ -1803,6 +1803,9 @@
       <div class="space-y-2 pt-1 border-t border-slate-800">
         <label id="pro-phone-lbl" class="block text-xs font-bold text-emerald-300">رقم الجوال (لحفظ واسترجاع التفعيل سحابياً مدى الحياة)</label>
         <input id="pro-phone-input" type="tel" placeholder="77XXXXXXX" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-center font-mono text-sm text-white" dir="ltr" />
+        <label id="pro-pass-lbl" class="block text-[11px] font-bold text-slate-300 text-start pt-1">كلمة مرور الاستعادة (تحفظها لتخطّي التفعيل إذا حُذف التطبيق)</label>
+        <input id="pro-pass-input" type="password" placeholder="••••••••" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-center font-mono text-sm text-white" dir="ltr" />
+        <button type="button" id="btn-pro-forgot" class="w-full text-[11px] font-bold text-sky-300 hover:text-sky-200 underline pt-0.5">نسيت الرمز أو كلمة المرور؟ استعد عبر واتساب الدعم</button>
         <label id="pro-code-lbl" class="block text-xs font-bold text-slate-300">أدخل كود التفعيل</label>
         <div class="flex items-center gap-2">
           <input id="pro-code-input" type="text" placeholder="NT-XXXX-XXXX" class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-center font-mono text-sm text-white uppercase" dir="ltr" />
@@ -1933,7 +1936,7 @@
 
     const I18N = {
       ar: {
-        appTitle: 'حكايات النور',
+        appTitle: 'نور تيوب',
         appSubtitle: 'محتوى آمن للأطفال والأسرة',
         quickLang: 'EN',
         searchPh: 'اكتب أو تكلّم لتبحث عن قصة أو كرتون...',
@@ -1983,12 +1986,12 @@
         cancel: 'إلغاء', enter: 'دخول',
         hideLbl: 'إخفاء',
         blockTitle: 'عذراً، هذا البحث غير مناسب للأطفال',
-        blockDesc: 'تطبيق «حكايات النور» يعرض فقط القصص الإسلامية والكرتون والمحتوى التعليمي الآمن.',
+        blockDesc: 'تطبيق «نور تيوب» يعرض فقط القصص الإسلامية والكرتون والمحتوى التعليمي الآمن.',
         listening: '🎙️ تحدّث الآن... قل اسم القصة أو الكرتون',
         voiceUnsupported: 'البحث الصوتي غير مدعوم في هذا المتصفح'
       },
       en: {
-        appTitle: 'Noor Tales',
+        appTitle: 'Noor Tube',
         appSubtitle: 'Safe Kids & Family Videos',
         quickLang: 'عربي',
         searchPh: 'Type or speak to find a story or cartoon...',
@@ -2038,7 +2041,7 @@
         cancel: 'Cancel', enter: 'Unlock',
         hideLbl: 'Hide',
         blockTitle: 'Sorry, this search is not safe for kids',
-        blockDesc: 'Noor Tales only shows Islamic stories, clean cartoons, and safe educational videos.',
+        blockDesc: 'Noor Tube only shows Islamic stories, clean cartoons, and safe educational videos.',
         listening: '🎙️ Speak now... say a story or cartoon name',
         voiceUnsupported: 'Voice search is not supported in this browser'
       }
@@ -2666,7 +2669,7 @@
       const t = L();
       document.documentElement.lang = settings.uiLang;
       document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-      document.title = isAr ? 'حكايات النور — عالم آمن للأطفال' : 'Noor Tales — Safe Kids Videos';
+      document.title = isAr ? 'نور تيوب — عالم آمن للأطفال' : 'Noor Tube — Safe Kids Videos';
 
       document.getElementById('app-title').textContent = t.appTitle;
       document.getElementById('app-subtitle').querySelector('span').textContent = t.appSubtitle;
@@ -3064,6 +3067,7 @@
     }
 
     function switchTab(tab, skipPin) {
+      if (tab !== 'settings') { settingsUnlocked = false; }
       if (tab === 'settings' && settings.parentPin && !settingsUnlocked && !skipPin) {
         document.getElementById('gate-input').value = '';
         document.getElementById('gate-error').classList.add('hidden');
@@ -4518,7 +4522,7 @@
       document.getElementById('pro-code-msg').textContent = '';
       document.getElementById('pro-code-input').value = '';
       const _phEl = document.getElementById('pro-phone-input'); if (_phEl) _phEl.value = loadJson(PRO_PHONE_KEY, '');
-      document.getElementById('pro-modal-title').textContent = isAr ? '👑 تفعيل حكايات النور' : '👑 Activate Noor Tales';
+      document.getElementById('pro-modal-title').textContent = isAr ? '👑 تفعيل نور تيوب' : '👑 Activate Noor Tube';
       document.getElementById('pro-modal-sub').textContent = isAr ? 'افتح قسم واحة الطفل الذكي بالكامل لمرة واحدة مدى الحياة!' : 'Unlock the entire Smart Kids Oasis forever with a one-time payment!';
       document.getElementById('pro-price-lbl').textContent = isAr ? 'قيمة التفعيل لمرة واحدة' : 'One-Time Activation';
       document.getElementById('pro-dev-lbl').textContent = isAr ? 'رمز جهازك (أرسله عبر واتساب بعد التحويل)' : 'Your Device ID (send via WhatsApp after payment)';
@@ -4526,7 +4530,7 @@
       document.getElementById('btn-pro-wa').textContent = isAr ? '💬 إرسال رمز الجهاز عبر واتساب' : '💬 Send Device ID on WhatsApp';
       document.getElementById('pro-code-lbl').textContent = isAr ? 'أدخل كود التفعيل' : 'Enter Activation Code';
       document.getElementById('btn-pro-activate').textContent = isAr ? 'تفعيل' : 'Activate';
-      const waMsg = encodeURIComponent(`مرحباً، أريد تفعيل قسم واحة الطفل في تطبيق حكايات النور (2,000 ر.ي ≈ 15 ر.س). رمز الجهاز: ${devId}`);
+      const waMsg = encodeURIComponent(`مرحباً، أريد تفعيل قسم واحة الطفل في تطبيق نور تيوب (2,000 ر.ي ≈ 15 ر.س). رمز الجهاز: ${devId}`);
       document.getElementById('btn-pro-wa').href = `https://wa.me/967737276739?text=${waMsg}`;
       document.getElementById('modal-pro').classList.remove('hidden');
       lucide.createIcons();
@@ -4901,7 +4905,7 @@
       // Footer branding (drives organic WhatsApp sharing!)
       ctx.fillStyle = '#64748b';
       ctx.font = '700 22px Cairo, sans-serif';
-      ctx.fillText(`${today}  •  ${isAr ? 'تم الإنشاء عبر تطبيق حكايات النور (عالم آمن للأطفال)' : 'Created with Noor Tales — Safe Kids App'}`, W / 2, 636);
+      ctx.fillText(`${today}  •  ${isAr ? 'تم الإنشاء عبر تطبيق نور تيوب (عالم آمن للأطفال)' : 'Created with Noor Tube — Safe Kids App'}`, W / 2, 636);
     }
 
     function openCertificateModal() {
@@ -4938,8 +4942,8 @@
       const isAr = settings.uiLang === 'ar';
       const childName = (settings.childName || '').trim() || (isAr ? 'بطل النور' : 'Noor Hero');
       const text = isAr
-        ? `🏆 شهادة بطل النور لـ ${childName}! جمع ${totalStars} نجمة وحفظ ${deeniDone.length} أدعية عبر تطبيق حكايات النور للأطفال.`
-        : `🏆 Noor Tales Hero Certificate for ${childName}! Earned ${totalStars} stars & learned ${deeniDone.length} prayers.`;
+        ? `🏆 شهادة بطل النور لـ ${childName}! جمع ${totalStars} نجمة وحفظ ${deeniDone.length} أدعية عبر تطبيق نور تيوب للأطفال.`
+        : `🏆 Noor Tube Hero Certificate for ${childName}! Earned ${totalStars} stars & learned ${deeniDone.length} prayers.`;
       try {
         if (navigator.share && canvas.toBlob) {
           canvas.toBlob(async (blob) => {
@@ -5516,21 +5520,34 @@
       return String(p || '').replace(/\D+/g, '').replace(/^00/, '').replace(/^0+/, '');
     }
 
-    async function saveLicenseToCloud(phone, code) {
+    function hashRecoveryPass(pw, phoneKey) {
+      const s = 'nt_rec_' + String(phoneKey || '') + ':' + String(pw || '').trim();
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    async function saveLicenseToCloud(phone, code, recoveryPass) {
       const pk = cleanPhoneKey(phone);
       if (!pk || pk.length < 7) return false;
       try {
         saveJson(PRO_PHONE_KEY, pk);
+        const pwVal = (recoveryPass || document.getElementById('pro-pass-input')?.value || '').trim();
         const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/${FB_COLL}/${pk}`;
-        const body = {
-          fields: {
-            active: { booleanValue: true },
-            code: { stringValue: String(code || '') },
-            deviceId: { stringValue: String(getDeviceId() || '') },
-            app: { stringValue: 'noor_tales' },
-            updatedAt: { integerValue: String(Date.now()) }
-          }
+        const fields = {
+          active: { booleanValue: true },
+          code: { stringValue: String(code || '') },
+          deviceId: { stringValue: String(getDeviceId() || '') },
+          app: { stringValue: 'noor_tales' },
+          updatedAt: { integerValue: String(Date.now()) }
         };
+        if (pwVal.length >= 4) {
+          fields.recoveryHash = { stringValue: hashRecoveryPass(pwVal, pk) };
+        }
+        const body = { fields };
         const res = await fetch(url, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
@@ -5542,9 +5559,10 @@
       }
     }
 
-    async function restoreLicenseFromCloud(phone) {
+    async function restoreLicenseFromCloud(phone, recoveryPass) {
       const pk = cleanPhoneKey(phone);
       if (!pk || pk.length < 7) return { ok: false, reason: 'bad_phone' };
+      const pwVal = (recoveryPass || document.getElementById('pro-pass-input')?.value || '').trim();
       try {
         const url = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents/${FB_COLL}/${pk}`;
         const res = await fetch(url);
@@ -5553,8 +5571,17 @@
         const data = await res.json();
         const f = data && data.fields;
         if (f && f.active && f.active.booleanValue === true) {
+          const savedHash = f.recoveryHash && f.recoveryHash.stringValue;
+          if (savedHash) {
+            if (!pwVal || hashRecoveryPass(pwVal, pk) !== savedHash) {
+              return { ok: false, reason: 'bad_pass' };
+            }
+          }
           saveJson(PRO_PHONE_KEY, pk);
           saveJson(PRO_KEY, { code: computeActivationCode(getDeviceId()), ts: Date.now(), restored: true, phone: pk });
+          if (!savedHash && pwVal.length >= 4) {
+            saveLicenseToCloud(pk, (f.code && f.code.stringValue) || '', pwVal);
+          }
           return { ok: true };
         }
         return { ok: false, reason: 'not_active' };
@@ -5577,7 +5604,8 @@
         }
         msgEl.className = 'text-[11px] font-bold text-sky-300 text-center';
         msgEl.textContent = isAr ? 'جارٍ البحث عن تفعيلك في السحابة...' : 'Checking cloud license...';
-        const r = await restoreLicenseFromCloud(phone);
+        const pass = (document.getElementById('pro-pass-input')?.value || '').trim();
+        const r = await restoreLicenseFromCloud(phone, pass);
         if (r.ok) {
           playSfx('win');
           updateProUI();
@@ -5875,7 +5903,7 @@
       ctx.fillText('🏆 شهادة شكر وتفوّق 🏆', 360, 95);
       ctx.fillStyle = '#78350f';
       ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('يشهد تطبيق «حكايات النور» بأن البطل المبدع:', 360, 150);
+      ctx.fillText('يشهد تطبيق «نور تيوب» بأن البطل المبدع:', 360, 150);
       ctx.fillStyle = '#b45309';
       ctx.font = 'bold 46px sans-serif';
       ctx.fillText(name, 360, 220);
@@ -5887,7 +5915,7 @@
       ctx.fillText(`⭐ مجموع النجوم: ${stars} ⭐`, 360, 335);
       ctx.fillStyle = '#475569';
       ctx.font = 'bold 16px sans-serif';
-      ctx.fillText(`التاريخ: ${dateStr}   •   حكايات النور`, 360, 405);
+      ctx.fillText(`التاريخ: ${dateStr}   •   نور تيوب`, 360, 405);
     }
   
     // === QURAN GARDEN ENGINE (butterflies & birds appear for each verse!) ===
@@ -6393,6 +6421,12 @@
         }));
       };
     })();
+
+    document.getElementById('btn-pro-forgot')?.addEventListener('click', () => {
+      const ph = (document.getElementById('pro-phone-input')?.value || loadJson(PRO_PHONE_KEY, '') || '').trim();
+      const txt = encodeURIComponent(`مرحباً، نسيت رمز التفعيل/كلمة مرور الاستعادة لتطبيق نور تيوب. رقم هاتفي المسجّل: ${ph || '(لم أكتبه بعد)'}`);
+      window.open(`https://wa.me/967737276739?text=${txt}`, '_blank');
+    });
 </script>
 
 </body>
