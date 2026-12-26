@@ -422,7 +422,29 @@
       .edu-drill-badge { width: 70px; height: 64px; font-size: 12px; }
       .edu-quiz-ticket { width: 76px; height: 54px; font-size: 13px; }
     }
-  </style>
+  
+    /* === QURAN GARDEN SCENE (inspired by sunny tree & butterflies) === */
+    @keyframes qgDrift { 0%,100%{transform:translateX(0)} 50%{transform:translateX(12px)} }
+    @keyframes qgSunPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+    @keyframes qgFlutter { 0%,100%{transform:translateY(0) scaleX(1) rotate(-4deg)} 50%{transform:translateY(-4px) scaleX(0.84) rotate(4deg)} }
+    @keyframes qgBirdBob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-5px) rotate(3deg)} }
+    @keyframes qgPopIn { 0%{transform:scale(0) translateY(20px);opacity:0} 70%{transform:scale(1.15) translateY(-4px);opacity:1} 100%{transform:scale(1) translateY(0);opacity:1} }
+    .qg-cloud { animation: qgDrift 7s ease-in-out infinite; }
+    .qg-cloud.slow { animation-duration: 10s; animation-direction: reverse; }
+    .qg-sun { animation: qgSunPulse 5s ease-in-out infinite; }
+    .qg-creature-wrap { position:absolute; pointer-events:none; animation: qgPopIn 0.55s cubic-bezier(0.22,1,0.36,1) both; }
+    .qg-butterfly { display:inline-block; animation: qgFlutter 1.4s ease-in-out infinite; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2)); }
+    .qg-bird { display:inline-block; animation: qgBirdBob 1.8s ease-in-out infinite; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.22)); }
+    .qg-gold-btn {
+      width:44px; height:44px; border-radius:9999px;
+      background: linear-gradient(180deg,#fde047 0%,#f59e0b 65%,#d97706 100%);
+      border: 2.5px solid #fff7d6;
+      color:#3f1d00; font-size:18px; font-weight:900;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.28), inset 0 2px 3px rgba(255,255,255,0.65);
+    }
+    .qg-gold-btn:active { transform: scale(0.92); }
+</style>
 </head>
 <body class="kids-bright min-h-screen pb-24 selection:bg-emerald-500/30">
 
@@ -1015,6 +1037,87 @@
         <div class="bg-gradient-to-br from-teal-900/50 to-slate-900 border border-teal-500/30 rounded-2xl p-3.5 space-y-2.5">
           <p id="nasheed-heading" class="text-xs font-black text-amber-300 flex items-center gap-1.5">🎵 أناشيد أطفال هادفة (بدون إيقاع/مناسبة للصغار)</p>
           <div id="nasheed-chips" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- INTERACTIVE QURAN GARDEN STAGE (sunny sky + tree + butterflies & birds per verse) -->
+        <div id="quran-garden-card" class="relative overflow-hidden rounded-3xl border-[3px] border-amber-300/90 shadow-2xl" style="background:linear-gradient(180deg,#60c5f1 0%,#8fd8f7 52%,#bfeaff 100%); min-height:295px;">
+          <!-- Drifting Fluffy Clouds SVG -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="qg-cloud" fill="#ffffff" opacity="0.95">
+              <circle cx="155" cy="70" r="34"/><circle cx="195" cy="60" r="44"/><circle cx="240" cy="72" r="32"/><rect x="150" y="70" width="95" height="34" rx="17"/>
+            </g>
+            <g class="qg-cloud slow" fill="#eef9ff" opacity="0.95">
+              <circle cx="380" cy="65" r="32"/><circle cx="425" cy="52" r="46"/><circle cx="475" cy="68" r="34"/><circle cx="515" cy="78" r="26"/><rect x="375" y="65" width="145" height="36" rx="18"/>
+            </g>
+            <g class="qg-cloud" fill="#e6f6ff" opacity="0.82">
+              <circle cx="120" cy="185" r="30"/><circle cx="160" cy="175" r="38"/><circle cx="205" cy="188" r="28"/>
+            </g>
+            <!-- Lush Tree Branches & Leaves -->
+            <path d="M-10,300 Q150,245 310,255 T610,285" stroke="#7c431f" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <path d="M90,268 Q60,210 25,170" stroke="#8b4f26" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M180,256 Q170,195 205,148" stroke="#8b4f26" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M355,256 Q375,198 340,145" stroke="#8b4f26" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M475,264 Q515,205 555,155" stroke="#8b4f26" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M525,274 Q555,230 585,205" stroke="#7c431f" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <!-- Leaves -->
+            <g stroke="#2f6d1b" stroke-width="2">
+              <ellipse cx="48" cy="180" rx="34" ry="20" transform="rotate(-38 48 180)" fill="#65b732"/>
+              <ellipse cx="102" cy="212" rx="36" ry="21" transform="rotate(-22 102 212)" fill="#7ed142"/>
+              <ellipse cx="165" cy="176" rx="32" ry="19" transform="rotate(28 165 176)" fill="#58a82a"/>
+              <ellipse cx="222" cy="162" rx="34" ry="20" transform="rotate(-26 222 162)" fill="#85d44c"/>
+              <ellipse cx="285" cy="242" rx="38" ry="21" transform="rotate(14 285 242)" fill="#5fb02f"/>
+              <ellipse cx="332" cy="170" rx="34" ry="19" transform="rotate(35 332 170)" fill="#75c73c"/>
+              <ellipse cx="385" cy="215" rx="35" ry="20" transform="rotate(-24 385 215)" fill="#519e25"/>
+              <ellipse cx="458" cy="196" rx="34" ry="20" transform="rotate(-34 458 196)" fill="#82d248"/>
+              <ellipse cx="520" cy="168" rx="34" ry="20" transform="rotate(22 520 168)" fill="#68ba33"/>
+              <ellipse cx="566" cy="215" rx="30" ry="18" transform="rotate(-18 566 215)" fill="#73c53a"/>
+              <ellipse cx="95" cy="282" rx="36" ry="21" transform="rotate(18 95 282)" fill="#4d9922"/>
+              <ellipse cx="225" cy="288" rx="34" ry="20" transform="rotate(-15 225 288)" fill="#6fc038"/>
+              <ellipse cx="410" cy="286" rx="36" ry="20" transform="rotate(12 410 286)" fill="#62b430"/>
+              <ellipse cx="515" cy="292" rx="34" ry="19" transform="rotate(-20 515 292)" fill="#529e26"/>
+            </g>
+            <!-- Subtle Leaf Veins -->
+            <g stroke="#d8f9b8" stroke-width="1.5" opacity="0.7" fill="none">
+              <path d="M26,196 Q48,180 70,164"/>
+              <path d="M200,174 Q222,162 246,150"/>
+              <path d="M435,212 Q458,196 482,180"/>
+              <path d="M498,158 Q520,168 544,178"/>
+            </g>
+          </svg>
+
+          <!-- Golden Sun with Surah Name -->
+          <div class="qg-sun absolute -top-5 -left-5 w-28 h-28 sm:w-32 sm:h-32 rounded-full flex items-center justify-center shadow-lg pointer-events-none" style="background:radial-gradient(circle at 38% 38%,#fff7a8 0%,#ffd026 48%,#f59e0b 100%); box-shadow:0 0 28px rgba(255,212,59,0.75);">
+            <span id="qg-surah-name" class="text-[#2c1500] font-black text-sm sm:text-base text-center leading-tight pt-3 pl-3 px-2">الفاتحة</span>
+          </div>
+
+          <!-- Top Creature Mode Toggle (Butterflies / Birds / Both) -->
+          <div class="relative z-10 flex items-center justify-end gap-1.5 px-3 pt-2.5">
+            <button type="button" id="qg-btn-creature" class="px-2.5 py-1 rounded-full bg-white/85 hover:bg-white text-emerald-900 text-[11px] font-black border border-amber-300 shadow card-press">🦋+🐦 فراشات وعصافير</button>
+          </div>
+
+          <!-- Warm Yellow Verse Banner + Ornate Verse Number Badge -->
+          <div class="relative z-10 mx-auto max-w-[92%] sm:max-w-[82%] mt-2 ml-20 sm:ml-auto mr-3 sm:mr-auto">
+            <div class="flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full border-2 border-amber-300 shadow-lg" style="background:linear-gradient(180deg,#ffea96 0%,#ffd56b 100%);">
+              <span id="qg-ayah-num" class="shrink-0 w-9 h-9 rounded-full bg-white border-[3px] border-amber-600 text-[#2c1500] font-black text-base flex items-center justify-center shadow-inner" title="رقم الآية">١</span>
+              <div id="qg-ayah-text" dir="rtl" class="text-[#1f1200] font-black text-base sm:text-xl text-center leading-snug">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            </div>
+          </div>
+
+          <!-- Creatures Layer (Populated dynamically per verse!) -->
+          <div id="qg-creatures-layer" class="relative z-10 w-full h-36 sm:h-40"></div>
+
+          <!-- Bottom Golden Controls Bar -->
+          <div class="relative z-20 flex items-center justify-between px-3 pb-3 pt-1">
+            <div class="flex items-center gap-2">
+              <button type="button" id="qg-btn-next" class="qg-gold-btn" title="الآية التالية">⬅</button>
+              <button type="button" id="qg-btn-prev" class="qg-gold-btn" title="الآية السابقة">➡</button>
+            </div>
+            <div id="qg-progress-pill" class="px-3 py-1 rounded-full bg-white/90 text-emerald-900 font-black text-[11px] border border-amber-300 shadow">الآية ١ من ٧</div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="qg-btn-play" class="qg-gold-btn" title="تشغيل التلاوة">🔊</button>
+              <button type="button" id="qg-btn-replay" class="qg-gold-btn" title="إعادة من أول السورة">↺</button>
+            </div>
+          </div>
         </div>
 
         <!-- Structured Curriculum Lessons Grid -->
@@ -1828,7 +1931,9 @@
       { id: 'frog', e: '🐸', ar: 'ضفدع', en: 'Frog', sndAr: 'نق نق!', sndEn: 'Ribbit!', f1: 210, f2: 310, dur: 0.18, type: 'sawtooth', qAr: 'صوت الضفدع الحقيقي للاطفال', qEn: 'real frog ribbit sound for kids' },
       { id: 'elephant', e: '🐘', ar: 'فيل', en: 'Elephant', sndAr: 'بوق قوي!', sndEn: 'Trumpet!', f1: 380, f2: 640, dur: 0.55, type: 'sawtooth', qAr: 'صوت الفيل الحقيقي للاطفال', qEn: 'real elephant trumpet sound for kids' },
       { id: 'bird', e: '🐦', ar: 'عصفور', en: 'Bird', sndAr: 'زقزقة!', sndEn: 'Tweet Tweet!', f1: 1450, f2: 1950, dur: 0.16, type: 'sine', qAr: 'صوت العصافير الحقيقي للاطفال', qEn: 'real birds chirping sound for kids' },
-      { id: 'bee', e: '🐝', ar: 'نحلة', en: 'Bee', sndAr: 'بزززز!', sndEn: 'Bzzzz!', f1: 230, f2: 245, dur: 0.55, type: 'sawtooth', qAr: 'صوت النحلة للاطفال', qEn: 'real bee buzzing sound for kids' }
+      { id: 'bee', e: '🐝', ar: 'نحلة', en: 'Bee', sndAr: 'بزززز!', sndEn: 'Bzzzz!', f1: 230, f2: 245, dur: 0.55, type: 'sawtooth', qAr: 'صوت النحلة للاطفال', qEn: 'real bee buzzing sound for kids' },
+      { id: 'donkey', e: '🫏', ar: 'حمار', en: 'Donkey', sndAr: 'نهيق!', sndEn: 'Hee-haw!', f1: 300, f2: 220, dur: 0.5, type: 'sawtooth', qAr: 'صوت الحمار الحقيقي للاطفال', qEn: 'real donkey bray sound for kids' },
+      { id: 'wolf', e: '🐺', ar: 'ذئب', en: 'Wolf', sndAr: 'عواء!', sndEn: 'Howl!', f1: 260, f2: 380, dur: 0.6, type: 'sine', qAr: 'صوت الذئب الحقيقي للاطفال', qEn: 'real wolf howl sound for kids' }
     ];
 
 
@@ -3073,7 +3178,22 @@
       playSfx('tap');
       const isAr = settings.uiLang === 'ar';
       showToast(`${a.e} ${isAr ? a.ar : a.en}`);
-      speakText(isAr ? a.ar : a.en, isAr ? 'ar-SA' : 'en-US');
+      if (isAr) playQuranAudio(`sounds/animal_name_${a.id}_ar.mp3`, '', a.ar, a.ar);
+      else speakText(a.en, 'en-US');
+    }
+
+    function playRealAnimalSfx(a) {
+      playSfx('tap');
+      const isAr = settings.uiLang === 'ar';
+      showToast(`${a.e} ${isAr ? a.sndAr : a.sndEn}`);
+      try {
+        const audio = new Audio(`sounds/animal_${a.id}.mp3`);
+        audio.play().catch(() => {
+          showToast(isAr ? `⏳ أضف ملف animal_${a.id}.mp3 أو اضغط مشاهدة الصوت` : `Add animal_${a.id}.mp3 or tap Watch`);
+        });
+      } catch (e) {
+        showToast(isAr ? `⏳ أضف ملف animal_${a.id}.mp3 أو اضغط مشاهدة الصوت` : `Add animal_${a.id}.mp3 or tap Watch`);
+      }
     }
 
     function renderEdu() {
@@ -3169,12 +3289,16 @@
             </div>
             <div class="space-y-1.5 pt-1">
               <button type="button" data-asnd="${idx}" class="w-full py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black card-press whitespace-nowrap flex items-center justify-center gap-1">🔊 <span>${isAr ? 'اسمع الاسم' : 'Hear Name'}</span></button>
+              <button type="button" data-areal="${idx}" class="w-full py-2 px-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black card-press whitespace-nowrap flex items-center justify-center gap-1">🐾 <span>${isAr ? 'صوت الحيوان' : 'Animal Sound'}</span></button>
               <button type="button" data-avid="${escapeHtml(isAr ? a.qAr : a.qEn)}" class="w-full py-1.5 px-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-black card-press whitespace-nowrap flex items-center justify-center gap-1">▶ <span>${isAr ? 'مشاهدة الصوت' : 'Watch Sound'}</span></button>
             </div>
           </div>
         `).join('');
         aGrid.querySelectorAll('[data-asnd]').forEach(b => b.addEventListener('click', () => {
           playAnimalSound(ANIMALS_SOUNDS[parseInt(b.dataset.asnd, 10)]);
+        }));
+        aGrid.querySelectorAll('[data-areal]').forEach(b => b.addEventListener('click', () => {
+          playRealAnimalSfx(ANIMALS_SOUNDS[parseInt(b.dataset.areal, 10)]);
         }));
         aGrid.querySelectorAll('[data-avid]').forEach(b => b.addEventListener('click', () => {
           currentCat = 'edu';
@@ -3545,8 +3669,11 @@
           <div class="bg-slate-900 border ${done ? 'border-teal-400/70' : 'border-slate-800'} rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-black text-teal-300 flex items-center gap-2"><span>${u.emoji}</span>${escapeHtml(isAr ? u.tAr : u.tEn)}</h4>
-                ${done ? '<span class="text-xs">⭐</span>' : ''}
+                <h4 class="text-sm font-black text-teal-300 flex items-center gap-2"><span>${u.emoji || '📖'}</span>${escapeHtml(isAr ? u.tAr : u.tEn)}</h4>
+                <div class="flex items-center gap-1.5">
+                  ${u.category === 'quran' ? `<button type="button" data-open-garden="${u.id}" class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-black card-press shadow">🦋 الحديقة</button>` : ''}
+                  ${done ? '<span class="text-xs">⭐</span>' : ''}
+                </div>
               </div>
               <ul class="space-y-1 text-xs text-slate-200 font-semibold leading-relaxed">
                 ${list.map(line => `<li>• ${escapeHtml(line)}</li>`).join('')}
@@ -3573,6 +3700,10 @@
         } else {
           speakText(btn.dataset.currSpeak, 'ar-SA');
         }
+      }));
+      cGrid.querySelectorAll('[data-open-garden]').forEach(btn => btn.addEventListener('click', () => {
+        playSfx('tap');
+        openSurahInGarden(btn.dataset.openGarden, true);
       }));
       cGrid.querySelectorAll('[data-curr-vid]').forEach(btn => btn.addEventListener('click', () => {
         currentCat = 'edu';
@@ -5587,7 +5718,161 @@
       ctx.font = 'bold 16px sans-serif';
       ctx.fillText(`التاريخ: ${dateStr}   •   حكايات النور`, 360, 405);
     }
-  </script>
+  
+    // === QURAN GARDEN ENGINE (butterflies & birds appear for each verse!) ===
+    (function initQuranGarden() {
+      const ARABIC_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      const toArNum = n => String(n).replace(/[0-9]/g, d => ARABIC_DIGITS[+d]);
+
+      const CREATURE_SPOTS = [
+        { left: '72%', top: '56%' },
+        { left: '80%', top: '18%' },
+        { left: '14%', top: '44%' },
+        { left: '54%', top: '26%' },
+        { left: '34%', top: '62%' },
+        { left: '62%', top: '66%' },
+        { left: '22%', top: '18%' },
+        { left: '85%', top: '58%' },
+        { left: '46%', top: '14%' },
+        { left: '8%',  top: '20%' },
+        { left: '42%', top: '68%' },
+        { left: '68%', top: '14%' }
+      ];
+
+      const BUTTERFLY_SVG = (hue = '#ec4899', wing2 = '#f472b6') => `
+        <svg class="qg-butterfly" width="46" height="40" viewBox="0 0 64 56" aria-hidden="true">
+          <ellipse cx="20" cy="20" rx="16" ry="13" transform="rotate(-24 20 20)" fill="${hue}" stroke="#be185d" stroke-width="2"/>
+          <ellipse cx="44" cy="20" rx="16" ry="13" transform="rotate(24 44 20)" fill="${hue}" stroke="#be185d" stroke-width="2"/>
+          <ellipse cx="22" cy="36" rx="11" ry="9" transform="rotate(18 22 36)" fill="${wing2}" stroke="#be185d" stroke-width="2"/>
+          <ellipse cx="42" cy="36" rx="11" ry="9" transform="rotate(-18 42 36)" fill="${wing2}" stroke="#be185d" stroke-width="2"/>
+          <circle cx="15" cy="18" r="3" fill="#fff" opacity="0.8"/>
+          <circle cx="49" cy="18" r="3" fill="#fff" opacity="0.8"/>
+          <ellipse cx="32" cy="30" rx="4.5" ry="12" fill="#1e293b"/>
+          <circle cx="32" cy="16" r="5.5" fill="#dc2626"/>
+          <circle cx="30" cy="15" r="1.8" fill="#fff"/><circle cx="34" cy="15" r="1.8" fill="#fff"/>
+          <circle cx="30" cy="15" r="0.9" fill="#000"/><circle cx="34" cy="15" r="0.9" fill="#000"/>
+          <path d="M29,11 Q24,3 20,4" stroke="#7c2d12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M35,11 Q40,3 44,4" stroke="#7c2d12" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        </svg>`;
+
+      const BIRD_SVG = (body = '#38bdf8', belly = '#fef08a') => `
+        <svg class="qg-bird" width="46" height="40" viewBox="0 0 64 56" aria-hidden="true">
+          <ellipse cx="32" cy="31" rx="17" ry="13" fill="${body}" stroke="#0369a1" stroke-width="2"/>
+          <ellipse cx="30" cy="35" rx="10" ry="7" fill="${belly}"/>
+          <path d="M16,28 Q4,20 8,32 Q12,34 17,33 Z" fill="#0284c7"/>
+          <path d="M30,27 Q20,16 32,20 Q38,24 34,30 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5"/>
+          <circle cx="44" cy="24" r="9.5" fill="${body}" stroke="#0369a1" stroke-width="2"/>
+          <circle cx="46" cy="22" r="2.8" fill="#fff"/><circle cx="47" cy="22" r="1.4" fill="#000"/>
+          <polygon points="52,23 62,26 52,29" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>
+          <line x1="28" y1="43" x2="26" y2="50" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="36" y1="43" x2="38" y2="50" stroke="#92400e" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`;
+
+      const BF_COLORS = [['#ec4899','#f472b6'], ['#a855f7','#c084fc'], ['#f97316','#fb923c'], ['#14b8a6','#5eead4']];
+      const BIRD_COLORS = [['#38bdf8','#fef08a'], ['#fbbf24','#fef3c7'], ['#fb7185','#ffe4e6'], ['#34d399','#d1fae5']];
+
+      let gSurahId = 's_fatiha';
+      let gAyahIdx = 0;
+      let gCreatureMode = 'both'; // 'butterfly' | 'bird' | 'both'
+
+      function getSurahVerses(unit) {
+        if (!unit) return [];
+        const raw = (unit.itemsAr || []).join(' ۝ ');
+        return raw.split('۝').map(s => s.replace(/^[•\s]+|[•\s]+$/g, '')).filter(Boolean);
+      }
+
+      window.openSurahInGarden = function(surahId, scrollToCard) {
+        const u = CURRICULUM_UNITS.find(x => x.id === surahId && x.category === 'quran') || CURRICULUM_UNITS.find(x => x.category === 'quran');
+        if (!u) return;
+        gSurahId = u.id;
+        gAyahIdx = 0;
+        renderQuranGarden();
+        if (scrollToCard) {
+          document.getElementById('quran-garden-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      };
+
+      function renderQuranGarden() {
+        const card = document.getElementById('quran-garden-card');
+        if (!card) return;
+        const unit = CURRICULUM_UNITS.find(x => x.id === gSurahId) || CURRICULUM_UNITS.find(x => x.category === 'quran');
+        if (!unit) return;
+        const verses = getSurahVerses(unit);
+        if (!verses.length) return;
+        if (gAyahIdx >= verses.length) gAyahIdx = verses.length - 1;
+        if (gAyahIdx < 0) gAyahIdx = 0;
+
+        const shortName = (unit.tAr || '').replace(/^سورة\s+/, '').replace(/\s+كاملة$/, '');
+        document.getElementById('qg-surah-name').textContent = shortName;
+        document.getElementById('qg-ayah-num').textContent = toArNum(gAyahIdx + 1);
+        document.getElementById('qg-ayah-text').textContent = verses[gAyahIdx];
+        document.getElementById('qg-progress-pill').textContent = `الآية ${toArNum(gAyahIdx + 1)} من ${toArNum(verses.length)}`;
+
+        const modeBtn = document.getElementById('qg-btn-creature');
+        if (modeBtn) {
+          modeBtn.textContent = gCreatureMode === 'butterfly' ? '🦋 فراشات فقط' : (gCreatureMode === 'bird' ? '🐦 عصافير فقط' : '🦋+🐦 فراشات وعصافير');
+        }
+
+        const layer = document.getElementById('qg-creatures-layer');
+        const count = Math.min(gAyahIdx + 1, CREATURE_SPOTS.length);
+        let html = '';
+        for (let i = 0; i < count; i++) {
+          const spot = CREATURE_SPOTS[i];
+          const isBird = gCreatureMode === 'bird' || (gCreatureMode === 'both' && i % 2 === 1);
+          const svg = isBird
+            ? BIRD_SVG(BIRD_COLORS[i % BIRD_COLORS.length][0], BIRD_COLORS[i % BIRD_COLORS.length][1])
+            : BUTTERFLY_SVG(BF_COLORS[i % BF_COLORS.length][0], BF_COLORS[i % BF_COLORS.length][1]);
+          const delay = (i * 0.12).toFixed(2);
+          html += `<div class="qg-creature-wrap" style="left:${spot.left}; top:${spot.top}; animation-delay:${delay}s;">${svg}</div>`;
+        }
+        layer.innerHTML = html;
+      }
+
+      document.getElementById('qg-btn-next')?.addEventListener('click', () => {
+        const unit = CURRICULUM_UNITS.find(x => x.id === gSurahId);
+        const verses = getSurahVerses(unit);
+        if (gAyahIdx < verses.length - 1) {
+          gAyahIdx++;
+          playSfx('correct');
+          renderQuranGarden();
+        } else {
+          playSfx('win');
+          if (typeof addStars === 'function') addStars(2, 'أكملت السورة في حديقة القرآن! +2 ⭐', 'Surah Garden Complete! +2 ⭐');
+          gAyahIdx = 0;
+          renderQuranGarden();
+        }
+      });
+
+      document.getElementById('qg-btn-prev')?.addEventListener('click', () => {
+        if (gAyahIdx > 0) {
+          gAyahIdx--;
+          playSfx('tap');
+          renderQuranGarden();
+        }
+      });
+
+      document.getElementById('qg-btn-replay')?.addEventListener('click', () => {
+        gAyahIdx = 0;
+        playSfx('tap');
+        renderQuranGarden();
+      });
+
+      document.getElementById('qg-btn-creature')?.addEventListener('click', () => {
+        gCreatureMode = gCreatureMode === 'both' ? 'butterfly' : (gCreatureMode === 'butterfly' ? 'bird' : 'both');
+        playSfx('tap');
+        renderQuranGarden();
+      });
+
+      document.getElementById('qg-btn-play')?.addEventListener('click', () => {
+        const unit = CURRICULUM_UNITS.find(x => x.id === gSurahId);
+        if (!unit) return;
+        playSfx('tap');
+        playQuranAudio(unit.audioUrl || '', unit.audioFallback || '', unit.tAr, unit.speakAr || '');
+      });
+
+      renderQuranGarden();
+    })();
+</script>
 
 </body>
 
