@@ -4659,16 +4659,17 @@
         [isAr ? 'الكسرة' : 'Kasra', base + 'ِ', 'bg-emerald-500/15 border-emerald-400/50 text-emerald-400'],
         [isAr ? 'السكون' : 'Sukun', base + 'ْ', 'bg-amber-500/15 border-amber-400/50 text-amber-400']
       ];
+      const hLi = harIdx % LETTER_SHAPES.length;
       const grid = document.getElementById('harakat-cards-grid');
-      grid.innerHTML = forms.map(([lbl, ch, cls]) => `
-        <button type="button" data-hw="${escapeHtml(ch)}" class="rounded-2xl p-4 border-2 text-center space-y-1 card-press transition ${cls}">
+      grid.innerHTML = forms.map(([lbl, ch, cls], hi) => `
+        <button type="button" data-hw="${escapeHtml(ch)}" data-hi="${hi}" class="rounded-2xl p-4 border-2 text-center space-y-1 card-press transition ${cls}">
           <div class="text-5xl font-black leading-none py-1">${ch}</div>
           <div class="text-xs font-black text-white">${lbl}</div>
         </button>
       `).join('');
       grid.querySelectorAll('[data-hw]').forEach(b => b.addEventListener('click', () => {
         playSfx('tap');
-        speakText(b.dataset.hw, 'ar-SA');
+        playQuranAudio(`sounds/har_${hLi}_${b.dataset.hi}.mp3`, '', b.dataset.hw, b.dataset.hw);
       }));
 
       const strip = document.getElementById('har-letter-strip');
